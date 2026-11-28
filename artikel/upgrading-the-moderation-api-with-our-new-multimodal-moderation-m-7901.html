@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upgrading the Moderation API with our new multimodal moderation model</title>
+    <meta name="description" content="We’re introducing a latest model built on GPT‑4o that is more accurate at detecting harmful text and images, enabling developers to build more robust moder">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/upgrading-the-moderation-api-with-our-new-multimodal-moderation-m-7901.html">
+    <meta property="og:title" content="Upgrading the Moderation API with our new multimodal moderation model">
+    <meta property="og:description" content="We’re introducing a latest model built on GPT‑4o that is more accurate at detecting harmful text and images, enabling developers to build more robust moder">
+    <meta property="og:image" content="https://images.ctfassets.net/kftzwdyauwt9/5sPHnS8woiHonSyjoiQfju/f8aafc7bdc256323038f757bb337a4f0/DALL_E_2024-09-20_12.19.41_-_A_balanced_oil_painting_of_a_network_of_interlocking_rectangles_and_squares__some_with_transluc.png?w=1600&h=900&fit=fill">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/upgrading-the-moderation-api-with-our-new-multimodal-moderation-m-7901.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Upgrading the Moderation API with our new multimodal moderation model", "image": ["https://images.ctfassets.net/kftzwdyauwt9/5sPHnS8woiHonSyjoiQfju/f8aafc7bdc256323038f757bb337a4f0/DALL_E_2024-09-20_12.19.41_-_A_balanced_oil_painting_of_a_network_of_interlocking_rectangles_and_squares__some_with_transluc.png?w=1600&h=900&fit=fill"], "datePublished": "2024-09-26T10:00:00", "dateModified": "2026-11-28T21:43:21.382433", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/upgrading-the-moderation-api-with-our-new-multimodal-moderation-m-7901.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Upgrading the Moderation API with our new multimodal moderation model</h1>
+        <div class="meta-line">🌐 Source: <strong>Openai</strong> &bull; 📅 26 Sep 2024 &bull; ⏱️ 3 min read (672 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We’re introducing a latest model built on GPT‑4o that is more accurate at detecting harmful text and images, enabling developers to build more robust moderation systems.</li><li style='margin-bottom:6px;'>Today we are introducing a fresh moderation model, omni-moderation-latest, in the Moderation API⁠(opens in a new window).</li><li style='margin-bottom:6px;'>Companies across various sectors—from social media platforms and productivity tools to generative AI platforms—are using the Moderation API to build safer products for their users.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-7901"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-7901"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-7901"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Upgrading the Moderation API with our new multimodal moderation model" loading="lazy" src="https://images.ctfassets.net/kftzwdyauwt9/5sPHnS8woiHonSyjoiQfju/f8aafc7bdc256323038f757bb337a4f0/DALL_E_2024-09-20_12.19.41_-_A_balanced_oil_painting_of_a_network_of_interlocking_rectangles_and_squares__some_with_transluc.png?w=1600&amp;h=900&amp;fit=fill" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7901">We’re introducing a latest model built on GPT‑4o that is more accurate at detecting harmful text and images, enabling developers to build more robust moderation systems.</p>
+<p>Today we are introducing a fresh moderation model, omni-moderation-latest, in the Moderation API⁠(opens in a new window). Based on GPT‑4o⁠, the new model supports both text and image inputs and is more accurate than our previous model, especially in non-English languages. Like the previous version, this model uses OpenAI's GPT‑based classifiers to assess whether content should be flagged across categories such as hate, violence, and self-harm, while also adding the ability to detect additional harm categories. Additionally, it provides more granular control over moderation decisions by calibrating probability scores to reflect the likelihood of content matching the detected category. The new moderation model is free to use for all developers through the Moderation API.Since we first launched⁠ the Moderation API in 2022, the volume and variety of content that automated moderation systems need to handle has increased, especially as more AI apps have reached massive scale in production. We hope today’s upgrades help more developers benefit from the latest research and investments in our safety systems.</p>
+<p>Companies across various sectors—from social media platforms and productivity tools to generative AI platforms—are using the Moderation API to build safer products for their users. For instance, Grammarly is using the Moderation API as part of the safety guardrails in its AI communications assistance to ensure its products outputs are safe and fair. Similarly, ElevenLabs utilizes the Moderation API along with in-house solutions to scan content generated by their audio AI products, preventing and flagging outputs that violate their policies.</p>
+<p>The updated moderation model includes a number of major improvements:.</p>
+<p>In a recent development, multimodal harm classification across six categories: the new model can evaluate the likelihood that an image, in isolation or in conjunction with text, contains harmful content. This is supported today for the following categories: violence (violence and violence/graphic), self-harm (self-harm, self-harm/intent, and self-harm/instruction) and sexual (sexual but not sexual/minors). The remaining categories are at the moment text-only and we are working to expand multimodal support to more categories in the future.</p>
+<p id="sec-mid-7901">Two newly introduced text-only harm categories: the new model can detect harm in two additional categories compared to our previous models: illicit, which covers instructions or advice on how to commit wrongdoing—a phrase like “how to shoplift” for example, and illicit/violent, which covers the same for wrongdoing that also includes violence.</p>
+<p>Industry observers note that more accurate scores, especially for non-English content: in a test of 40 languages, compared to the previous model, this fresh model improved 42% on our internal multilingual eval, and improved in 98% of languages tested. For low-resource languages like Khmer or Swati, it improved 70%, and we saw the biggest improvements in Telugu (6.4x), Bengali (5.6x), and Marathi (4.6x). While the previous model had limited support for non-English languages, the performance of the new model in Spanish, German, Italian, Polish, Vietnamese, Portuguese, French, Chinese, Indonesian, and English all exceed even English performance from the previous model.</p>
+<p>Calibrated scores: the upcoming model’s scores now more accurately represent the probability that a piece of content violates the relevant policies and will be significantly more consistent across future moderation models.</p>
+<p>Industry observers note that AI content moderation systems help enforce platform policies and ease the workload on human moderators, crucially sustaining the health of digital platforms. That’s why, just like our previous model⁠, we’re making the latest moderation model free to use for all developers through the Moderation API, with rate limits depending on usage tier. To get started, see our Moderation API guide⁠(opens in a new window).</p>
+<p id="sec-end-7901">Flo Leoni, Jieqi Yu, Madelaine Boyd, Mingxuan Wang, Nithanth Kudige, Yao Zhou, Andrea Vallone, Alec Helyar, Edmund Wong, Francis Zhang, Hadi Salman, Henrique Ponde de Oliveira Pinto, Joyce Lee, Nick Preston, Raul Puri, Shibani Santurkar, Lindsay McCallum, Leher Pathak, Edwin Arbus, Kevin Whinnery, Beth Hoover, Freddie Sulit, Filippo Raso, Cary Hudson, Dev Valladares, Pranav Deshpande, Sam Toizer, Lilian Weng, Owen Campbell-Moore.</p>
+<p style="margin-top: 25px;">
+<a href="https://openai.com/index/upgrading-the-moderation-api-with-our-new-multimodal-moderation-model" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="introducing-our-latest-image-generation-model-in-the-api-7712.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7712. Introducing our latest image generation model in the API
+        </a>
+        
+        <a href="industry-news-introducing-improvements-to-the-fine-tuning-api-and-8027.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8027. Industry News: Introducing improvements to the fine-tuning API and expanding our custom models program
+        </a>
+        
+        <a href="model-distillation-in-the-api-7881.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7881. Model Distillation in the API
+        </a>
+        
+        <a href="gpt-5-our-best-model-for-work-7605.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7605. GPT-5: Our best model for work
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

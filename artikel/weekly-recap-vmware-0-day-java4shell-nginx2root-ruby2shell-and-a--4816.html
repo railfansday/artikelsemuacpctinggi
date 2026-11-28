@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lot of Shell Trouble</title>
+    <meta name="description" content="Industry observers note that A stolen key. A trusted message. A routine upgrade. None of these looks like the start of a major security problem. That's par">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/weekly-recap-vmware-0-day-java4shell-nginx2root-ruby2shell-and-a--4816.html">
+    <meta property="og:title" content="⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lot of Shell Trouble">
+    <meta property="og:description" content="Industry observers note that A stolen key. A trusted message. A routine upgrade. None of these looks like the start of a major security problem. That's par">
+    <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBkXdg7nYK3nVTpBuC9FL7mGBvzvUxU0VxYplArVFYSTg2d_6tFITemHBYRAOD29pVBKzfo2aZ9Jsy8avRdACCMqrVdlEER0zn2xIWDBdswcH_nZpnJYkfORK6CEaWwX3f-B8AvkUqbR2TLNa7odUG4PFu1uTk_cwsUt8DPGJBSjjF2wd8VPIa5ATJ4fo3/s1600/crecap.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/weekly-recap-vmware-0-day-java4shell-nginx2root-ruby2shell-and-a--4816.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lot of Shell Trouble", "image": ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBkXdg7nYK3nVTpBuC9FL7mGBvzvUxU0VxYplArVFYSTg2d_6tFITemHBYRAOD29pVBKzfo2aZ9Jsy8avRdACCMqrVdlEER0zn2xIWDBdswcH_nZpnJYkfORK6CEaWwX3f-B8AvkUqbR2TLNa7odUG4PFu1uTk_cwsUt8DPGJBSjjF2wd8VPIa5ATJ4fo3/s1600/crecap.jpg"], "datePublished": "2026-11-23T15:10:48", "dateModified": "2026-11-28T21:38:29.882664", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/weekly-recap-vmware-0-day-java4shell-nginx2root-ruby2shell-and-a--4816.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lot of Shell Trouble</h1>
+        <div class="meta-line">🌐 Source: <strong>Thehackernews</strong> &bull; 📅 23 Nov 2026 &bull; ⏱️ 3 min read (658 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that A stolen key.</li><li style='margin-bottom:6px;'>This week's stories show how swiftly a small opening can turn into a much bigger mess.</li><li style='margin-bottom:6px;'>The strange part is how normal it all looks until something goes wrong.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4816"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4816"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4816"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="⚡ Weekly Recap: VMware 0-Day, Java4Shell, NGINX2Root, Ruby2Shell, and a Whole Lot of Shell Trouble" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiBkXdg7nYK3nVTpBuC9FL7mGBvzvUxU0VxYplArVFYSTg2d_6tFITemHBYRAOD29pVBKzfo2aZ9Jsy8avRdACCMqrVdlEER0zn2xIWDBdswcH_nZpnJYkfORK6CEaWwX3f-B8AvkUqbR2TLNa7odUG4PFu1uTk_cwsUt8DPGJBSjjF2wd8VPIa5ATJ4fo3/s1600/crecap.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4816">Industry observers note that A stolen key. A trusted message. A routine upgrade. None of these looks like the start of a major security problem. That's partly why they work. Attackers don't always need to break down a door. Sometimes they just use one that's already open.</p>
+<p>This week's stories show how swiftly a small opening can turn into a much bigger mess. One breach helps attackers reach another target. Tools people rely on become ways to get inside. Even features built for safety can end up helping the wrong person. And some of the latest research shows just how little effort certain attacks need.</p>
+<p>The strange part is how normal it all looks until something goes wrong. A few attacks are clever. Others are almost embarrassingly simple. Both can do real damage. Here's what caught our attention this week.</p>
+<p>Threat Actor Exploits VMware vCenter Flaw as a 0-Day — The suspected China-nexus cyber espionage group known as Armory Castle (formerly UNC5221) has been attributed to the zero-day exploitation of a critical security flaw in VMware vCenter Server in early September 2026. The vulnerability, tracked as CVE-2026-123890 (CVSS score: 9.8), is a case of authentication bypass in the VMware Directory Service that could be exploited to gain unauthorized access to the system. In October, Google described a campaign by Armory Castle to exploit organizations through BeyondTrust's Remote Support tool, using a zero-day to breach the edge appliance and steal secrets useful for network reconnaissance and downstream compromises within organizations. The latest findings show that BeyondTrust was merely an entry point to a deeper and more complex campaign that involved the deployment of backdoors on Linux machines.</p>
+<p>Attackers now weaponize AI to launch personalized phishing attacks faster than employees can react. Fight AI with AI, using realistic simulations to train employees to spot and stop threats. Stop phishing before it becomes a breach.</p>
+<p>Bugs drop weekly, and the gap between a patch and an exploit is shrinking fast. These are the heavy hitters for the week: high-severity, widely used, or already being poked at in the wild.</p>
+<p id="sec-mid-4816">Check the list, patch what you have, and hit the ones marked urgent first — CVE-2026-14978, CVE-2026-45110, CVE-2026-49401, CVE-2026-59890 (Unicode Normalization Collision on macOS), CVE-2026-114938 aka Java4Shell (Java 17, 21, 25, and 27), CVE-2026-28400 (Docker Model Runner), CVE-2026-123633, CVE-2026-123007, CVE-2026-123634, CVE-2026-121810, CVE-2026-113425 aka NGINX2Root (NGINX and NGINX Plus), CVE-2026-120718 (F5 MAJOR-IP), CVE-2026-126822, CVE-2026-126336, CVE-2026-121812, CVE-2026-123637, CVE-2026-125272 (F5 BIG-IP APM), CVE-2026-120722, CVE-2026-121805, CVE-2026-120285, CVE-2026-120292, CVE-2026-116953 (F5 BIG-IP iRule), CVE-2026-125274 (F5 BIG-IP and BIG-IQ), CVE-2026-114819 (Oracle AI Database), CVE-2026-132825 aka Ruby2Shell (Ruby), CVE-2026-130963, CVE-2026-131031, CVE-2026-131060, CVE-2026-131008, CVE-2026-131054, CVE-2026-130975 (Google Chrome), CVE-2026-132165 (Drupal), CVE-2026-123890, CVE-2026-119618 (Broadcom VMware), CVE-2026-114202, CVE-2026-114204, CVE-2026-114205 (ASUS Control Center Express Agent), CVE-2026-126574 (ASUS Control Center), CVE-2026-112115 (ASUS Armoury Crate), CVE-2026-99312, CVE-2026-99362 (Linux kernel), CVE-2026-132798 (Temenos Application Framework Java), CVE-2026-134624 (N-able Mail Assure and SpamExperts Hosted Cloud), CVE-2026-131914 (Idunno.AntiCsrf), CVE-2026-125396 aka Upload2Shell (Ghostscript), CVE-2026-129975 (GPGME), GHSA-qc22-rmgc-vg94 (MONAI Label), CVE-2026-23871 (WhatsApp for Android and WhatsApp Business for Android), and CVE-2026-134814 (binary-parser).</p>
+<p>The tricky part isn't always finding the problem. It's knowing how far it has already spread. A stolen login can lead to another manufacturer. A fixed bug can leave infected devices behind. And a tool that worked fine yesterday might be the reason someone gets in tomorrow. There isn't always a clean ending once the damage is done.</p>
+<p>That's it for this week's recap. Some of these stories need a closer look. Others are useful reminders to check the things we tend to trust without thinking. Either way, there's plenty here worth keeping an eye on. See you next week, hopefully with fewer surprises.</p>
+<p>Discover why SHA pinning alone isn't enough and learn how to close hidden security gaps in your GitHub Actions pipelines.</p>
+<p>Learn what 6,000 real-world attacks reveal about MFA weaknesses and how to stop AI-driven phishing and account takeovers.</p>
+<p id="sec-end-4816">Get the latest news, expert insights, exclusive resources, and strategies from industry leaders, all for free.</p>
+<p style="margin-top: 25px;">
+<a href="https://thehackernews.com/2026/11/weekly-recap-vmware-0-day-java4shell.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="aws-weekly-roundup-prime-day-2026-by-the-numbers-claude-haiku-55--4787.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4787. AWS Weekly Roundup: Prime Day 2026 by the numbers, Claude Haiku 5.5, Amazon Nova 2.5 Sonic, and more (October 13, 2026)
+        </a>
+        
+        <a href="vmware-vcenter-hit-by-another-critical-98-rated-auth-bypass-flaw--4774.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4774. VMware vCenter Hit by Another Critical 9.8-Rated Auth Bypass Flaw After Zero-Day Exploitation
+        </a>
+        
+        <a href="chinas-armory-castle-lays-siege-to-vmware-vcenter-zero-day-4700.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4700. China's 'Armory Castle' Lays Siege to VMware vCenter Zero-Day
+        </a>
+        
+        <a href="btc-struggles-at-60k-ethereum-sets-glamsterdam-date-jensen-huang--3489.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3489. BTC Struggles at $60K, Ethereum Sets Glamsterdam Date, Jensen Huang Reinstated as Nvidia CEO: Weekly Recap
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

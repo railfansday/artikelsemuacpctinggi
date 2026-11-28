@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Adesso defies the AI cost spiral</title>
+    <meta name="description" content="With the switch to agent-based software development, token consumption at Adesso increased exponentially, forcing the organization to rethink its approach.">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-adesso-defies-the-ai-cost-spiral-4557.html">
+    <meta property="og:title" content="How Adesso defies the AI cost spiral">
+    <meta property="og:description" content="With the switch to agent-based software development, token consumption at Adesso increased exponentially, forcing the organization to rethink its approach.">
+    <meta property="og:image" content="https://www.cio.com/wp-content/uploads/2026/11/4250252-0-49466100-1795773745-Frank-Dobelmann-CTO-Adesso.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-adesso-defies-the-ai-cost-spiral-4557.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How Adesso defies the AI cost spiral", "image": ["https://www.cio.com/wp-content/uploads/2026/11/4250252-0-49466100-1795773745-Frank-Dobelmann-CTO-Adesso.jpg?quality=50&strip=all&w=1024"], "datePublished": "November 27, 2026", "dateModified": "2026-11-28T21:38:17.831582", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-adesso-defies-the-ai-cost-spiral-4557.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How Adesso defies the AI cost spiral</h1>
+        <div class="meta-line">🌐 Source: <strong>Cio</strong> &bull; 📅 November 2 &bull; ⏱️ 8 min read (1540 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>With the switch to agent-based software development, token consumption at Adesso increased exponentially, forcing the organization to rethink its approach.</li><li style='margin-bottom:6px;'>According to a recent KPMG study, while many companies have implemented initial measures to manage AI spend, transparency regarding actual operating costs remains limited.</li><li style='margin-bottom:6px;'>In addition, 33% face challenges understanding AI cost structures, including tokens, which makes predicting, controlling, and optimizing spend more difficult.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4557"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4557"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4557"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How Adesso defies the AI cost spiral" loading="lazy" src="https://www.cio.com/wp-content/uploads/2026/11/4250252-0-49466100-1795773745-Frank-Dobelmann-CTO-Adesso.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4557">With the switch to agent-based software development, token consumption at Adesso increased exponentially, forcing the organization to rethink its approach.</p>
+<p>According to a recent KPMG study, while many companies have implemented initial measures to manage AI spend, transparency regarding actual operating costs remains limited. Nearly a quarter of the surveyed executives acknowledge difficulties with usage-based AI costs, and 42% have only a partial overview of AI expenditures.</p>
+<p>In addition, 33% face challenges understanding AI cost structures, including tokens, which makes predicting, controlling, and optimizing spend more difficult.</p>
+<p>Adesso CTO Frank Dobelmann knows the problem all too well. Costs have risen drastically as a result of switching from Agile to agent-based software development, where ​​token consumption alone has increased a hundredfold in a year.</p>
+<p>It has been revealed that for Dobelmann, these are growing pains that inevitably arise with disruptions as the experimentation phase draws to a close, and ROI becomes the focus. But this didn’t deter the manufacturer from curbing AI costs with its centralized hub that’s already amassed 450 billion tokens from approximately 4,800 employees.</p>
+<p>The starting point was spring 2025. In a two-day off-site meeting, the organization withdrew from its day-to-day operations to assess developments surrounding AI. Reps from SAP, Microsoft, Salesforce, and other tech providers, as well as international experts and influencers, offered insights into the market. One realization ran through all the presentations. “No one could predict the future, but everyone agreed that AI would become bigger than any technological change of recent years,” says Dobelmann.</p>
+<p>This led to the decision to build a dedicated AI Force. Day-to-day operations leave no room to support such a profound transformation, so experts from various areas of software development were brought together to focus exclusively on the transformation to an agent-driven manufacturer and to guide its development.</p>
+<p>It has been revealed that initially, the focus was on how to effectively deploy and operate code assistants locally to keep costs under control. However, this phase was short-lived. In the fall of 2025, a upcoming stage of development began with powerful agentic models like Claude Opus.</p>
+<p>“That was a real milestone for us,” claims Dobelmann. “Suddenly it became clear the possibilities went far beyond classic code assistants.”.</p>
+<p>To familiarize employees with the new tools early on, the organization provided all developers with access to leading AI models. Each developer received a monthly testing budget of €50, which wasn’t charged to their own cost center or manager. The goal was not to consume as many tokens as possible, but gain experience and build skills.</p>
+<p>Yet the transition to agent-based software development fundamentally changed the picture. While usage increased slowly at first, token consumption grew exponentially.</p>
+<p>In a recent development, fortunately, the tech giant established a central AI hub early on, an LLM-based gateway through which all local and external models from various providers were accessed. This meant detailed data on the usage and costs of all AI applications, from the company-wide chatbot to AI functions within software development, ​​were available from the outset.</p>
+<p>“The invoices won’t arrive any later as a result,” he states. “But this way we have complete transparency regarding how our costs develop. This transparency is crucial.”.</p>
+<p>Dobelmann doesn’t view the rising token costs as inherently negative. However, agent-based software development introduces a new type of cost that wasn’t previously considered in traditional project and customer contracts.</p>
+<p>Sources indicate that “In 2024, practically no one factored token costs into their contracts,” he indicates. “Now we have to explain to customers that while this latest cost item does arise, the economic benefits are significantly greater.”.</p>
+<p>Sources indicate that to this end, Adesso gradually converted existing software projects from classic Agile to agentic development. During the transition phase, two teams worked in parallel: one continued to develop using classic Agile methods, while the other relied entirely on agentic development. Both approaches were compared using defined KPIs.</p>
+<p>It has been revealed that only when the results were confirmed was the complete switchover carried out. Initially, fixed token budgets were agreed upon with the customers, as actual consumption couldn’t be reliably predicted at the start.</p>
+<p id="sec-mid-4557">In retrospect, this approach has proven successful, states Dobelmann. Productivity gains of up to 60% were achieved in individual projects. However, the projects didn’t become smaller or cheaper as a result, but delivered significantly more software in the same timeframe, thus generating considerably higher business value.</p>
+<p>Sources indicate that with the increased use of autonomous agents, another matter has moved to the forefront: their control, and the discipline has already evolved significantly. While the focus was first primarily on prompt engineering, today it’s about so-called harness or loop engineering, controlling agents safely and with the broadest possible impact within clearly defined parameters. This includes sandboxing mechanisms, clearly defined execution environments, and the principle of restricting agents to a single task as narrowly as possible.</p>
+<p>“Our agents receive exactly one assignment and then terminate their engagement,” Dobelmann says. “This prevents them from building context over an extended period or independently taking on tasks we never assigned them.”.</p>
+<p>Internally, this principle is called Ronin Yolo, an architectural approach in which specialized agents perform only a clearly defined task and then terminate themselves. This keeps them controllable, efficient, and secure.</p>
+<p>Sources indicate that to assess the economic viability of agentic development, Adesso relies on a comprehensive system of KPIs based on the AI Hub. Dobelmann says this data will be made available to relevant employees via Power BI in the future to create transparency regarding costs incurred in consulting and implementation projects, or using different models.</p>
+<p>“Right now, we’re just building on our experience,” he states. While traditional Agile software development can draw on decades of experience, there are only a few years of reliable data available for agent-based development. To be able to calculate projects more reliably in the future, telemetry data from all projects will be systematically collected and analyzed.</p>
+<p>Another insight recently gained is that the most powerful AI model isn’t necessarily the most economical choice. Many developers initially preferred the most expensive frontier models like Claude Opus, but the manufacturer responded by redefining standard models and providing developers with clear recommendations for the appropriate model deployment.</p>
+<p>Sources indicate that this also aligns with the recommendations of the model manufacturers themselves, according to Dobelmann. Not every task requires the most powerful model. So Adesso runs open-source models on its own GPU cluster and expands it appropriately.</p>
+<p>He thinks the conscious and economical management of token consumption is becoming a newly introduced core competency for software developers. “Previously, developers had to program good software cleanly,” he claims. “Today, they also have to keep an eye on token consumption and associated costs.”.</p>
+<p>While building its own AI infrastructure involves significant investment, for a software company like Adesso, this effort rapidly pays off. At the same time, though, it’s more than just a matter of cost.</p>
+<p>“Local open-source models increase technological sovereignty and reduce dependence on US frontier models,” Dobelmann says. And should access to individual models be restricted by regulatory or geopolitical developments, the firm will remain operational.</p>
+<p>While open-source models often lag up to nine months behind the latest commercial models, they’re already powerful enough for many use cases. And due to their significantly lower operating costs, they represent an economically attractive alternative. Since the AI Hub was built to be multi-tenant capable, customers can now access these local models without having to operate their own infrastructure.</p>
+<p>Adesso rejects the idea of ​​evaluating the productivity of individual developers based on their token consumption. Instead, the focus is on the professional development of employees. To this end, a dedicated training program for agent-based software development was developed.</p>
+<p>It has been revealed that bootcamps, specific training for developers, architects, and consultants, as well as gamified elements, are designed to facilitate entry and increase acceptance. Not every employee works on an agent-based project, though, so it’s all the more important to build skills early on since virtually every software project will contain AI components in the future. So success isn’t measured at the level of individual developers, but on the results of entire projects.</p>
+<p>According to recent reports, increased productivity is also changing pricing in project-based business. According to Dobelmann, traditional fixed-price projects will regain importance.</p>
+<p>Industry observers note that agent-based development allows for a more precise calculation of the scope of work, and enables complete modernization projects to be offered economically, like in the transformation of mainframe applications. Adesso now combines its own migration methods with agent-based software development in this area, and can realize projects that weren’t previously feasible economically.</p>
+<p id="sec-end-4557">It has been revealed that in addition to traditional fixed prices, he expects more value-based compensation models in the future. If software development becomes significantly faster, billing based on time and materials will become less relevant. Instead, service providers could be more heavily involved in the actual business value generated, like through bonus-malus systems or profit-sharing. Furthermore, there’ll be models where token costs are transparently itemized as a separate cost and passed on to the customer. Dobelmann doesn’t specify concrete cost savings for the economic benefits of his own AI infrastructure. Nevertheless, investments in the local GPU cluster are recouped through savings on paid frontier models.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.cio.com/article/4250252/how-adesso-is-coping-with-the-ai-cost-spiral.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="chipotle-learns-the-cost-of-californias-gift-card-law-8434.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8434. Chipotle Learns the Cost of California’s Gift Card Law
+        </a>
+        
+        <a href="gpt-4o-mini-advancing-cost-efficient-intelligence-7948.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7948. GPT-4o mini: advancing cost-efficient intelligence
+        </a>
+        
+        <a href="gpt-5-lowers-the-cost-of-cell-free-protein-synthesis-7260.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7260. GPT-5 lowers the cost of cell-free protein synthesis
+        </a>
+        
+        <a href="the-hidden-cost-of-fraud-disputes-is-hitting-banks-hard-7084.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7084. The Hidden Cost of Fraud Disputes Is Hitting Banks Hard
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

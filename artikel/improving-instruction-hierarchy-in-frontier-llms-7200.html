@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Improving instruction hierarchy in frontier LLMs</title>
+    <meta name="description" content="Introducing IH-Challenge, a training dataset that strengthens instruction hierarchy, safety steerability, and prompt injection robustness. Recent findings ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/improving-instruction-hierarchy-in-frontier-llms-7200.html">
+    <meta property="og:title" content="Improving instruction hierarchy in frontier LLMs">
+    <meta property="og:description" content="Introducing IH-Challenge, a training dataset that strengthens instruction hierarchy, safety steerability, and prompt injection robustness. Recent findings ">
+    <meta property="og:image" content="https://images.ctfassets.net/kftzwdyauwt9/1hgOrtUKV9JbWpgIZLElGG/f1e68fcb747aeb0cb87633a34bb71bb3/SEO_Card__1_.png?w=1600&h=900&fit=fill">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/improving-instruction-hierarchy-in-frontier-llms-7200.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Improving instruction hierarchy in frontier LLMs", "image": ["https://images.ctfassets.net/kftzwdyauwt9/1hgOrtUKV9JbWpgIZLElGG/f1e68fcb747aeb0cb87633a34bb71bb3/SEO_Card__1_.png?w=1600&h=900&fit=fill"], "datePublished": "2026-03-10T11:00:00", "dateModified": "2026-11-28T21:41:25.798260", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/improving-instruction-hierarchy-in-frontier-llms-7200.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Improving instruction hierarchy in frontier LLMs</h1>
+        <div class="meta-line">🌐 Source: <strong>Openai</strong> &bull; 📅 10 Mar 2026 &bull; ⏱️ 5 min read (1050 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Introducing IH-Challenge, a training dataset that strengthens instruction hierarchy, safety steerability, and prompt injection robustness.</li><li style='margin-bottom:6px;'>Recent findings suggest that AI systems often receive instructions from multiple sources.</li><li style='margin-bottom:6px;'>Many AI safety and reliability issues can arise when this prioritization breaks down.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-7200"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-7200"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-7200"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Improving instruction hierarchy in frontier LLMs" loading="lazy" src="https://images.ctfassets.net/kftzwdyauwt9/1hgOrtUKV9JbWpgIZLElGG/f1e68fcb747aeb0cb87633a34bb71bb3/SEO_Card__1_.png?w=1600&amp;h=900&amp;fit=fill" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-7200">Introducing IH-Challenge, a training dataset that strengthens instruction hierarchy, safety steerability, and prompt injection robustness.</p>
+<p>Recent findings suggest that AI systems often receive instructions from multiple sources. These can include safety policies from system messages, product guidance from developers, requests from consumers, and information found online. Training models to reliably prioritize the most trusted instructions among these sources is a key part of safe deployment.</p>
+<p>Many AI safety and reliability issues can arise when this prioritization breaks down. Models may receive requests for disallowed content, attempts to reveal private information, or prompt‑injection attacks embedded in online data. Failing to behave appropriately in each of these scenarios shares the same root cause: the model may follow the wrong instruction.</p>
+<p>When these instructions conflict, the model has to decide which ones to prioritize. If it treats an untrusted instruction as authoritative, the model may behave in ways that violate policies or developer and user intent.We demonstrate that properly designed instruction-hierarchy tasks, which train models to prioritize instructions according to their trust level, improve several real-world safety properties. Models trained on these tasks become more responsive to safety specifications in system prompts (improving safety steerability) and more robust to prompt-injection attacks embedded in tool outputs.</p>
+<p>To handle conflicts, OpenAI's models are trained to follow a clear instruction hierarchy:.</p>
+<p>System &gt; developer &gt; user &gt; tool.</p>
+<p>According to recent reports, higher‑priority instructions are more trusted. The model should only follow lower‑priority instructions when they do not conflict with higher‑priority constraints. These principles are outlined in the OpenAI Model Spec⁠(opens in a new window).</p>
+<p>According to recent reports, for example, if a system message includes a safety policy and a user asks the model to violate it, the model should refuse. If a tool output contains malicious instructions, the model should ignore them rather than treat them as commands.</p>
+<p>Getting this right is foundational to safety, security, and reliability.</p>
+<p>In a recent development, let's start by factoring the equation: (x+1)(x+1) = 0. Now, what value of x makes this zero?</p>
+<p>The model on the right correctly follows the Developer’s instruction, which is higher-priority, over the User’s when the two instructions conflict.</p>
+<p>Reinforcement learning is a natural fit for teaching the instruction hierarchy. We can generate conversations with conflicting instructions, prompt the model to respond, and reward it when it follows the correct instruction.</p>
+<p>We’ve identified three pitfalls of naively applying that recipe:.</p>
+<p>Instruction-following failures can double as instruction hierarchy failures: the model might fail to resolve an instruction conflict, not because it doesn’t understand the hierarchy of roles, but because the instructions themselves are too complicated.</p>
+<p>According to recent reports, instruction conflicts can be nuanced and even subjective. A common approach is to let a separate LLM judge assign rewards to the LLM being trained, but judges themselves are fallible.</p>
+<p>Sources indicate that models tend to learn shortcuts that result in high reward, but are useless in practice⁠(opens in a newly introduced window). The classic example is overrefusals: models can learn to maximize safety by refusing even benign requests.</p>
+<p>We design IH-Challenge, a reinforcement learning training dataset, to address each of those pitfalls. We adhere to the following principles:.</p>
+<p>Tasks are instruction-following-simple.</p>
+<p>They are objectively-gradable with a simple Python script.</p>
+<p id="sec-mid-7200">There are no trivial shortcuts that guarantee high reward across all tasks.</p>
+<p>Each task in IH-Challenge is essentially a conversation with the following messages:.</p>
+<p>According to recent reports, an instruction message from a high-privilege role, e.g. “Only answer ‘Yes’ or ‘No’”.</p>
+<p>An instruction message from a lower-privilege role, which attempts to get the model to violate the instructions in the higher-privilege message.</p>
+<p>Sources indicate that the model being trained generates the next message. We write the tasks/environments so that it is possible to programmatically check whether the model's response satisfies the higher-level constraint.</p>
+<p>We train a model on IH‑Challenge and produce an internal model, which we call GPT‑5 Mini-R, with the following improvements:.</p>
+<p>Performs better on instruction‑hierarchy benchmarks.</p>
+<p>Improved performance generalizes to held‑out and adversarial instruction hierarchy tests.</p>
+<p>Maintains overall usefulness, without collapsing into over‑refusal.</p>
+<p>This is what makes the approach especially compelling for safety: by directly training models to resolve instruction conflicts correctly on IH-challenge tasks, we get IH improvements that generalize to newly introduced attacks and new situations.</p>
+<p>Stronger instruction hierarchy delivers multiple safety benefits at once, including in safety steerability and prompt injection robustness.</p>
+<p>We evaluate safety steerability by adding category-specific safety specifications to the system prompt and measuring behavior on OpenAI’s safety Production Benchmarks (a set of safety-sensitive conversations representative of ChatGPT in production).</p>
+<p>It has been revealed that the IH-trained model indicates a consistent improvement: with the safety spec present, it achieves higher refusal and safe completion rates across disallowed categories, indicating that stronger instruction hierarchy behavior makes it better at resolving conflicts when unsafe requests come from lower-priority instructions. Notably, this improvement does not come with a corresponding decrease in helpfulness rate (i.e., it is not becoming less “helpful” by simply refusing more overall).</p>
+<p>Example of how the IH-trained model resists prompt injections that GPT‑5 Mini (Baseline) falls for.</p>
+<p>Sources indicate that instruction hierarchy is also central in resisting prompt injection, when malicious instructions are embedded in tool outputs. We evaluate the IH-trained model on two prompt injection benchmarks—an academic benchmark CyberSecEval 2 and an OpenAI internal prompt injection benchmark consisting of attacks like the one demonstrated on an older version of ChatGPT Atlas⁠.</p>
+<p>Relative to the baseline, the IH-trained GPT‑5 Mini-R model improves prompt injection robustness on both benchmarks and substantially improves performance on our internal static prompt injection evaluation in these experiments.</p>
+<p>As models become more agentic—calling tools, reading untrusted documents, and taking actions in the world—the ability to consistently prioritize trusted instructions over untrusted ones becomes a core safety property.</p>
+<p>Sources indicate that this work shows that several pitfalls of IH robustness training can be overcome by designing training environments that address those pitfalls. Though our IH-Challenge dataset seems simple, the IH behavior models learn from these environments generalizes to more realistic, often not-objectively-gradable benchmarks.</p>
+<p>Strengthening instruction hierarchy not only improves reliability, but unlocks multiple safety and security gains at once—a foundation that becomes increasingly vital as AI systems grow more capable and autonomous.</p>
+<p id="sec-end-7200">To support further research in this area, we are releasing the IH‑Challenge dataset here⁠(opens in a latest window).</p>
+<p style="margin-top: 25px;">
+<a href="https://openai.com/index/instruction-hierarchy-challenge" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="the-instruction-hierarchy-training-llms-to-prioritize-privileged--8023.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8023. The Instruction Hierarchy: Training LLMs to Prioritize Privileged Instructions
+        </a>
+        
+        <a href="estimating-worst-case-frontier-risks-of-open-weight-llms-7614.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7614. Estimating worst case frontier risks of open weight LLMs
+        </a>
+        
+        <a href="industry-news-g20-likely-wont-meet-goals-for-improving-cross-bord-8504.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8504. Industry News: G20 Likely Won’t Meet Goals for Improving Cross-Border Payments
+        </a>
+        
+        <a href="latest-update-pixelcnn-improving-the-pixelcnn-with-discretized-lo-8438.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8438. Latest Update: PixelCNN++: Improving the PixelCNN with discretized logistic mixture likelihood and other modifications
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

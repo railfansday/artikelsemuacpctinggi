@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: How Does Substack Work? A Beginner’s Guide</title>
+    <meta name="description" content="Substack isn’t just another newsletter platform. It’s a powerful tool for building and monetizing a community. You don’t need a massive audience or technic">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-does-substack-work-a-beginners-guide-4381.html">
+    <meta property="og:title" content="Tech Report: How Does Substack Work? A Beginner’s Guide">
+    <meta property="og:description" content="Substack isn’t just another newsletter platform. It’s a powerful tool for building and monetizing a community. You don’t need a massive audience or technic">
+    <meta property="og:image" content="https://neilpatel.com/wp-content/uploads/2021/08/What-Is-Substack_Featured-Image.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-does-substack-work-a-beginners-guide-4381.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: How Does Substack Work? A Beginner’s Guide", "image": ["https://neilpatel.com/wp-content/uploads/2021/08/What-Is-Substack_Featured-Image.png"], "datePublished": "2025-05-20T14:15:00+00:00", "dateModified": "2026-11-28T21:38:03.309054", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-does-substack-work-a-beginners-guide-4381.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: How Does Substack Work? A Beginner’s Guide</h1>
+        <div class="meta-line">🌐 Source: <strong>Neilpatel</strong> &bull; 📅 20 May 2025 &bull; ⏱️ 7 min read (1325 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Substack isn’t just another newsletter platform.</li><li style='margin-bottom:6px;'>You don’t need a massive audience or technical skills to get started.</li><li style='margin-bottom:6px;'>I’ll walk you through how to launch your Substack, grow your audience, and turn your content into a reliable revenue stream.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4381"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4381"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4381"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: How Does Substack Work? A Beginner’s Guide" loading="lazy" src="https://neilpatel.com/wp-content/uploads/2021/08/What-Is-Substack_Featured-Image.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4381">Substack isn’t just another newsletter platform. It’s a powerful tool for building and monetizing a community.</p>
+<p>You don’t need a massive audience or technical skills to get started.</p>
+<p>I’ll walk you through how to launch your Substack, grow your audience, and turn your content into a reliable revenue stream.</p>
+<p>Substack is a publishing platform where creators and brands can produce and distribute digital content.</p>
+<p>Although it started as a platform for written content, Substack now allows several media formats. You can use it to distribute newsletters, podcasts, and videos to your audience.</p>
+<p>In a recent development, take Lenny Rachitsky, for example. This top-ranked business creator publishes both newsletter and podcast content.</p>
+<p>On the surface, Substack might seem like a standard email newsletter platform. But it’s much more than a one-way broadcast channel.</p>
+<p>Substack is designed to encourage engagement.</p>
+<p>Recent findings suggest that between Substack notes and chat, creators have tons of ways to connect with followers. I’ll walk you through these features below.</p>
+<p>Sources indicate that creators have the option to set up one or more subscription tiers, including free and paid. I’ll show you how the paid tiers work below.</p>
+<p>While standard email newsletters are only accessible via subscription or email forward, Substack newsletters are accessible via the creator’s feed in the Substack app or on the website.</p>
+<p>Think of the platform as a sort of hybrid between a blog, an email newsletter, and a social media platform.</p>
+<p>Because it’s geared toward content creation and publishing, the platform is most popular with:.</p>
+<p>Brands can also use the platform to build an audience. However, Substack’s content guidelines prevent brands from using the platform for what it calls “conventional email marketing.”.</p>
+<p>In other words, Substack is fair game for brands as long as the main purpose isn’t promotions or sales.</p>
+<p>Instead, The RealReal Substack is filled with engaging blog-style content that walks readers through how to dress and what to buy for specific occasions.</p>
+<p>It has been revealed that substack is free to use until you opt to monetize your audience. So as a creator, you can publish content and distribute it to followers for free at no cost to you.</p>
+<p>However, when you launch a paid newsletter and you begin charging for subscriptions, the platform is no longer free. Substack takes 10% of subscriptions, plus credit card processing fees.</p>
+<p>You’ll also need to choose a unique Substack URL. I recommend including your social media handle in the URL. This way you align your Substack with your branding and make it easier for existing followers to find.</p>
+<p>Next, give your Substack homepage, welcome page, and posts a distinctive look.</p>
+<p>Add your branding by adjusting the logo, colors, and fonts.</p>
+<p>According to recent reports, now you’re ready to start writing on Substack. But before you press publish on your first post, map out a strategy.</p>
+<p>I recommend thinking about Substack from a content marketing perspective:.</p>
+<p>For example, startup founder and AI expert Dan Koe publishes a mix of AI prompts, future-focused thought leadership, and mega guides.</p>
+<p>So you’ll want to use other distribution channels to get your free newsletters in front of your audience.</p>
+<p>Recent findings suggest that share your latest post with your social media followers. Or post a link in relevant communities.</p>
+<p>In a recent development, most importantly, publish posts that prompt people to comment. Then, take time to respond thoughtfully, turning comments into conversations.</p>
+<p>Industry observers note that but don’t limit yourself to posts. Substack offers a couple other options for connecting with your audience.</p>
+<p>Include Substack notes in your strategy. Similar to social media posts, notes are concise pieces of content meant for sharing quick ideas or engagement prompts.</p>
+<p>For more exclusive conversations, use Substack Chat.</p>
+<p>Recent findings suggest that it’s ideal for asking followers what kind of topics they want you to cover. Which can make them feel more invested in your Substack.</p>
+<p id="sec-mid-4381">According to recent reports, regular publishing, distribution, and engagement will help you grow your audience organically. But when you want to accelerate this process and get ready to earn subscription revenue, you need a different strategy.</p>
+<p>Like any marketing channel, you can improve your Substack results by regularly reviewing your analytics.</p>
+<p>I recommend checking Substack stats weekly to see how your content is performing and where your traffic is coming from.</p>
+<p>Sources indicate that this will tell you what kind of content to create more of and who to create content for. So you can continue to grow your audience and meet your monetization goals.</p>
+<p>Here’s how to make money on Substack.</p>
+<p>There’s no firm rule about when to launch paid subscriptions. Technically, you can do it from the very beginning.</p>
+<p>But unless you already have a massive following, I recommend establishing yourself as a consistent creator first.</p>
+<p>That means regularly publishing on Substack, steadily growing your following, and building an engaged audience.</p>
+<p>Industry observers note that keep in mind that followers purchase monthly or yearly subscriptions. So they want to know that you’re going to continue publishing valuable and unique content on an ongoing basis.</p>
+<p>Substack supports monthly and annual subscriptions as well as a founding member price (also paid annually).</p>
+<p>For many creators and brands, Substack checks all the boxes. It’s a content distribution platform and an audience building tool, and it offers free or paid options.</p>
+<p>In a recent development, however, it’s not the only option in this category. Here are three other platforms to consider before you start a Substack.</p>
+<p>Beehiiv is a newsletter platform geared toward writers and creators as well as startups and founders.</p>
+<p>It supports free and paid newsletters, including a more flexible pay-what-you-want model.</p>
+<p>Sources indicate that however, paid newsletters are just one monetization option. Beehiiv has a sponsorship system that allows creators to set pricing and source sponsors for their newsletters.</p>
+<p>Ghost is a publishing platform for creators, publishers, and businesses.</p>
+<p>Sources indicate that while it has built-in email newsletters, it’s really a fully featured content marketing platform. As a result, it’s a better option for brands seeking to build an audience.</p>
+<p>In addition to free tiers, Ghost supports multiple paid tiers, allowing creators to create offerings at various price points.</p>
+<p>Unlike Substack, Ghost doesn’t charge fees on subscriptions. However, the platform does charge publishers a monthly fee.</p>
+<p>One of the oldest options in this space, Kit is primarily an email platform.</p>
+<p>It has tools for creating email newsletters and landing pages, including a custom page to host your Kit content.</p>
+<p>Industry observers note that like Substack, Kit supports paid newsletters. But Kit also lets creators sell digital products like courses or consultations.</p>
+<p>This makes Kit a better choice for creators who want a wider range of monetization options that include multimedia content.</p>
+<p>Consistently publish high-value content that speaks to your audience. Promote your Substack on social media, through collaborations with other creators, and by importing existing email lists. Engage with readers through comments, notes, and chat to keep them coming back and more likely to share your work.</p>
+<p>Substack isn’t just about producing great content.</p>
+<p>It’s about building a community and getting paid for your work, turning your content into a sustainable revenue stream.</p>
+<p>But when you have a solid plan to create and distribute high-value content, you can attract an audience and monetize your work.</p>
+<p>Take the first step: set up a Substack profile and make a proposal to publish your first post.</p>
+<p>Co Founder of NP Digital &amp; Owner of Ubersuggest.</p>
+<p>He is the co-founder of NP Digital. The Wall Street Journal calls him a top influencer on the web, Forbes notes he is one of the top 10 marketers, and Entrepreneur Magazine says he created one of the 100 most brilliant companies. Neil is a New York Times bestselling author and was recognized as a top 100 entrepreneur under the age of 30 by President Obama and a top 100 entrepreneur under the age of 35 by the United Nations.</p>
+<p id="sec-end-4381">source: https://neilpatel.com/blog/substack/.</p>
+<p style="margin-top: 25px;">
+<a href="https://neilpatel.com/blog/substack/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-beginner-guide-to-cj-affiliate-commission-junction-in-4993.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #4993. Tech Report: Beginner Guide to CJ Affiliate (Commission Junction) in 2022
+        </a>
+        
+        <a href="klarnas-ai-assistant-does-the-work-of-700-full-time-agents-8026.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8026. Klarna's AI assistant does the work of 700 full-time agents
+        </a>
+        
+        <a href="tech-report-finance-workflows-with-chatgpt-work-7052.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7052. Tech Report: Finance workflows with ChatGPT Work
+        </a>
+        
+        <a href="tech-report-how-zapier-transformed-core-marketing-processes-with--6672.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6672. Tech Report: How Zapier transformed core marketing processes with ChatGPT Work
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

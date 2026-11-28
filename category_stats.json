@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-11-28T21:58:37.177229",
+  "total_articles": 8670,
+  "by_category": {
+    "General": 6193,
+    "AI & Tech": 1659,
+    "Gadgets": 108,
+    "Business & Policy": 504,
+    "Hardware & Chips": 132,
+    "EV & Auto": 74
+  },
+  "top_sources": {
+    "Openai": 1428,
+    "Paymentsjournal": 1000,
+    "Hugging Face": 919,
+    "Ramseysolutions": 357,
+    "Insurancebusinessmag": 344,
+    "Com": 301,
+    "Biggerpockets": 250,
+    "Co": 229,
+    "Mpamag": 113,
+    "CNBC": 112,
+    "Insurancejournal": 103,
+    "Mashable": 100,
+    "Commercialriskonline": 100,
+    "U": 92,
+    "Bnnbloomberg": 80
+  }
+}

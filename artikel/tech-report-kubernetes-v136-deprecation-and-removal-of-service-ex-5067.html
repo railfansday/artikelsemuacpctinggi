@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Kubernetes v1.36: Deprecation and removal of Service ExternalIPs</title>
+    <meta name="description" content="Sources indicate that the .spec.externalIPs field for Service was an early attempt to provide cloud-load-balancer-like functionality for non-cloud clusters">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-kubernetes-v136-deprecation-and-removal-of-service-ex-5067.html">
+    <meta property="og:title" content="Tech Report: Kubernetes v1.36: Deprecation and removal of Service ExternalIPs">
+    <meta property="og:description" content="Sources indicate that the .spec.externalIPs field for Service was an early attempt to provide cloud-load-balancer-like functionality for non-cloud clusters">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-kubernetes-v136-deprecation-and-removal-of-service-ex-5067.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Kubernetes v1.36: Deprecation and removal of Service ExternalIPs", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-05-14T10:35:00-08:00", "dateModified": "2026-11-28T21:38:47.101078", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-kubernetes-v136-deprecation-and-removal-of-service-ex-5067.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Kubernetes v1.36: Deprecation and removal of Service ExternalIPs</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 14 May 2026 &bull; ⏱️ 4 min read (794 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that the .spec.externalIPs field for Service was an early attempt to provide
+cloud-load-balancer-like functionality for non-cloud clusters.</li><li style='margin-bottom:6px;'>Since Kubernetes 1.21, the Kubernetes project has recommended that all consumers disable
+.spec.externalIPs.</li><li style='margin-bottom:6px;'>However, the security problems are still there, and as a project we're increasingly
+unhappy with the "insecure by default" state of the feature.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-5067"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-5067"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-5067"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Kubernetes v1.36: Deprecation and removal of Service ExternalIPs" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-5067">Sources indicate that the .spec.externalIPs field for Service was an early attempt to provide
+cloud-load-balancer-like functionality for non-cloud clusters. Unfortunately, the API assumes that every user in the cluster is fully
+trusted, and in any situation where that is not the case, it enables
+various security exploits, as described in
+CVE-2020-8554.</p>
+<p>Since Kubernetes 1.21, the Kubernetes project has recommended that all consumers disable
+.spec.externalIPs. To make that easier, Kubernetes also added an admission controller
+(DenyServiceExternalIPs) that can be enabled to do this. At the time,
+SIG Network felt that blocking the functionality by default was too large a
+breaking change to consider.</p>
+<p>However, the security problems are still there, and as a project we're increasingly
+unhappy with the "insecure by default" state of the feature. Additionally, there are now several better alternatives for non-cloud
+clusters wanting load-balancer-like functionality.</p>
+<p>In a recent development, as a result, the .spec.externalIPs field for Service is now formally deprecated in Kubernetes 1.36. We expect that a future minor release of Kubernetes will drop
+implementation of the behavior from kube-proxy, and will upgrade the
+Kubernetes conformance criteria to require that conforming implementations
+do not provide support.</p>
+<p>The phrase external IP is somewhat overloaded in Kubernetes:.</p>
+<p>The Service API has a field .spec.externalIPs that can be used
+to add additional IP addresses that a Service will respond on.</p>
+<p>The Node API's .status.addresses field can list addresses of
+several different types, one of which is called ExternalIP.</p>
+<p>The kubectl tool, when displaying information about a Service of type
+LoadBalancer in the default output format, will show the load
+balancer IP address under the column heading EXTERNAL-IP.</p>
+<p>This deprecation is about the first of those. If you are not setting
+the field externalIPs in any of your Services, then it does not
+apply to you.</p>
+<p>That stated, as a precaution, you may still want to enable the DenyServiceExternalIPs admission controller to
+block any future use of the externalIPs field.</p>
+<p>If you are using .spec.externalIPs, then there are several alternatives.</p>
+<p id="sec-mid-5067">Consider a Service like the following:.</p>
+<p>Industry observers note that the easiest (but also worst) option is to just switch from using
+externalIPs to using a type: LoadBalancer service, and assigning a
+load balancer IP by hand. This is, essentially, exactly the same as
+externalIPs, with one vital difference: the load balancer IP is
+part of the Service's .status, not its .spec, and in a cluster
+with RBAC enabled, it can't be edited by ordinary owners by default. Thus, this replacement for externalIPs would only be available to
+users who were given permission by the admins (although those users
+would then be fully empowered to replicate CVE-2020-8554; there would
+still not be any further checks to ensure that one user wasn't
+stealing another user's IPs, etc.).</p>
+<p>Because of the way that .status works in Kubernetes, you must create the
+Service without a load balancer IP, and then add the IP as a second step:.</p>
+<p>Recent findings suggest that although LoadBalancer services were originally designed to be backed by
+cloud load balancers, Kubernetes can also support them on non-cloud platforms
+by using a third-party load balancer controller such as MetalLB. This solves the security problems associated with externalIPs because the
+administrator can configure what ranges of IP addresses the controller will assign
+to services, and the controller will ensure that two services can't both use the same
+IP.</p>
+<p>So, for example, after installing and
+configuring MetalLB, a cluster administrator
+could configure a pool of IP addresses for use in the cluster:.</p>
+<p>After which a user can create a type: LoadBalancer Service and MetalLB will handle the
+assignment of the IP address. MetalLB even supports the deprecated loadBalancerIP
+field in Service, so the end user can request a specific IP (assuming it is available)
+for backward-compatibility with the externalIPs approach, rather than being
+assigned one at random:.</p>
+<p>Similar approaches would work with other load balancer controllers. This approach can allow cluster administrators to have control over which IP addresses are assigned,
+rather than customers.</p>
+<p>Another potential solution is to use an implementation of the
+Gateway API.</p>
+<p>It has been revealed that gateway API allows cluster administrators to define a Gateway resource, which can have an IP address
+attached to it via the .spec.addresses field. Since Gateway resources are designed to be managed by
+cluster administrators, RBAC rules can be put in place to only allow privileged consumers to manage them.</p>
+<p>An example of how this could look is:.</p>
+<p>The Gateway API project is the next generation of Kubernetes Ingress, Load Balancing, and Service Mesh APIs within Kubernetes. Gateway API was designed to fix the shortcomings of the Service and Ingress resource, making it a very reliable robust solution
+that is under active development.</p>
+<p id="sec-end-5067">The rough timeline for this deprecation is as follows:.</p>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/05/14/kubernetes-v1-36-deprecation-and-removal-of-service-externalips/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-scaling-kubernetes-to-2500-nodes-8376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8376. Tech Report: Scaling Kubernetes to 2,500 nodes
+        </a>
+        
+        <a href="tech-report-kubernetes-v136-more-drivers-new-features-and-the-nex-5082.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5082. Tech Report: Kubernetes v1.36: More Drivers, New Features, and the Next Era of DRA
+        </a>
+        
+        <a href="tech-report-kubernetes-v136-psi-metrics-for-kubernetes-graduates--5076.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5076. Tech Report: Kubernetes v1.36: PSI Metrics for Kubernetes Graduates to GA
+        </a>
+        
+        <a href="tech-report-kubernetes-v136-advancing-workload-aware-scheduling-5070.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5070. Tech Report: Kubernetes v1.36: Advancing Workload-Aware Scheduling
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Kubernetes v1.37: Metrics API graduates to stable</title>
+    <meta name="description" content="According to recent reports, kubernetes v1.37 promotes the metrics.k8s.io API to stable (v1). This API provides CPU and memory usage for nodes and Pods, an">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-kubernetes-v137-metrics-api-graduates-to-stable-4945.html">
+    <meta property="og:title" content="Tech Report: Kubernetes v1.37: Metrics API graduates to stable">
+    <meta property="og:description" content="According to recent reports, kubernetes v1.37 promotes the metrics.k8s.io API to stable (v1). This API provides CPU and memory usage for nodes and Pods, an">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-kubernetes-v137-metrics-api-graduates-to-stable-4945.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Kubernetes v1.37: Metrics API graduates to stable", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-08-27T10:30:00-08:00", "dateModified": "2026-11-28T21:38:37.473042", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-kubernetes-v137-metrics-api-graduates-to-stable-4945.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Kubernetes v1.37: Metrics API graduates to stable</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 27 Aug 2026 &bull; ⏱️ 2 min read (435 words, 📖 Standard)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>According to recent reports, kubernetes v1.37 promotes the metrics.k8s.io API to stable (v1).</li><li style='margin-bottom:6px;'>For cluster operators and application developers, this graduation means that
+the API now has the stability guarantees associated with a Kubernetes stable
+API.</li><li style='margin-bottom:6px;'>It has been revealed that the resource Metrics API was introduced as alpha in Kubernetes v1.6 and became
+beta in v1.8.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4945"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4945"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4945"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Kubernetes v1.37: Metrics API graduates to stable" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4945">According to recent reports, kubernetes v1.37 promotes the metrics.k8s.io API to stable (v1). This
+API provides CPU and memory usage for nodes and Pods, and is the API behind
+commands such as kubectl top and resource-metrics-based autoscaling.</p>
+<p>For cluster operators and application developers, this graduation means that
+the API now has the stability guarantees associated with a Kubernetes stable
+API. The v1 API has the same resource types and fields as v1beta1; this is
+an API-version graduation, not a change to the metrics that are collected or
+returned.</p>
+<p>It has been revealed that the resource Metrics API was introduced as alpha in Kubernetes v1.6 and became
+beta in v1.8. It has remained unchanged and has been used in production for
+years by clients including the HorizontalPodAutoscaler (HPA) and kubectl top. Kubernetes v1.37 formally graduates that proven API to metrics.k8s.io/v1.</p>
+<p>The API exposes two resource types:.</p>
+<p>It has been revealed that the API remains intentionally small. It provides the resource metrics needed
+for autoscaling and basic inspection; it is not a replacement for a full
+monitoring pipeline or the custom metrics (custom.metrics.k8s.io) API.</p>
+<p>The v1 API surface is identical to v1beta1, except for the API version. There are no renamed fields, upcoming fields, or changes to the meaning of the
+returned CPU and memory values.</p>
+<p>For example, a client can retrieve node metrics from the stable endpoint:.</p>
+<p id="sec-mid-4945">Likewise, it can retrieve metrics for the pods in a namespace:.</p>
+<p>It has been revealed that kubectl top supports both API versions. It prefers v1 when available and
+automatically falls back to v1beta1 on clusters that do not yet serve v1. The HPA controller presently supports only v1beta1. Support for
+discovery-based selection between v1 and v1beta1 is planned, but is not
+available in Kubernetes v1.37.</p>
+<p>Sources indicate that you don't need to enable any feature gate. The Metrics API is served through the
+API aggregation layer,
+by an implementation such as metrics-server. You can choose any implementation of metrics.k8s.io; for the v1 metrics API to be
+available in your cluster, your chosen implementation must serve the v1.metrics.k8s.io API, and you need to register an associated APIService.</p>
+<p>During the transition, implementations should serve both v1 and v1beta1. Keeping both versions available maintains compatibility with older clients. The v1beta1 API remains available in Kubernetes v1.37.</p>
+<p>You can see which versions your cluster serves with:.</p>
+<p>Once your metrics implementation supports v1, you can also check that its
+APIService is available:.</p>
+<p id="sec-end-4945">The Metrics API is maintained by SIG Instrumentation. To ask questions, share feedback, or contribute, join the
+#sig-instrumentation
+channel on Kubernetes Slack or attend a SIG Instrumentation meeting.</p>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/08/27/kubernetes-v1-37-metrics-api-ga/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-kubernetes-v136-psi-metrics-for-kubernetes-graduates--5076.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5076. Tech Report: Kubernetes v1.36: PSI Metrics for Kubernetes Graduates to GA
+        </a>
+        
+        <a href="tech-report-scaling-kubernetes-to-2500-nodes-8376.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8376. Tech Report: Scaling Kubernetes to 2,500 nodes
+        </a>
+        
+        <a href="tech-report-introducing-gpt-41-in-the-api-7724.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7724. Tech Report: Introducing GPT-4.1 in the API
+        </a>
+        
+        <a href="tech-report-new-tools-and-features-in-the-responses-api-7682.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7682. Tech Report: New tools and features in the Responses API
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

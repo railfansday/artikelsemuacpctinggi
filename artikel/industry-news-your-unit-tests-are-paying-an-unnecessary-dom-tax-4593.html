@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Industry News: Your unit tests are paying an unnecessary DOM tax</title>
+    <meta name="description" content="Open the test configuration of almost any front-end project and you’ll find one line that decides more about your CI bill than most of the code around it: ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/industry-news-your-unit-tests-are-paying-an-unnecessary-dom-tax-4593.html">
+    <meta property="og:title" content="Industry News: Your unit tests are paying an unnecessary DOM tax">
+    <meta property="og:description" content="Open the test configuration of almost any front-end project and you’ll find one line that decides more about your CI bill than most of the code around it: ">
+    <meta property="og:image" content="https://www.infoworld.com/wp-content/uploads/2026/11/4251136-0-10555500-1795537602-shutterstock_2287185473.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/industry-news-your-unit-tests-are-paying-an-unnecessary-dom-tax-4593.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Industry News: Your unit tests are paying an unnecessary DOM tax", "image": ["https://www.infoworld.com/wp-content/uploads/2026/11/4251136-0-10555500-1795537602-shutterstock_2287185473.jpg?quality=50&strip=all&w=1024"], "datePublished": "November 23, 2026", "dateModified": "2026-11-28T21:38:19.421123", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/industry-news-your-unit-tests-are-paying-an-unnecessary-dom-tax-4593.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Industry News: Your unit tests are paying an unnecessary DOM tax</h1>
+        <div class="meta-line">🌐 Source: <strong>Infoworld</strong> &bull; 📅 November 2 &bull; ⏱️ 6 min read (1177 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Open the test configuration of almost any front-end project and you’ll find one line that decides more about your CI bill than most of the code around it: environment: 'jsdom'.</li><li style='margin-bottom:6px;'>According to recent reports, unit and component tests for React, Vue, Angular, Svelte, and Solid apps rarely run in a real browser.</li><li style='margin-bottom:6px;'>According to recent reports, for most teams that library is jsdom, the long-standing, standards-minded default.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-4593"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-4593"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-4593"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Industry News: Your unit tests are paying an unnecessary DOM tax" loading="lazy" src="https://www.infoworld.com/wp-content/uploads/2026/11/4251136-0-10555500-1795537602-shutterstock_2287185473.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-4593">Open the test configuration of almost any front-end project and you’ll find one line that decides more about your CI bill than most of the code around it: environment: 'jsdom'.</p>
+<p>According to recent reports, unit and component tests for React, Vue, Angular, Svelte, and Solid apps rarely run in a real browser. They run in Node.js, on top of a JavaScript implementation of the browser’s Document Object Model. Your test renders a button, clicks it, and asserts on the text that appears. The document, the click(), and the text all come from a library that pretends to be a browser.</p>
+<p>According to recent reports, for most teams that library is jsdom, the long-standing, standards-minded default. A growing number use happy-dom, which is faster but less faithful. Few teams think about the choice again after the first npm install. They should, because the test DOM is often where a component suite spends a large share of its time, and because the two popular options force a trade that most teams don’t know they’re making.</p>
+<p>Industry observers note that over the past months I measured this on real projects. Here is what I found, and what I built as a result.</p>
+<p>Industry observers note that A component test does very little work of its own. It creates elements, sets attributes, dispatches events, and reads back state. Every one of those steps is a call into the DOM implementation, and DOM APIs are chatty: a single high-level call can fan out into hundreds of internal ones.</p>
+<p>Recent findings suggest that to see how chatty, I built an open-source tracer, dom-api-tracer, that records which DOM APIs a test suite calls and how often. One example from those traces: a single getComputedStyle() call in jsdom triggered about 1,000 reads of Node and Element properties inside the library, because resolving styles means matching selectors against the tree. Testing libraries call getComputedStyle() constantly, for instance to decide whether an element is visible.</p>
+<p>According to recent reports, multiply that by tens of thousands of tests and the DOM is no longer a detail. On Ant Design’s suite of React components, swapping the DOM implementation alone took a CI run from about 30 minutes to 6.7 minutes. Nothing else changed: same tests, same runner, same machine.</p>
+<p>In a recent development, there’s a second cost that has nothing to do with DOM calls. Test runners such as Vitest isolate every test file by default, which means the framework, the component library, and the DOM environment are set up again for each file. In a large component suite, that reloading can take more time than the tests themselves.</p>
+<p>If jsdom is slow, why not switch to happy-dom? Many projects have, and on speed alone it delivers. In my measurements happy-dom ran a median of about 1.25x to 1.28x faster than jsdom across 13 open-source suites.</p>
+<p>Industry observers note that but it changed test results in 12 of those 13 suites. Tests that passed on jsdom failed on happy-dom, and in some cases tests that failed on jsdom passed on happy-dom. One suite had 4,681 tests break, which is also why it “ran faster.”.</p>
+<p>In a recent development, none of this is a criticism of happy-dom’s engineers. Implementing the DOM is a huge job, and every implementation makes choices about which corners of the specification to cover and how closely. The point is that a test suite encodes the behavior of the DOM it was written against. Change the DOM, and you change what your tests mean. A test that flips from red to green after an environment switch is no better than one that flips from green to red. In both cases you no longer know what your test suite is telling you.</p>
+<p id="sec-mid-4593">It goes further than jsdom versus happy-dom. Upgrading jsdom alone changed test results in 13 of the 23 projects I measured. For example, before jsdom v29, getComputedStyle() returned empty strings for most CSS properties; since then it returns initial values. Tests that compared against empty strings, sometimes without their authors knowing it, broke on the upgrade. One project had 258 tests change status between jsdom versions.</p>
+<p>So teams face three uncomfortable options: stay on jsdom and pay for it in CI minutes, move to happy-dom and audit every changed test, or stay pinned to an old jsdom and hope.</p>
+<p>I wanted to know whether that trade was fundamental, or just a consequence of how existing implementations were built. So I wrote warpdom, an open-source DOM for unit and component tests, written from the WHATWG specifications, that ships as a drop-in environment for Vitest and Jest.</p>
+<p>Sources indicate that its goal is narrow on purpose: your tests get the same results as on jsdom, only faster. Three design decisions follow from it.</p>
+<p>Industry observers note that all of the following numbers come from GitHub Actions runs on hosted Linux runners, using each project’s own test runner, configuration, and jsdom version, at pinned commits. The DOMs were alternated on the same machine over several rounds, and the raw data and scripts are public.</p>
+<p>Recent findings suggest that A drop-in speedup of 1.3x may not sound dramatic. It’s the floor, though, not the ceiling, and it comes without touching a single test.</p>
+<p>Sources indicate that the larger gains come from the second cost: reloading modules for every test file. Turning off isolation in Vitest is a known trick, but it’s risky, because tests start sharing state and order-dependent failures appear.</p>
+<p>warpdom has an optional fast mode for Vitest that runs files without isolation and resets the DOM window between them. Files that still leak module state are detected and run isolated. On 16 open-source Vitest suites, fast mode was 9.6x faster than jsdom’s default on VueUse, 6.7x on MUI, 5.6x on Vuetify, and 4.7x on Radix.</p>
+<p>Those gains come with a caveat. How much fast mode helps depends entirely on how much of a suite’s time goes into reloading modules. The median across all 16 suites was 1.54x over jsdom’s default, and essentially no gain over warpdom’s own drop-in mode on the suites where sharing doesn’t pay. Against the fastest jsdom configuration that still kept every result correct, fast mode was slower on two suites. Measure it on your own suite before you rely on it.</p>
+<p>Whether or not you try warpdom, four questions are worth asking about your test DOM:.</p>
+<p>warpdom is young. It’s pre-1.0 and has far less mileage than jsdom, which has served the JavaScript ecosystem for well over a decade and on whose observable behavior warpdom deliberately builds. Like jsdom, warpdom has no layout engine, and some APIs are still missing. Each gap is tracked as a public concern. APIs that jsdom doesn’t have will come as opt-in features, so that default results stay identical to jsdom’s.</p>
+<p id="sec-end-4593">The broader lesson goes beyond any one library. The test DOM is infrastructure, and we’ve been treating it as a detail. Choosing one shouldn’t mean choosing between fast tests and tests you can trust. With measurement instead of guesswork, it doesn’t have to.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.infoworld.com/article/4251136/your-unit-tests-are-paying-an-unnecessary-dom-tax.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="industry-news-basis-completes-a-tax-workbook-2x-faster-with-gpt-6-6258.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #6258. Industry News: Basis completes a tax workbook 2x faster with GPT-6 Astra
+        </a>
+        
+        <a href="industry-news-us-treasury-financial-crimes-unit-becomes-latest-fe-5025.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5025. Industry News: US Treasury financial crimes unit becomes latest fed breach victim
+        </a>
+        
+        <a href="industry-news-banks-may-pass-on-15bn-tax-rise-to-customers-warns--3875.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3875. Industry News: Banks may pass on £1.5bn tax rise to customers, warns Bank of England chief
+        </a>
+        
+        <a href="industry-news-hsa-tax-benefits-3710.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #3710. Industry News: HSA Tax Benefits
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
