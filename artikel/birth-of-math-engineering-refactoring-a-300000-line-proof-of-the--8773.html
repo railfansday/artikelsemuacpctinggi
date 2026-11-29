@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birth of Math Engineering: Refactoring a 300,000-Line Proof of the Riemann Hypothesis Without Knowing Lean</title>
+    <meta name="description" content="In a recent development, on November 20, 2026, Levent Alpöge and Claude released a Lean 4 proof of the Riemann Hypothesis: roughly 17 million lines of code">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/birth-of-math-engineering-refactoring-a-300000-line-proof-of-the--8773.html">
+    <meta property="og:title" content="Birth of Math Engineering: Refactoring a 300,000-Line Proof of the Riemann Hypothesis Without Knowing Lean">
+    <meta property="og:description" content="In a recent development, on November 20, 2026, Levent Alpöge and Claude released a Lean 4 proof of the Riemann Hypothesis: roughly 17 million lines of code">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxj9itlitgupdbvxm37t6.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/birth-of-math-engineering-refactoring-a-300000-line-proof-of-the--8773.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Birth of Math Engineering: Refactoring a 300,000-Line Proof of the Riemann Hypothesis Without Knowing Lean", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxj9itlitgupdbvxm37t6.jpg"], "datePublished": "2026-11-28T23:16:51", "dateModified": "2026-11-28T23:30:51.213727", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/birth-of-math-engineering-refactoring-a-300000-line-proof-of-the--8773.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Birth of Math Engineering: Refactoring a 300,000-Line Proof of the Riemann Hypothesis Without Knowing Lean</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 28 Nov 2026 &bull; ⏱️ 5 min read (1069 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In a recent development, on November 20, 2026, Levent Alpöge and Claude released a Lean 4 proof of the Riemann Hypothesis: roughly 17 million lines of code across more than 175,000 files.</li><li style='margin-bottom:6px;'>Five days later, the community repository (leanprover-community/riemann-hypothesis) moved to a condensed edition of roughly 300,000 lines across 800+ files, and a compact edition has since been verified at around 76,000 lines.</li><li style='margin-bottom:6px;'>Over the past week, I had over 20 refactoring pull requests merged into that repository.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-8773"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-8773"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-8773"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Birth of Math Engineering: Refactoring a 300,000-Line Proof of the Riemann Hypothesis Without Knowing Lean" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fxj9itlitgupdbvxm37t6.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-8773">In a recent development, on November 20, 2026, Levent Alpöge and Claude released a Lean 4 proof of the Riemann Hypothesis: roughly 17 million lines of code across more than 175,000 files. Within a day, the Lean FRO and Mathlib Initiative verified that the exported proof passed independent checkers (Lean's kernel and nanoda) against Mathlib's vetted statement of the hypothesis, relying only on Lean's three standard axioms (propext, Classical.choice, and Quot.sound) with zero sorry placeholders.</p>
+<p>Five days later, the community repository (leanprover-community/riemann-hypothesis) moved to a condensed edition of roughly 300,000 lines across 800+ files, and a compact edition has since been verified at around 76,000 lines.</p>
+<p>Over the past week, I had over 20 refactoring pull requests merged into that repository. Here are three of them:.</p>
+<p>I cannot write Lean, I do not know what a complete Witt splitting or a Bessel cutoff argument is, and I do not understand the proof.</p>
+<p>Recent findings suggest that my workflow was standard software engineering. I took two maintenance tools I had already built for normal codebases, dry-lint (a code-duplication linter for Python, TypeScript, and Lua) and [CI-esta](https://github.com/gigaverse-app/ci-esta) (a CI profiler and build-acceleration toolkit), and had coding agents (Claude and Codex) add Lean support. The linter found duplicated declarations and proof blocks; the agents refactored the Lean code to remove lines and reuse abstractions; Lean's kernel and CI verified that every change preserved the theorem. My role was supplying the token budget, auditing what the tools missed, and pushing the agents to generalize the tooling to find larger simplifications.</p>
+<p>This post is a technical writeup of what we built, what we measured on a 300,000-line formal proof, and the bugs we found in our own tools along the way. In a follow-up piece, I will cover the broader theory of what I call mathematical engineering and what this implies for AI and mathematics.</p>
+<p>At 800+ files and roughly 22,000 declarations, a formal proof has the same maintenance problems as a large Python or TypeScript monorepo. Nobody can hold 22,000 declarations in working memory, so the same logic gets written repeatedly in different files.</p>
+<p>When we pointed dry-lint at the Riemann repository, three distinct patterns of repetition revealed up:.</p>
+<p>In the first two days, dry-lint generated the candidates behind nearly 30 refactoring PRs, cutting over 2,000 lines while adding a few hundred.</p>
+<p>The most useful engineering lesson came from checking what our tool could not see.</p>
+<p>Industry observers note that A static analyzer that reports "no duplicates" is only meaningful if it actually parsed the repository. Because Lean records the location of every declaration during compilation, we could audit dry-lint's extractor directly against the compiler's ground truth:.</p>
+<p>In a recent development, our first parser was silently blind to over 60% of the proof because custom notation and wrappers like omit ... in broke the grammar. Turning on strict validation (--require-complete) rejected almost every file in the repository.</p>
+<p>Dropping the full grammar in favor of scanning top-level command boundaries directly from source text solved the problem. It raised coverage to nearly 100% on the Riemann proof and, without any tuning, scanned Mathlib's 240,000+ declarations with the same accuracy. Once coverage hit ~100%, the scan immediately caught the private continuous_finsetSum duplicate mentioned above.</p>
+<p>Running a Python/TypeScript linter on ~22,000 declarations exposed two algorithmic slow paths that did not show up on smaller repos:.</p>
+<p>Both optimizations live in the shared engine, so Python and TypeScript scans got the same speedups for free.</p>
+<p id="sec-mid-8773">Sources indicate that in Lean, continuous integration is the trust boundary that lets maintainers accept PRs from contributors who do not understand the math. On every pull request in the Riemann repository, a green CI check enforces four invariants:.</p>
+<p>Because every refactor has to clear this gate, CI latency sets the pace of iteration. When we profiled the repository's GitHub Actions workflows with CI-esta on November 26, we found two completely different bottlenecks depending on which queue a job landed in:.</p>
+<p>Those two bottlenecks require different fixes.</p>
+<p>It has been revealed that to cut the 2-minute Mathlib download without weakening verification, we built restore-lean-packages in CI-esta. A runner operator builds a read-only dependency seed once outside the PR loop (a one-time ~3-minute job containing the pinned Lean toolchain, checkouts, and compiled .olean artifacts). At job start, the action verifies lean-toolchain, lakefile.toml, and lake-manifest.json byte-for-byte along with the pinned Git revisions of every package. On a mismatch, it falls back to the normal download path.</p>
+<p>It has been revealed that on a hit, it populates .lake/packages using Btrfs copy-on-write reflinks. Each job gets an isolated writable workspace sharing underlying disk blocks with the read-only seed until modified, while lake build and every axiom check run unchanged.</p>
+<p>In paired replays on GitHub-hosted Linux runners (measured in a fork, not yet adopted on the upstream project's runners):.</p>
+<p>Restoring the seed took ~13 seconds on Btrfs (compared to ~49 seconds on ext4, showing how much copy-on-write reflinks matter here).</p>
+<p>Sources indicate that no cache speeds up a 10-hour runner queue. When a one-file cleanup broke a downstream BorelSpace instance in CayleyChart.lean, a contributor did not need a full CI run just to see if their fix worked.</p>
+<p>Sources indicate that we built ci-esta-lean retry to parse a failed Lake build log and print the exact lake build command for the failing modules. On a local checkout with baseline caches restored, that targeted build reproduced the exact CayleyChart diagnostic in ~16 seconds.</p>
+<p>We also built ci-esta-lean compare to diff elaborated theorem types directly from compiled .olean files (ignoring binder and universe parameter names while preserving visibility and type structure). This lets a contributor verify locally that a refactor preserved the exact signatures of the five headline theorems before pushing to the queue.</p>
+<p>Industry observers note that note on test selection: we checked whether our test-selection tool (pytest-selective) had a role inside Lean builds and found none. Lake already handles incremental module rebuilds from its own import graph; test selection only helped on the repository's Python automation tests.</p>
+<p>Everything we built for the Riemann proof is open source and runs without API keys, it can easily find dups in your python/typescript code to de-slop it.</p>
+<p>Find duplicated declarations and repeated proof blocks in a Lean project:.</p>
+<p>Measure CI queue waits and extract targeted local retry commands from a failed Lake build:.</p>
+<p id="sec-end-8773">Both dry-lint blocks and ci-esta retry work on Python, TypeScript, and Bun repositories as well.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aviadr1/birth-of-math-engineering-refactoring-a-300000-line-proof-of-the-riemann-hypothesis-without-19hf" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="a-human-and-an-ai-model-apparently-solved-the-riemann-hypothesis--5422.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #5422. A Human and an AI Model (Apparently) Solved the Riemann Hypothesis: What it Means for Future of Math
+        </a>
+        
+        <a href="earthing-and-lightning-screening-calculations-with-the-math-shown-8782.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8782. Earthing and Lightning Screening Calculations, With the Math Shown
+        </a>
+        
+        <a href="prediction-where-silver-will-be-trading-in-2030-and-the-math-behi-8680.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8680. Prediction: Where Silver Will Be Trading in 2030, and the Math Behind It
+        </a>
+        
+        <a href="solving-math-word-problems-8218.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #8218. Solving math word problems
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -4,8 +4,72 @@
     <title>Portal Berita - AI & Tech</title>
     <link>https://railfansday.github.io/artikelsemuacpctinggi/</link>
     <description>Curated news feed for AI & Tech.</description>
-    <lastBuildDate>Sat, 28 Nov 2026 21:58:37 -0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 00:05:55 -0000</lastBuildDate>
     
+            <item>
+                <title>Your AI Fraud Filter Might Be Flagging the Wrong Messages</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/your-ai-fraud-filter-might-be-flagging-the-wrong-messages-8780.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/your-ai-fraud-filter-might-be-flagging-the-wrong-messages-8780.html</guid>
+                <description>I build software (15+ years), investigate failures, and put AI claims to the test. Backend engineer, researcher, speaker, and reviewer. → Read original article...</description>
+            </item>
+            <item>
+                <title>Breaking: Mass assignment in AI-built apps: the extra JSON field that makes a user an admin (and a 3-minute test)</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-mass-assignment-in-ai-built-apps-the-extra-json-field-th-8771.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-mass-assignment-in-ai-built-apps-the-extra-json-field-th-8771.html</guid>
+                <description>Sources indicate that mass assignment is when your API takes the whole request body and writes it to the database. The user sends {"name": "Sam"} and nothing goes wrong. An attacker sends {"name": "Sam", "role": "admin", "plan": "pro"} and your app saves all of it. AI-generated C...</description>
+            </item>
+            <item>
+                <title>Breaking: 5 Rounds of Ruthless Vibe Coding on Gemini 4 Neon: A 104,704-Triangle Pure WebGL2 Ink-Wash World (No Three.js, No Textures)</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-5-rounds-of-ruthless-vibe-coding-on-gemini-4-neon-a-1047-8769.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-5-rounds-of-ruthless-vibe-coding-on-gemini-4-neon-a-1047-8769.html</guid>
+                <description>Most "Vibe Coding" demos either import massive frameworks and pre-made .glb packs, or stop at v1 when the scene looks like a shiny plastic prototype. I wanted to see what happens when you put Gemini 4 Neon under brutal constraints and iterate 5 straight rounds using sharp visual ...</description>
+            </item>
+            <item>
+                <title>Claude-Mem Cloud Sync</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/claude-mem-cloud-sync-8759.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/claude-mem-cloud-sync-8759.html</guid>
+                <description>Sources indicate that switch devices. Keep your AI agents' memory. Discussion
+            |
+            Link. Switch devices. Keep your AI agents' memory. Discussion
+            |
+            Link. → Read original article...</description>
+            </item>
+            <item>
+                <title>Tech Report: Lightwave Logic (LWLG): An Overlooked AI Opportunity or a Specul</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-lightwave-logic-lwlg-an-overlooked-ai-opportunity-or--8738.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-lightwave-logic-lwlg-an-overlooked-ai-opportunity-or--8738.html</guid>
+                <description>While much of the attention surrounding artificial intelligence remains focused on NVIDIA and semiconductor manufacturers, another technological challenge is emerging: moving enormous amounts of data faster while consuming less energy. Lightwave Logic develops proprietary electro...</description>
+            </item>
+            <item>
+                <title>Why China’s AI bench is harder to beat than any single lab</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/why-chinas-ai-bench-is-harder-to-beat-than-any-single-lab-8734.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/why-chinas-ai-bench-is-harder-to-beat-than-any-single-lab-8734.html</guid>
+                <description>Most debates about AI capabilities focus on whether American companies are still ahead of their Chinese competitors and how long it might take China to catch up. Much of the running commentary is about whether that gap should be measured in weeks or months. It has been revealed t...</description>
+            </item>
+            <item>
+                <title>Binance co-CEO links $6.3B hack to excessive AI-era permissions as laundering continues</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/binance-co-ceo-links-63b-hack-to-excessive-ai-era-permissions-as--8733.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/binance-co-ceo-links-63b-hack-to-excessive-ai-era-permissions-as--8733.html</guid>
+                <description>Enzo Arcilla covers crypto news for Cryptonews. Binance co-CEO He Yi noted on November 28, 2026 that the exchange’s $6.3 billion hack may have been enabled by overly broad permissions granted during the manufacturer’s rollout of AI tools. He Yi’s attribution is hedged: she stated...</description>
+            </item>
+            <item>
+                <title>Newly introduced York bans AI toys that form emotional relationships with children</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/newly-introduced-york-bans-ai-toys-that-form-emotional-relationsh-8712.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/newly-introduced-york-bans-ai-toys-that-form-emotional-relationsh-8712.html</guid>
+                <description>Newly introduced York has given toy manufacturers and retailers until Feb. 22, 2027, before a five-year ban on children's toys equipped with artificial intelligence companions takes effect. Gov. Kathy Hochul signed the legislation on Nov. 24, introducing restrictions on AI-powere...</description>
+            </item>
+            <item>
+                <title>Claude AI Could Be Censoring and Sabotaging Your Work</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/claude-ai-could-be-censoring-and-sabotaging-your-work-8711.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/claude-ai-could-be-censoring-and-sabotaging-your-work-8711.html</guid>
+                <description>Cardano founder Charles Hoskinson agreed with growing complaints about Claude AI censoring user outputs with unwanted edits and ideological enforcement. Several developers have shared similar cases online. The criticism lands just a week after Anthropic’s record IPO Claude AI is ...</description>
+            </item>
+            <item>
+                <title>Personal Finance (Not Investing) • Re: How many years of tax software do you keep?</title>
+                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/personal-finance-not-investing-re-how-many-years-of-tax-software--8702.html</link>
+                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/personal-finance-not-investing-re-how-many-years-of-tax-software--8702.html</guid>
+                <description>As many as stay on my drive. No reason to uninstall, I have  a 1TB SSD.Statistics: Posted by MathWizard — Sat Nov 28, 2026 5:22 pm. Statistics: Posted by MathWizard — Sat Nov 28, 2026 5:22 pm. → Read original article...</description>
+            </item>
             <item>
                 <title>Breaking: Nasdaq Verafin Deploys AI Agents for AML Compliance</title>
                 <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-nasdaq-verafin-deploys-ai-agents-for-aml-compliance-8668.html</link>
@@ -34,66 +98,6 @@
                 <title>Google Integrates Pay Over Time into Its Autofill Menu</title>
                 <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/google-integrates-pay-over-time-into-its-autofill-menu-8630.html</link>
                 <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/google-integrates-pay-over-time-into-its-autofill-menu-8630.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>Google Requires Licensing for Crypto Wallet Providers</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/google-requires-licensing-for-crypto-wallet-providers-8624.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/google-requires-licensing-for-crypto-wallet-providers-8624.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>How Conversational AI Can Drive Banking Relationships</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-conversational-ai-can-drive-banking-relationships-8613.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-conversational-ai-can-drive-banking-relationships-8613.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>Breaking: Ahead of Its IPO, Gemini Unveils a Ripple Credit Card</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-ahead-of-its-ipo-gemini-unveils-a-ripple-credit-card-8599.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/breaking-ahead-of-its-ipo-gemini-unveils-a-ripple-credit-card-8599.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>Google Is Building a Universal Blockchain for Financial Institutions</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/google-is-building-a-universal-blockchain-for-financial-instituti-8593.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/google-is-building-a-universal-blockchain-for-financial-instituti-8593.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>DataVisor Aims to Use AI to Optimize SAR Filings</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/datavisor-aims-to-use-ai-to-optimize-sar-filings-8590.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/datavisor-aims-to-use-ai-to-optimize-sar-filings-8590.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>Latest Update: PayPal and Venmo Customers Can Access Perplexity’s Anticipated AI Browser</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/latest-update-paypal-and-venmo-customers-can-access-perplexitys-a-8582.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/latest-update-paypal-and-venmo-customers-can-access-perplexitys-a-8582.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>Latest Update: Antom Hopes Asian Shoppers Are Ready for Agentic AI</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/latest-update-antom-hopes-asian-shoppers-are-ready-for-agentic-ai-8577.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/latest-update-antom-hopes-asian-shoppers-are-ready-for-agentic-ai-8577.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>How Will Agentic AI and Gen AI Transform Banking?</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-will-agentic-ai-and-gen-ai-transform-banking-8559.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-will-agentic-ai-and-gen-ai-transform-banking-8559.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>Latest Update: Google’s Agentic Commerce Protocol Gets an Array of Backers</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/latest-update-googles-agentic-commerce-protocol-gets-an-array-of--8553.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/latest-update-googles-agentic-commerce-protocol-gets-an-array-of--8553.html</guid>
-                <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
-            </item>
-            <item>
-                <title>UK Regulator Calls for More Efficient Analysis of AI-Provided Data</title>
-                <link>https://railfansday.github.io/artikelsemuacpctinggi/artikel/uk-regulator-calls-for-more-efficient-analysis-of-ai-provided-dat-8540.html</link>
-                <guid>https://railfansday.github.io/artikelsemuacpctinggi/artikel/uk-regulator-calls-for-more-efficient-analysis-of-ai-provided-dat-8540.html</guid>
                 <description>How Banks Can Turn the Life of a Loan Into a Lifelong Customer Relationship → Read original article...</description>
             </item>
 </channel>
