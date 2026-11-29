@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://railfansday.github.io/artikelsemuacpctinggi/sitemap.xml
-Sitemap: https://railfansday.github.io/artikelsemuacpctinggi/feed.xml
+Sitemap: https://artikelsemua25.web.app/sitemap.xml
+Sitemap: https://artikelsemua25.web.app/feed.xml
 Crawl-delay: 1
