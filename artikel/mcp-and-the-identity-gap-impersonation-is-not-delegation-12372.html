@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP and the identity gap: Impersonation is not delegation</title>
+    <meta name="description" content="AI agents are forcing software engineers to confront an old identity problem in a latest form. When a person asks an agent to perform an action, there are ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/mcp-and-the-identity-gap-impersonation-is-not-delegation-12372.html">
+    <meta property="og:title" content="MCP and the identity gap: Impersonation is not delegation">
+    <meta property="og:description" content="AI agents are forcing software engineers to confront an old identity problem in a latest form. When a person asks an agent to perform an action, there are ">
+    <meta property="og:image" content="https://www.cio.com/wp-content/uploads/2026/11/4254760-0-89155900-1796065375-shutterstock_4241046341.jpg?quality=50&strip=all&w=1024">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/mcp-and-the-identity-gap-impersonation-is-not-delegation-12372.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "MCP and the identity gap: Impersonation is not delegation", "image": ["https://www.cio.com/wp-content/uploads/2026/11/4254760-0-89155900-1796065375-shutterstock_4241046341.jpg?quality=50&strip=all&w=1024"], "datePublished": "November 30, 2026", "dateModified": "2026-12-02T01:53:30.832978", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/mcp-and-the-identity-gap-impersonation-is-not-delegation-12372.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>MCP and the identity gap: Impersonation is not delegation</h1>
+        <div class="meta-line">🌐 Source: <strong>Cio</strong> &bull; 📅 November 3 &bull; ⏱️ 7 min read (1375 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>AI agents are forcing software engineers to confront an old identity problem in a latest form.</li><li style='margin-bottom:6px;'>When a person asks an agent to perform an action, there are at least two meaningful identities in the interaction:.</li><li style='margin-bottom:6px;'>Those identities may be related, but they are not interchangeable.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12372"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12372"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12372"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="MCP and the identity gap: Impersonation is not delegation" loading="lazy" src="https://www.cio.com/wp-content/uploads/2026/11/4254760-0-89155900-1796065375-shutterstock_4241046341.jpg?quality=50&amp;strip=all&amp;w=1024" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12372">AI agents are forcing software engineers to confront an old identity problem in a latest form.</p>
+<p>When a person asks an agent to perform an action, there are at least two meaningful identities in the interaction:.</p>
+<p>Those identities may be related, but they are not interchangeable.</p>
+<p>Sources indicate that today, much of the authentication infrastructure being used for agentic systems collapses them into one. The agent receives a token representing the user, then calls a downstream service as though it were that user. The result is convenient, familiar, and increasingly difficult to defend.</p>
+<p>The industry indicates the agent is acting on behalf of the user. The authorization system often records only the user as the actor.</p>
+<p>This is not a completely newly introduced problem. OAuth 2.0 Token Exchange, defined in RFC 8693, explicitly distinguishes between impersonation and delegation. The RFC describes token exchange mechanisms for both models and provides a way to express delegation semantics in security tokens. The distinction is straightforward.</p>
+<p>Recent findings suggest that impersonation means the acting party becomes indistinguishable from the subject. The downstream system sees the user. The agent disappears.</p>
+<p>According to recent reports, delegation means one party acts on behalf of another while remaining a distinct actor. The downstream system should be able to establish both who authorized the action and who actually performed it.</p>
+<p>Sources indicate that that difference matters because software systems do not merely need to know whether an action was permitted. They need to know who acted, under whose authority, for what purpose, and with what constraints. A user may authorize an agent to answer a question about a particular data set. That does not mean the agent should inherit every permission the user has. Nor does it mean the agent should be able to perform every action the user could perform manually.</p>
+<p>It has been revealed that delegation creates room for those distinctions. Impersonation erases them.</p>
+<p>Sources indicate that MCP’s common authorization flow is user-centric. It allows a client to make requests to an MCP server on behalf of a resource owner, but it does not consistently require the resource server to receive and enforce a distinct identity for the agent performing the action. That is a reasonable starting point for securing an interactive application. It is less satisfying as a complete identity model for autonomous or semi-autonomous agents.</p>
+<p>It has been revealed that the problem is not that MCP uses OAuth. The problem is that the common authorization pattern does not require the resource server to receive or enforce a distinct identity for the agent that is actually making the request.</p>
+<p>In practice, the token often answers one question: Which user is this request associated with?</p>
+<p>It does not necessarily answer the equally important question: Which agent performed this action?</p>
+<p>In deployments where the downstream service receives only the user’s identity, the result is functionally similar to user impersonation, even if the application describes the relationship as delegation. The distinction becomes especially vital when an agent is not a passive interface. Agents initiative, select tools, construct queries, interpret results, retry failed actions, and sometimes continue operating after the original user interaction has ended.</p>
+<p>An agent is not simply a upcoming user interface. It is an actor.</p>
+<p>If the architecture treats agents as first-class identities in one part of the control plane, then hides them behind human credentials at the data plane, the system is talking out of both sides of its mouth.</p>
+<p>A user’s permissions are designed around what that person may do across many contexts. An agent usually needs a much narrower set of permissions for a specific task. If the agent impersonates the user, it inherits the entire permission set. A privileged user produces a privileged agent, even when the task requires only a small subset of that authority. This undermines least privilege. It also makes temporary, purpose-bound access difficult to implement because the agent is carrying the user’s standing permissions into every interaction.</p>
+<p>Delegation allows the system to apply additional constraints:.</p>
+<p id="sec-mid-12372">The effective authority should be the result of those constraints, not simply a copy of the user’s access.</p>
+<p>A log entry that claims “[email protected] accessed payroll data” is incomplete if an agent performed the query. Did Alice personally run the query? Did she ask an agent to retrieve the information? Which agent acted? Which tool did it invoke? What instructions or policy governed the action? Those questions are not forensic details. They are part of the event itself.</p>
+<p>A useful audit record for agentic activity needs to preserve at least two identities:.</p>
+<p>It may also need the delegation chain, the task context, the scopes granted, the policy decision, and the resulting data access. Without that information, organizations cannot reliably distinguish a user mistake from an agent error, a compromised agent, a malicious tool, or a policy failure. They may know that an action occurred, but not which control should be revoked or which identity should be investigated.</p>
+<p>A human may authorize an agent to “prepare a report.” The agent may decide which systems to query, which filters to apply, and which tools to invoke. The user’s authorization is relevant, but it does not fully describe what happened.</p>
+<p>The agent introduced its own behavior into the process. It may have interpreted the request incorrectly, followed an unsafe instruction, selected an overly broad query, or continued operating after the user’s immediate attention moved elsewhere.</p>
+<p>Industry observers note that that does not make the agent a legal or moral person. It does make the agent a meaningful security actor. Security models should describe the system as it operates, not as we wish it operated.</p>
+<p>A proper agent authorization model does not need to replace user consent or eliminate identity providers. It needs to preserve the relationship between the identities involved.</p>
+<p>At minimum, a delegated token or request should be able to express:.</p>
+<p>Industry observers note that the resource server should be able to make an authorization decision using both the delegator and the actor. Logging systems should record both. Policy engines should be able to distinguish a human action from an agent action performed under delegated authority.</p>
+<p>Sources indicate that this does not mean every system needs to implement the same claims or token format. It does mean that the protocol must preserve the semantics instead of discarding them at the boundary. A user-centric token may be enough for simple applications. It is not enough as the default identity model for software that can independently reason, plan, and act.</p>
+<p>There is a temptation to treat impersonation as a temporary implementation detail. It works with existing permissions, existing APIs, and existing audit systems. It avoids creating upcoming agent identities and new authorization flows.</p>
+<p>That convenience is exactly why it is dangerous.</p>
+<p>Recent findings suggest that temporary shortcuts have a way of becoming permanent architecture. Once applications, data platforms, audit systems, and compliance processes are built around the assumption that every action belongs to a human user, introducing agent identity later becomes expensive and disruptive.</p>
+<p>The better time to model the agent is before the system depends on pretending it is not there.</p>
+<p>According to recent reports, MCP and the broader agent ecosystem are already moving toward more explicit delegated authorization. That is progress. But delegated authorization should not stop at the consent screen or token issuance step. The distinction must survive all the way to the resource server, policy decision, and audit record.</p>
+<p>Recent findings suggest that the central question is not whether an agent is “a user.” It is not. The question is whether the agent is an actor whose behavior affects security, authorization, privacy, and accountability. The answer is clearly yes.</p>
+<p>If an agent is an actor, then our protocols should represent it as one.</p>
+<p>Recent findings suggest that the human should remain visible as the principal who authorized the work. The agent should remain visible as the actor that performed it. The system should enforce the boundaries between them rather than collapsing both identities into a single credential.</p>
+<p id="sec-end-12372">Delegation is not a cosmetic improvement to impersonation. It is a more accurate model of what is actually happening. And when software architecture fails to model what is actually happening, it eventually paints itself into a corner.</p>
+<p style="margin-top: 25px;">
+<a href="https://www.cio.com/article/4254760/mcp-and-the-identity-gap-impersonation-is-not-delegation.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="norways-biggest-universities-resist-an-identity-crisis-made-in-am-12655.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12655. Norway's biggest universities resist an identity crisis made in America
+        </a>
+        
+        <a href="kucoins-security-guard-averts-4779m-in-scam-losses-as-impersonati-12596.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12596. KuCoin's Security Guard Averts $47.79M in Scam Losses as Impersonation Scams Jump 1,400%
+        </a>
+        
+        <a href="breaking-why-the-service-desk-must-rethink-identity-verification-12427.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12427. Breaking: Why the Service Desk Must Rethink Identity Verification
+        </a>
+        
+        <a href="conversational-ais-infrastructure-gap-how-to-keep-ai-agents-in-fr-12378.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12378. Conversational AI’s infrastructure gap: How to keep AI agents in front of customers
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

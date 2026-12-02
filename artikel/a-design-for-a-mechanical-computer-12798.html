@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A design for a mechanical computer</title>
+    <meta name="description" content="Contents: Background - Operation - FAQs - License. Discussion: https://mathstodon.xyz/@timhutton/117650488083356414. Github page for the project: https://g">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/a-design-for-a-mechanical-computer-12798.html">
+    <meta property="og:title" content="A design for a mechanical computer">
+    <meta property="og:description" content="Contents: Background - Operation - FAQs - License. Discussion: https://mathstodon.xyz/@timhutton/117650488083356414. Github page for the project: https://g">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/a-design-for-a-mechanical-computer-12798.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "A design for a mechanical computer", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-11-30T00:00:00+00:00", "dateModified": "2026-12-02T01:53:54.757254", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/a-design-for-a-mechanical-computer-12798.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>A design for a mechanical computer</h1>
+        <div class="meta-line">🌐 Source: <strong>Github</strong> &bull; 📅 30 Nov 2026 &bull; ⏱️ 9 min read (1872 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Discussion: https://mathstodon.xyz/@timhutton/117650488083356414.</li><li style='margin-bottom:6px;'>Github page for the project: https://github.com/timhutton/MechanicalComputer.</li><li style='margin-bottom:6px;'>Archived files: rule110.blend, rule110_script.py, rule110_components_table.ods.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12798"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12798"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12798"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="A design for a mechanical computer" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12798">Contents: Background - Operation - FAQs - License.</p>
+<p>Discussion: https://mathstodon.xyz/@timhutton/117650488083356414.</p>
+<p>Github page for the project: https://github.com/timhutton/MechanicalComputer.</p>
+<p>Archived files: rule110.blend, rule110_script.py, rule110_components_table.ods.</p>
+<p>Sources indicate that A few years ago I went to a talk by Sydney Padua, about her book and the project to build Charles Babbage’s Analytical Engine. She indicated some 3D animations she had made of some parts of it. It was inspiring stuff and got me interested in the idea of making a mechanical computer. But Babbage’s machine is enormous and may never be built!</p>
+<p>Recent findings suggest that image: A Lego model of part of the Difference Engine I made for a workshop. It has two numbered wheels, with cogs underneath showing that when you rotate one they both rotate. You can interpret their movement as adding two numbers together.</p>
+<p>It has been revealed that in 2010 I made a computer in a 2D cellular automata, based on a design from 1968. But it was enormous and may never be run to completion!</p>
+<p>More recently (October 2026) I went to an exhibition by Madeleine Shepherd where she showed some of her cellular automata knitting.</p>
+<p>Images: Madeleine Shepherd demonstrating her work on a knitting machine.</p>
+<p>According to recent reports, she was using a knitting machine which if you haven’t seen one is a device of some complexity. A carriage is pulled left and right across a bed of needles. Punched cards or a computer can be used to tell the machine which color to use for each stitch.</p>
+<p>These cellular automata are simple systems, could we implement them on the knitting machine with some cogs or something?</p>
+<p>Furthermore, if we used one of the universal cellular automata, it would actually become a full computer in its own right!</p>
+<p>And thus the Rule 110 Knitting Computer project was born.</p>
+<p>Rule 110 operates on a binary tape: 00000011010111011101111101010110000000.</p>
+<p>At each step the new value at a position is given by the current value and those of its neighbors:.</p>
+<p>Starting from 000000010000000 (a single black cell) we get this pattern:.</p>
+<p>Image: The output of rule 110 starting from a single cell in state 1.</p>
+<p>In our implementation we use sliding pegs as the data tape:.</p>
+<p>Image: A tape of pegs. Most are in the 0 position (down). One of them is in the 1 position (up).</p>
+<p>According to recent reports, these pegs are designed to have a little friction, so that they don’t vibrate out of position. But not too much, as we need to push them around.</p>
+<p>Sources indicate that the pegs are designed to work together with the sensors, which are little diamond shapes attached to rods. The rods are constrained to only move along their length, so as the carriage comes along the sensors translate the 0,1 position of a peg into a vertical motion of the rod.</p>
+<p>Images, video: Sensors moving past fixed pegs. Firstly one sensor, then a group of three sensors reading from three neighboring pegs.</p>
+<p>Industry observers note that the pegs cannot move beyond their end stops, which gives the sensors something to push against. This is what powers the mechanism.</p>
+<p>Note that the sensors don’t normally alter the peg positions but if the pegs are slightly out of position then the sensors will nudge them back. If the pegs are dramatically out of position then the sensor could go to the wrong side, or get jammed.</p>
+<p>Following the work of Anthony Zhang we make use of components that perform the following operations:.</p>
+<p>Image: A dark blue cog on a fixed axis inverts one rod (light blue) into another (magenta).</p>
+<p>By adding a gear with a fixed axis between two rods as shown we can perform the following operation: b = 1 - a.</p>
+<p>Note that the values here are in reference to the direction of the first rod.</p>
+<p>Image: A dark blue cog with its axis mounted on a dark purple rod.</p>
+<p>By mounting a cog on a moving rod we can take the average of two rods: c = (a + b) / 2.</p>
+<p>Image: A green cog with two radii.</p>
+<p>A gear with two radii can be used to multiply up the movement of a rod: b = a * 2.</p>
+<p>Of course it could also divide by 2, or apply any other factor.</p>
+<p>It is actually trivial to add or subtract a value - simply make the rod longer or shorter. You’ll see the occasional -1 mentioned below which is there to make the math work but these are just absorbed in the placement of the rods and don’t need extra components.</p>
+<p>Image: A red rod is pushed by an orange rod, and held back by a light blue rod and a magenta rod.</p>
+<p id="sec-mid-12798">It has been revealed that rods can push/pull each other, applying a min/max operation. In the example shown: d = max(min(a,b), c).</p>
+<p>One simple way to express the 110 rule is: rule110(A, B, C) = (not(A) AND B) OR (B XOR C).</p>
+<p>With our gears we can achieve this as follows:.</p>
+<p>The names of components here correspond to the objects in the Blender file which you can download to explore.</p>
+<p>To check the logic, see rule110_components_table.ods which computes the truth table:.</p>
+<p>Note that our mechanism isn’t a simple composition of AND, OR and NOT gates - we have saved a few gears and rods. And it might be possible to use still fewer moving parts.</p>
+<p>The whole mechanism looks like this:.</p>
+<p>Image: Cogs and rods in different colors, computing the 110 rule from the values on three sensors.</p>
+<p>According to recent reports, the three sensors A, B, C run along the pegs as seen before. At the moment when each is directly aligned with a peg the output rod (dark blue) is in the correct position for the output of rule 110.</p>
+<p>Sources indicate that to store the output we push a peg. But we can’t write it straight back to the input tape because this would affect the computation for the next step when the carriage moves along. So we write it to a separate tape for now, using actuators:.</p>
+<p>Image: An actuator (dark blue) pushing a peg.</p>
+<p>Recent findings suggest that this device physically pushes the peg one way or the other. Due to the way the sensors work, the range of movement isn’t the same as the full range of movement of the pegs, so we use little correctors (dark green) to nudge the pegs the remaining distance. These correctors are fixed to the carriage body (connections not shown) and don’t move with the actuator.</p>
+<p>Instead of using correctors we could use a gear to extend the movement of the actuators. This would work but would mean having more moving parts.</p>
+<p>Having written the output value to a peg in the second tape, we patch the first tape after the machine has passed:.</p>
+<p>Image: An updater (yellow) senses a peg in the bottom strip and pushes a peg in the top strip.</p>
+<p>We directly connect a sensor to an actuator using a rod as shown.</p>
+<p>Note that we need two of these, as the carriage must work when travelling in either direction. The updater on the leading side doesn’t do any harm since the tapes are the same at that point.</p>
+<p>So by moving the carriage back and forth across a length of pegs we run the rule 110 cellular automata:.</p>
+<p>Image: The machine after a few passes has computed a few iterations of the rule.</p>
+<p>Note that the second tape has inverted pegs compared to the first one. This is just a quirk of how the sensors and actuators work.</p>
+<p>With the two updaters there is a total of 33 moving parts (22 rods, 11 gears) not counting the pegs.</p>
+<p>It has been revealed that the pattern shown in the background of the image above is a visual placeholder for the output of the machine. The idea is that this will be knitting, which would actually hang down in the front. We haven’t worked out the details of the yarn selector but it would be controlled by sensor B, as shown with a little rod in the above image.</p>
+<p>Industry observers note that Q: What stage is this project at? A: The design stage. A sketch of the machine in action has been animated but lots of details are missing: support structures, output mechanism.</p>
+<p>Q: Can I 3D print the files? A: No not yet! Lots of work will be needed to add the support structures that will hold the rods and gears in the right place. Much experimentation is needed. Please let me know if you want to try!</p>
+<p>Recent findings suggest that Q: Will the machine work? A: Not proven. There might be too much friction. Anthony Zhang highlighted that his components work but the sensor-peg interaction in particular is unknown.</p>
+<p>Sources indicate that Q: How will the machine produce knitting? A: Not designed yet. I have hope that we can make it work - in theory we just need to hold the right yarn in the right place at the right time. See the videos by Sparks Curiosity for more about how knitting machines work. The separation of the pegs will likely need to be the same as the separation of the needles (typically 9mm or less) which could be tricky to manufacture.</p>
+<p>It has been revealed that Q: How will the boundary conditions work? What happens at each end of each row? A: In the current design this is unanswered, we just provide lots of pegs.</p>
+<p>Q: Can we program the machine to knit any pattern we want? A: No. The output in the current design is simply the output of the rule 110 cellular automata. It’s Turing-complete so can compute any output but that output is encoded in the pattern in some way, not just appearing directly on the tape.</p>
+<p>It has been revealed that Q: Can we get the machine to run rule 30 instead? A: With a few different gears, yes! You could swap out the ‘CPU’ for a different one, or even one that has switches for different behavior.</p>
+<p>Q: How does this machine compare with other projects? A: Anthony Zhang does some comparison of his gates to historical machines. I’ve seen a few other projects on youtube: 1, 2, 3, 4, 5. In general they seem slow or fragile.</p>
+<p>Sources indicate that Q: Will we be able to use the machine to compute something useful? A: No. Running rule 110 isn’t an efficient way to compute anything. Even the simplest programs would need tens of thousands or millions of pegs. This project is more of a proof of concept, as a demonstration of a simple computer.</p>
+<p>In a recent development, Q: What are the next steps? A: Let me know if you think we should actually try to build this thing. We would need to add the support stuctures, make some test components, and design the knitting bits.</p>
+<p>The rule110.blend file is available under CC BY-NC-SA 4.0 as work derived from that of Anthony Zhang: https://anthony-zhang.me/blog/rod-logic/.</p>
+<p>The Python scripts are available under GPL3, as work derived from the Blender Python API: https://www.blender.org/about/license/.</p>
+<p id="sec-end-12798">All other files are available under CC BY-NC-SA 4.0.</p>
+<p style="margin-top: 25px;">
+<a href="https://timhutton.github.io/2026/11/30/mechanical-computer.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="carnegie-mellons-school-of-computer-science-is-putting-full-class-12901.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12901. Carnegie Mellon's School of Computer Science is putting full classroom lectures from its faculty on YouTube for free
+        </a>
+        
+        <a href="the-computer-that-brought-business-into-the-digital-age-turns-75-12663.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12663. The computer that brought business into the digital age turns 75
+        </a>
+        
+        <a href="tech-report-infleqtion-inc-infq-stock-rallies-as-nvidia-research--11939.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11939. Tech Report: Infleqtion, Inc. (INFQ) Stock: Rallies as NVIDIA Research Center Secures Quantum Computer
+        </a>
+        
+        <a href="tech-report-personal-consumer-issues-re-new-computer-11172.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11172. Tech Report: Personal Consumer Issues • Re: New computer
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LVD in Ten Minutes</title>
+    <meta name="description" content="Ten minutes is not much time to explain an architecture, but the core of Layered Volatility Decomposition fits inside it. Sort your code by how often it ch">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/lvd-in-ten-minutes-12569.html">
+    <meta property="og:title" content="LVD in Ten Minutes">
+    <meta property="og:description" content="Ten minutes is not much time to explain an architecture, but the core of Layered Volatility Decomposition fits inside it. Sort your code by how often it ch">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffrofd95uzhgfnaavzsi0.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/lvd-in-ten-minutes-12569.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "LVD in Ten Minutes", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffrofd95uzhgfnaavzsi0.png"], "datePublished": "2026-12-02T01:51:28", "dateModified": "2026-12-02T01:53:42.327614", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/lvd-in-ten-minutes-12569.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>LVD in Ten Minutes</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 7 min read (1320 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Ten minutes is not much time to explain an architecture, but the core of Layered Volatility Decomposition fits inside it.</li><li style='margin-bottom:6px;'>Most architecture diagrams are drawn around function: here is the ordering module, there is the billing module.</li><li style='margin-bottom:6px;'>The book defines volatility as the expected frequency of change of a component.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12569"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12569"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12569"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="LVD in Ten Minutes" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Ffrofd95uzhgfnaavzsi0.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12569">Ten minutes is not much time to explain an architecture, but the core of Layered Volatility Decomposition fits inside it. Sort your code by how often it changes. Let the fast-moving parts lean on the slow-moving ones, and never the reverse. Nine layers, two axioms and a few command-line tools all grow out of that one habit.</p>
+<p>Most architecture diagrams are drawn around function: here is the ordering module, there is the billing module. LVD starts from a different question, inherited from Juval Löwy's volatility-based decomposition. Instead of asking what a component does, ask how often it is likely to change, and what tends to change alongside it.</p>
+<p>The book defines volatility as the expected frequency of change of a component. You can measure it looking backwards, by counting the commits that touched the component in a given period, or estimate it looking forwards, from what the business is likely to demand next.</p>
+<p>Picture a ride-sharing app. The definition of a fare and the list of supported currencies hardly ever move. The wrapper around the maps vendor changes when the vendor does. Surge-pricing rules get adjusted every few weeks, and the driver screens are redesigned every sprint. A functional split files all four under "rides", so a copy tweak and a currency type share a module and a release schedule. A volatility split pulls them apart, and each one moves at its own speed.</p>
+<p>It has been revealed that the shift is subtle but it changes every later decision. Rather than asking which layers a system needs, you ask which levels of volatility exist in it and how they should relate to one another. Rather than asking how to organise the domain model, you ask which domain concepts are settled and which are still moving. The answers produce boundaries that follow the pace of change, so a fast-moving concern stays fenced in even when it is logically part of the same feature as a slow one.</p>
+<p>Industry observers note that separating code by speed is only half the idea. The other half is how the pieces may relate. Suppose component A depends on component B. Whenever B changes, A might have to change too, so A can never be calmer than B. The book expresses this as an effective volatility: the larger of A's own rate and B's rate.</p>
+<p>Recent findings suggest that that is why direction matters so much. A calm component that imports a busy one quietly becomes busy itself, and the stability you designed in has gone. The remedy is the Volatility Ordering Principle: depend only on things at least as stable as you are. Fast code leans on slow code.</p>
+<p>It has been revealed that against the ruleWith the ruleUI ν 1.0Schema ν 0.3depends onUI ν 1.0Schema ν 0.3depends onSchema now changes at 1.0Schema stays at 0.3An arrow points from the dependent to what it depends on. A dependency pointing upward drags a stable layer up to the speed of the layer above it.</p>
+<p>LVD turns the principle into a ladder. Components live in numbered layers, each with a coefficient ν for its expected volatility (formally, the average over the components inside it). A component may depend on its own layer or on layers beneath it, and between two different layers the arrow must point strictly down. Because no arrow ever climbs, you cannot walk a loop through the graph, so the architecture has no circular dependencies by construction.</p>
+<p>Reading from the calmest rung to the busiest:.</p>
+<p>The book's argument is that three tiers leave awkward gaps, namely protocol adapters, AI agents and the guidance that teaches them, and that making each a first-class layer closes the gaps. What the rule needs from the coefficients is their order, so every layer can be asked the same question: does anything above me depend on me, and does anything I depend on sit above me?</p>
+<p>If you want each layer unpacked, the nine-layer walkthrough does that. If you want the whole ladder on one page, there is a cheat sheet.</p>
+<p id="sec-mid-12569">Go back to the pieces from the start of the article and give each one an address.</p>
+<p>Now watch how three changes travel. A redesigned booking screen touches only the top layer. A fresh maps vendor means rewriting one adapter and nothing else. A new currency changes a Schema definition, so the change fans upward through every layer that handles fares, and it deserves a careful review and a migration plan. The further down a change lands, the wider its reach, which is exactly why the lowest layers are meant to change least.</p>
+<p>The ladder alone leaves two spots where trouble can still slip in, and the book closes each with an axiom.</p>
+<p>In a recent development, axiom A5 concerns Tools. In most layers a component may use a sibling as long as no loop forms. In the Tools layer it may not: no tool depends on another tool. Business operations that import each other are a fast route to tangled, hard-to-test code, so a workflow spanning several tools is sequenced by a caller above them. A companion article makes the full case.</p>
+<p>According to recent reports, axiom A6 is newly introduced in the second edition and governs the UI. A screen may import Schema and Utils, plus the published contracts of the API, MCP, Skills and Agents layers: a generated typed client, a tool descriptor, the type definitions of an agent's events. It may not import Resources or Tools, or anyone's implementation. A browser is a device you do not control, so database clients, secrets and business rules should never be shipped to it.</p>
+<p>Both axioms only remove permitted dependencies; neither adds any. Taking edges out of a graph with no cycles cannot create a cycle, which is why the book's proof of acyclicity survives them, and survives the growth from the first edition's eight layers to nine.</p>
+<p>A layer diagram that nobody enforces rots promptly, and the book knows it. Its own summary of what LVD adds to volatility-based thinking has four items: nine layers for fine-grained stratification, dependency rules enforced by tooling, a way of organising domains inside each layer, and modern concerns such as AI agents and protocol adaptation promoted to first-class layers. The benefits it claims are lower change impact, better testability and a clearer architecture.</p>
+<p>Recent findings suggest that the book's tooling covers that side: lvd-lint for checking the layer rules, lvd-diagram for drawing the layers and lvd-metrics for measuring architectural quality. These are easiest to apply when each layer has a visible home in the source tree, which is the idea behind the folder-as-layer principle.</p>
+<p>You can feel the logic of the model before adopting any of its structure. Ask your version history which files change most:.</p>
+<p>It has been revealed that that is the historical measure of volatility in its crudest form. For each file near the top of the list, check what imports it. A busy file with calm files depending on it is a place where the rule is already being broken, and it points to something that either moves up the ladder or needs decoupling from its stable callers.</p>
+<p>Recent findings suggest that then look at the bottom of the list. Files that almost nothing touches, yet nearly everything imports, are your Schema and Utils in all but name. Giving them an explicit layer, and a rule that keeps them clean, is usually the cheapest first step.</p>
+<p>The book spreads twenty chapters across five parts: foundations, a per-layer methodology, comparative studies with two case studies, practical implementation (tooling, testing, migration, anti-patterns) and advanced topics such as microservices and domain-driven design. Practitioners are advised to skim the foundations, then spend their time on the layer chapters and the implementation part. This article is the fast route; the book supplies the definitions, the proofs and the worked systems behind each claim.</p>
+<p id="sec-end-12569">Originally published at neuralnair.com.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/neuralnair/lvd-in-ten-minutes-16m5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-can-i-start-cron-every-5-minutes-from-now-12598.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12598. Tech Report: Can I start cron every 5 minutes from now?
+        </a>
+        
+        <a href="the-nine-layers-of-lvd-explained-12572.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12572. The Nine Layers of LVD, Explained
+        </a>
+        
+        <a href="buy-the-asx-retail-dip-before-interest-rates-fall-ten-cap-states-11645.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11645. Buy the ASX retail dip before interest rates fall, Ten Cap states
+        </a>
+        
+        <a href="ten-exciting-chinese-suvs-hitting-uk-roads-in-2027-could-one-be-t-11298.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11298. Ten exciting Chinese SUVs hitting UK roads in 2027, could one be the next 'Temu Range Rover' sales sensation?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

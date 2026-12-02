@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nine Layers of LVD, Explained</title>
+    <meta name="description" content="Open any codebase that has been alive for five years and ask which files changed last week. It is never a random sample. Login screens, prompts and pricing">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/the-nine-layers-of-lvd-explained-12572.html">
+    <meta property="og:title" content="The Nine Layers of LVD, Explained">
+    <meta property="og:description" content="Open any codebase that has been alive for five years and ask which files changed last week. It is never a random sample. Login screens, prompts and pricing">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqm2jleepcvzplodo96c0.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/the-nine-layers-of-lvd-explained-12572.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "The Nine Layers of LVD, Explained", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqm2jleepcvzplodo96c0.png"], "datePublished": "2026-12-02T01:51:24", "dateModified": "2026-12-02T01:53:42.422011", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/the-nine-layers-of-lvd-explained-12572.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>The Nine Layers of LVD, Explained</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 02 Dec 2026 &bull; ⏱️ 8 min read (1599 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Open any codebase that has been alive for five years and ask which files changed last week.</li><li style='margin-bottom:6px;'>Industry observers note that LVD asks a single question of every piece of code: how often will this change?</li><li style='margin-bottom:6px;'>In a recent development, the order has a consequence, and it is the one rule that holds the whole model together.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-12572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-12572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-12572"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="The Nine Layers of LVD, Explained" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqm2jleepcvzplodo96c0.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-12572">Open any codebase that has been alive for five years and ask which files changed last week. It is never a random sample. Login screens, prompts and pricing rules churn constantly, while the type definitions at the bottom of the repository barely move. Layered Volatility Decomposition takes that pattern seriously and turns it into nine layers, ordered from the most stable code in a system to the least.</p>
+<p>Industry observers note that LVD asks a single question of every piece of code: how often will this change? The answers are stacked into a ladder. Each rung is a layer, and each layer carries a volatility coefficient, written ν, that runs from 0.3 for Schema up to 1.0 for the UI. Treat the numbers as a ranking rather than a measurement. What matters is the order.</p>
+<p>In a recent development, the order has a consequence, and it is the one rule that holds the whole model together. Code may depend on its own layer or on a layer beneath it, never on one above. Fast-moving code leans on slow-moving code. The reverse would force a stable foundation to be rebuilt every time somebody rewords a button label. And because every dependency points downward, the dependency graph cannot contain a cycle, however large the system grows.</p>
+<p>Sources indicate that L9 UIν 1.0L8 Agentsν 0.97L7 Skillsν 0.95L6 MCP + Authν 0.9L5 API + Authν 0.85L4 Toolsν 0.8L3 Resourcesν 0.6L2 Utilsν 0.4L1 Schemaν 0.3changesoftenchanges dependenciespoint downThe nine layers. Volatility rises toward the top; dependencies flow toward the bottom.</p>
+<p>It has been revealed that two layers carry an extra rule of their own, Tools and the UI. We will meet both below.</p>
+<p>Schema holds the vocabulary of the system: types, validation rules and the contracts that layers use to talk to each other. It depends on nothing and contains definitions rather than behaviour. Changing a schema means touching every consumer, which is exactly why it sits at the bottom. You want those changes to be rare and deliberate.</p>
+<p>According to recent reports, utils is where pure functions live. Give one the same inputs and it returns the same output, with no network, no clock and no storage involved. Late-fee arithmetic, date handling and formatting all belong here. These functions change when a business rule changes rather than when infrastructure does, and testing them needs no setup at all.</p>
+<p>It has been revealed that everything that touches the outside world lives in Resources : databases, payment providers, search engines, legacy systems and vendor APIs. Each is wrapped so that the rest of the code sees an interface shaped like your domain instead of theirs. At ν = 0.6 this layer changes more often than the pure code below it, mostly because vendors change on their own schedule. When they do, the damage stays inside one adapter. This is also where retries, circuit breakers and caching belong, so that resilience is written once instead of scattered through the business logic. The payoff indicates up on the day a vendor is replaced: you rewrite one adapter, and everything above it carries on as before.</p>
+<p>If you want the patterns in detail, start with four patterns that keep external systems at arm's length.</p>
+<p>Recent findings suggest that tools package business logic and orchestration as self-contained operations. Each takes validated input defined in Schema, uses pure calculations from Utils, and delegates anything with side effects to Resources. Think of a tool as the unit that an API route or an agent can call: renew a loan, reserve a title, waive a fee. At ν = 0.8 this is where the product team spends its week.</p>
+<p>The layer has one rule that no other layer shares: Axiom A5 says a tool may never depend on another tool. It looks strict until you count what sideways imports cost. They create cycles the moment two tools need each other, they spread every change across more files than it should touch, and they make a unit test drag in half the layer. When two tools seem to need one another, the shared part moves down, or the workflow is orchestrated from above. The reasoning behind this is unpacked in why tools must never depend on each other.</p>
+<p>API + Auth (ν = 0.85) is the layer that adapts tools to a wire protocol. REST, GraphQL and gRPC interfaces live here, together with an authentication and authorization sublayer that decides who may call what. The layer translates; it should not decide anything about the business.</p>
+<p>MCP + Auth (ν = 0.9) does a similar job for AI models. The Model Context Protocol gives models a standard way to discover and call tools, and this layer is where a system exposes them, with its own answer to the question of who is asking. Both layers sit above Tools because protocols and AI capabilities evolve faster than the business rules underneath them.</p>
+<p id="sec-mid-12572">In a recent development, once agents enter a system, a latest kind of knowledge appears: how and when to use the tools. Skills (ν = 0.95) capture it as documentation that agents consume, and LVD treats that documentation as code: versioned, reviewed and testable, rather than a pile of prompts nobody owns.</p>
+<p>It has been revealed that agents (ν = 0.97) sit above skills. An agent decides which tools to call, in what order, to reach a goal. Its instructions and configuration are tuned constantly, which is why it ranks among the most volatile code you own. The second edition places the coefficient at 0.97 rather than 1.0, to leave room for one more layer above it.</p>
+<p>In a recent development, that extra room is for the screen. The first edition drew the model's boundary just below the interface and treated it as an outside customer of the system. Real projects rarely work that way. The front end sits in the same repository, imports the same type definitions and is edited by the same developers, so the model mentioned nothing about where the fastest-changing code of all should go.</p>
+<p>It has been revealed that why above Agents? Follow the dependency rule. A screen that shows an agent's conversation has to understand what the agent emits: its stream of events, the questions it asks before acting, the shapes of the results its tools return. Whatever is built on that contract inherits its churn, and the interface adds its own redesigns and experiments on top. Nothing below has any reason to import a screen.</p>
+<p>In a recent development, axiom A6 then limits what the UI itself may reach. It may use Schema and Utils, plus the published contracts of the API, MCP, Skills and Agents layers: a typed client generated from an OpenAPI description, an MCP tool descriptor, an agent's event types. It may not touch Resources or Tools, and it may not import anyone's implementation. A browser is a device you do not control, so database clients, secrets and business rules have no business shipping to it, and A6 turns that from a review comment into a structural rule.</p>
+<p>The easiest way to feel why the order matters is to follow a few changes through an imaginary library-lending system and watch how far each one travels.</p>
+<p>Sources indicate that A designer wants a friendlier empty state on the loans page. That is a UI change. It touches one folder in the top layer, and nothing beneath it can notice, because nothing beneath it is allowed to know the screen exists. It can ship on a Tuesday afternoon without a second thought.</p>
+<p>The payment provider retires an old API version. The pain lands in Resources, in the one adapter that talks to that provider. The tools that charge late fees keep calling the same domain-shaped interface and never learn that anything happened. The change is annoying, but it has a fence around it.</p>
+<p>The library introduces a upcoming loan period for DVDs. Now the change reaches Schema, because the definition of a loan itself has moved. Every layer that uses loans has to be revisited, so this is the one to plan carefully, review slowly and roll out with a migration. That is not a flaw. It is the reason Schema is the slowest-moving layer: its changes are the expensive ones, so the architecture arranges for there to be few of them.</p>
+<p>Sources indicate that notice the pattern. The further down a change lands, the wider its blast radius, and the further up a layer sits, the more freely it can be changed. LVD simply makes that trade-off explicit and gives every file an address on the scale.</p>
+<p>It has been revealed that when you are unsure where a piece of code belongs, ask what it depends on and what depends on it. If placing it forces an upward import, either the code is in the wrong layer or it is leaning on the wrong thing. That single check catches most architectural drift long before it turns into a tangle.</p>
+<p>In a recent development, the model also asks for the layers to be visible. Give each layer its own top-level folder and the rule becomes something a linter can check on every commit, which is the idea behind the folder-as-layer principle. If you would like the whole ladder on one page to pin beside your monitor, the nine-layer cheat sheet is the short version, and the rules of LVD state the dependency axioms precisely.</p>
+<p>The book gives each of these layers a full chapter or more, with formal definitions, patterns and worked examples. This article is the map.</p>
+<p id="sec-end-12572">Originally published at neuralnair.com.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/neuralnair/the-nine-layers-of-lvd-explained-pbc" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="ab-testing-explained-three-methods-one-082-point-retention-drop-12685.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12685. A/B Testing Explained: Three Methods, One 0.82-Point Retention Drop
+        </a>
+        
+        <a href="lvd-in-ten-minutes-12569.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #12569. LVD in Ten Minutes
+        </a>
+        
+        <a href="algo8-ai-reports-record-third-quarter-revenue-of-20-million-and-n-11536.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11536. Algo8 AI Reports Record Third Quarter Revenue of $2.0 Million and Nine-Month Revenue of $3.7 Million
+        </a>
+        
+        <a href="business-confidence-hits-nine-month-high-as-firms-brace-for-decem-10674.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #10674. Business confidence hits nine-month high as firms brace for December OCR hike
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
