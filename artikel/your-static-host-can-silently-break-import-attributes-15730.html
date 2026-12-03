@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Static Host Can Silently Break Import Attributes</title>
+    <meta name="description" content="Your local dev server has been quietly lying to you. In a recent development, you write import config from './settings.json' with { type: 'json' };, run it">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/your-static-host-can-silently-break-import-attributes-15730.html">
+    <meta property="og:title" content="Your Static Host Can Silently Break Import Attributes">
+    <meta property="og:description" content="Your local dev server has been quietly lying to you. In a recent development, you write import config from './settings.json' with { type: 'json' };, run it">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Fimport-attributes-json-modules.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/your-static-host-can-silently-break-import-attributes-15730.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Your Static Host Can Silently Break Import Attributes", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Fimport-attributes-json-modules.png"], "datePublished": "2026-12-03T06:42:15", "dateModified": "2026-12-03T06:51:07.431564", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/your-static-host-can-silently-break-import-attributes-15730.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Your Static Host Can Silently Break Import Attributes</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 03 Dec 2026 &bull; ⏱️ 4 min read (778 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Your local dev server has been quietly lying to you.</li><li style='margin-bottom:6px;'>In a recent development, you write import config from './settings.json' with { type: 'json' };, run it locally, and it works — the object shows up, no bundler, no fetch, no JSON.parse.</li><li style='margin-bottom:6px;'>The only thing that's different is which server answered the request — and what header it decided to send back.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-15730"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-15730"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-15730"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Your Static Host Can Silently Break Import Attributes" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fbestpractic.org%2Fmedia%2Fcovers%2Fimport-attributes-json-modules.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-15730">Your local dev server has been quietly lying to you.</p>
+<p>In a recent development, you write import config from './settings.json' with { type: 'json' };, run it locally, and it works — the object shows up, no bundler, no fetch, no JSON.parse. You ship it. Same code, same file, same browser. It throws.</p>
+<p>Nothing in your diff changed. The only thing that's different is which server answered the request — and what header it decided to send back.</p>
+<p>This is a real, newly-usable browser feature — import attributes — and it comes with a gotcha specific enough that it will cost someone a deploy before they learn it from a blog post instead of a stack trace.</p>
+<p>Sources indicate that for as long as ES modules have existed, importing a JSON file meant one of three things: let your bundler's loader rewrite it into JS at build time, fetch() it and await res.json(), or — in Node — just require() it and hope you never ship that file over the network. There was no way to say "this import is JSON" directly in module syntax, because the module system had no concept of a non-JavaScript module at all.</p>
+<p>Sources indicate that import attributes close that gap. You add a with { type: 'json' } clause to the import, and the module loader treats the target as data, not code:.</p>
+<p>This is a Baseline newly available feature — it's been shipping in Chrome since version 123 (March 2024), and Firefox and Safari have since caught up, so all three engines understand the syntax today. "Newly available" is doing real work in that sentence, though: Baseline doesn't call this widely available until roughly 30 months of universal support have passed, which lands around late 2027. If any part of your audience is on an older point release, check before you rely on it as the only path.</p>
+<p>▶️ Open the interactive playground →.</p>
+<p>Runs right in your browser — poke at it and watch the concept react live.</p>
+<p id="sec-mid-15730">Say your import throws in production. The instinctive first move is to assume you wrote the import wrong, so you try variations:.</p>
+<p>Both are wrong, for different reasons, and neither error message tells you the actual problem.</p>
+<p>assert { type: 'json' } is the previous version of this proposal. MDN now documents it as non-standard — the syntax moved from assert to with as the feature advanced through standardization, and engines are converging on with as the only one that keeps working. If a tutorial you're reading uses assert, it predates the rename.</p>
+<p>The named import is wrong for a completely different reason that has nothing to do with syntax age: JSON modules only ever have a default export. There is no mechanism for turning top-level JSON keys into named bindings — a JSON document doesn't have "exports," it has one value, and that value is what import config from … binds to. import { apiBase } from … isn't almost-right. It's not a thing the spec defines, for any version of the syntax.</p>
+<p>Industry observers note that neither of those was the actual bug, though. The actual bug was never in the import statement at all.</p>
+<p>It has been revealed that here's the part that matters more than the syntax: a browser does not decide a response is JSON because the URL ends in .json. It decides based on one thing — the Content-Type header the server actually sent back with the response.</p>
+<p>Your local dev server (Vite, the Next.js dev server, http-server, whatever) almost certainly serves .json files with Content-Type: application/json out of the box, because its MIME-type table knows the extension. That's why it works locally without you ever thinking about it.</p>
+<p>Plenty of production hosts don't make that same choice as reliably. A plain static file server with an incomplete or custom MIME map, an S3-style bucket where metadata was set by whatever uploaded the file, a reverse proxy with a default_type fallback — any of these can hand back text/plain, application/octet-stream, or nothing at all for a .json file, and still serve the bytes correctly. Your file is fine. Your JSON is valid. The header lies about what it is, and the module loader takes the header's word over the filename's.</p>
+<p>Open your browser's network tab, request the same .json file from your production host, and check the response headers. If Content-Type isn't a JSON type — application/json, or anything ending in +json — that import was never going to succeed there, no matter how you spelled the import statement.</p>
+<p id="sec-end-15730">The check is strict on purpose. It's the same philosophy that already governs.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/parsajiravand/your-static-host-can-silently-break-import-attributes-56g3" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="latest-update-new-tzrat-android-malware-silently-livestreams-vict-15582.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15582. Latest Update: New TZRat Android malware silently livestreams victims’ screens
+        </a>
+        
+        <a href="latest-tzrat-android-malware-silently-hijacks-phones-and-streams--15572.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15572. Latest TZRat Android Malware Silently Hijacks Phones and Streams Victims' Screens
+        </a>
+        
+        <a href="cbp-preps-fresh-rules-for-foreign-businesses-to-import-goods-in-2-15496.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15496. CBP preps fresh rules for foreign businesses to import goods in 2027
+        </a>
+        
+        <a href="can-a-us-nvidia-stake-break-nasdaq-futures-fed-trap-15277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15277. Can a U.S. Nvidia Stake Break Nasdaq Futures' Fed Trap?
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
