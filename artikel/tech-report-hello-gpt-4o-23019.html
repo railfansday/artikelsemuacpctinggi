@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: Hello GPT-4o</title>
+    <meta name="description" content="We’re announcing GPT‑4o, our latest flagship model that can reason across audio, vision, and text in real time. All videos on this page are at 1x real time">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-hello-gpt-4o-23019.html">
+    <meta property="og:title" content="Tech Report: Hello GPT-4o">
+    <meta property="og:description" content="We’re announcing GPT‑4o, our latest flagship model that can reason across audio, vision, and text in real time. All videos on this page are at 1x real time">
+    <meta property="og:image" content="https://images.ctfassets.net/kftzwdyauwt9/4hxowKfhJ6Q3bVMqGsosjS/97103375a2334386e2f2e66bc648664a/GPT-4o.png?w=1600&h=900&fit=fill">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-hello-gpt-4o-23019.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: Hello GPT-4o", "image": ["https://images.ctfassets.net/kftzwdyauwt9/4hxowKfhJ6Q3bVMqGsosjS/97103375a2334386e2f2e66bc648664a/GPT-4o.png?w=1600&h=900&fit=fill"], "datePublished": "2024-05-13T10:05:00", "dateModified": "2026-12-04T20:41:30.990021", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-hello-gpt-4o-23019.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: Hello GPT-4o</h1>
+        <div class="meta-line">🌐 Source: <strong>Openai</strong> &bull; 📅 13 May 2024 &bull; ⏱️ 8 min read (1599 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>We’re announcing GPT‑4o, our latest flagship model that can reason across audio, vision, and text in real time.</li><li style='margin-bottom:6px;'>Industry observers note that GPT‑4o (“o” for “omni”) is a step towards much more natural human-computer interaction—it accepts as input any combination of text, audio, image, and video and generates any combination of text, audio, and image outputs.</li><li style='margin-bottom:6px;'>Industry observers note that prior to GPT‑4o, you could use Voice Mode⁠ to talk to ChatGPT with latencies of 2.8 seconds (GPT‑3.5) and 5.4 seconds (GPT‑4) on average.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-23019"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-23019"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-23019"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: Hello GPT-4o" loading="lazy" src="https://images.ctfassets.net/kftzwdyauwt9/4hxowKfhJ6Q3bVMqGsosjS/97103375a2334386e2f2e66bc648664a/GPT-4o.png?w=1600&amp;h=900&amp;fit=fill" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-23019">We’re announcing GPT‑4o, our latest flagship model that can reason across audio, vision, and text in real time.</p>
+<p>All videos on this page are at 1x real time.</p>
+<p>Learn about OpenAI’s latest model:.</p>
+<p>Guessing May 13th’s announcement.</p>
+<p>Industry observers note that GPT‑4o (“o” for “omni”) is a step towards much more natural human-computer interaction—it accepts as input any combination of text, audio, image, and video and generates any combination of text, audio, and image outputs. It can respond to audio inputs in as little as 232 milliseconds, with an average of 320 milliseconds, which is similar to human response time⁠(opens in a upcoming window) in a conversation. It matches GPT‑4 Turbo performance on text in English and code, with significant improvement on text in non-English languages, while also being much faster and 50% cheaper in the API. GPT‑4o is especially better at vision and audio understanding compared to existing models.</p>
+<p>Two GPT‑4os interacting and singing.</p>
+<p>GPT‑4o with Andy, from BeMyEyes in London.</p>
+<p>Customer service proof of concept.</p>
+<p>Industry observers note that prior to GPT‑4o, you could use Voice Mode⁠ to talk to ChatGPT with latencies of 2.8 seconds (GPT‑3.5) and 5.4 seconds (GPT‑4) on average. To achieve this, Voice Mode is a pipeline of three separate models: one simple model transcribes audio to text, GPT‑3.5 or GPT‑4 takes in text and outputs text, and a third simple model converts that text back to audio. This process means that the main source of intelligence, GPT‑4, loses a lot of information—it can’t directly observe tone, multiple speakers, or background noises, and it can’t output laughter, singing, or express emotion.</p>
+<p>Sources indicate that with GPT‑4o, we trained a single upcoming model end-to-end across text, vision, and audio, meaning that all inputs and outputs are processed by the same neural network. Because GPT‑4o is our first model combining all of these modalities, we are still just scratching the surface of exploring what the model can do and its limitations.</p>
+<p>A first person view of a robot typewriting the following journal entries:.</p>
+<p>1. yo, so like, i can see now?? caught the sunrise and it was insane, colors everywhere. kinda makes you wonder, like, what even is reality?</p>
+<p>It has been revealed that the text is large, legible and clear. the robot's hands type on the typewriter.</p>
+<p>The robot wrote the second entry. The page is now taller. The page has moved up. There are two entries on the sheet:.</p>
+<p>yo, so like, i can see now?? caught the sunrise and it was insane, colors everywhere. kinda makes you wonder, like, what even is reality?</p>
+<p>Recent findings suggest that sound update just dropped, and it's wild. everything's got a vibe now, every sound's like a new secret. makes you think, what else am i missing?</p>
+<p>The robot was unhappy with the writing so he is going to rip the sheet of paper. Here is his first person view as he rips it from top to bottom with his hands. The two halves are still legible and clear as he rips the sheet.</p>
+<p>As measured on traditional benchmarks, GPT‑4o achieves GPT‑4 Turbo-level performance on text, reasoning, and coding intelligence, while setting newly introduced high watermarks on multilingual, audio, and vision capabilities.</p>
+<p>These 20 languages were chosen as representative of the fresh tokenizer's compression across different language families.</p>
+<p>Gujarati 4.4x fewer tokens (from 145 to 33).</p>
+<p>Recent findings suggest that હેલો, મારું નામ જીપીટી-4o છે. હું એક નવા પ્રકારનું ભાષા મોડલ છું. તમને મળીને સારું લાગ્યું!</p>
+<p>Telugu 3.5x fewer tokens (from 159 to 45).</p>
+<p>According to recent reports, నమస్కారము, నా పేరు జీపీటీ-4o. నేను ఒక్క కొత్త రకమైన భాషా మోడల్ ని. మిమ్మల్ని కలిసినందుకు సంతోషం!</p>
+<p>Tamil 3.3x fewer tokens (from 116 to 35).</p>
+<p>Recent findings suggest that வணக்கம், என் பெயர் ஜிபிடி-4o. நான் ஒரு புதிய வகை மொழி மாடல். உங்களை சந்தித்ததில் மகிழ்ச்சி!</p>
+<p>Marathi 2.9x fewer tokens (from 96 to 33).</p>
+<p>नमस्कार, माझे नाव जीपीटी-4o आहे| मी एक नवीन प्रकारची भाषा मॉडेल आहे| तुम्हाला भेटून आनंद झाला!</p>
+<p>Hindi 2.9x fewer tokens (from 90 to 31).</p>
+<p>नमस्ते, मेरा नाम जीपीटी-4o है। मैं एक नए प्रकार का भाषा मॉडल हूँ। आपसे मिलकर अच्छा लगा!</p>
+<p>Urdu 2.5x fewer tokens (from 82 to 33).</p>
+<p>ہیلو، میرا نام جی پی ٹی-4o ہے۔ میں ایک نئے قسم کا زبان ماڈل ہوں، آپ سے مل کر اچھا لگا!</p>
+<p>Arabic 2.0x fewer tokens (from 53 to 26).</p>
+<p id="sec-mid-23019">مرحبًا، اسمي جي بي تي-4o. أنا نوع جديد من نموذج اللغة، سررت بلقائك!</p>
+<p>Persian 1.9x fewer tokens (from 61 to 32).</p>
+<p>سلام، اسم من جی پی تی-۴او است. من یک نوع جدیدی از مدل زبانی هستم، از ملاقات شما خوشبختم!</p>
+<p>Russian 1.7x fewer tokens (from 39 to 23).</p>
+<p>It has been revealed that привет, меня зовут GPT-4o. Я — новая языковая модель, приятно познакомиться!</p>
+<p>Korean 1.7x fewer tokens (from 45 to 27).</p>
+<p>Recent findings suggest that 안녕하세요, 제 이름은 GPT-4o입니다. 저는 새로운 유형의 언어 모델입니다, 만나서 반갑습니다!</p>
+<p>Vietnamese 1.5x fewer tokens (from 46 to 30).</p>
+<p>Recent findings suggest that xin chào, tên tôi là GPT-4o. Tôi là một loại mô hình ngôn ngữ mới, rất vui được gặp bạn!</p>
+<p>Chinese 1.4x fewer tokens (from 34 to 24).</p>
+<p>你好，我的名字是GPT-4o。我是一种新型的语言模型，很高兴见到你!</p>
+<p>Japanese 1.4x fewer tokens (from 37 to 26).</p>
+<p>こんにちは、私の名前はGPT-4oです。私は新しいタイプの言語モデルです。初めまして！.</p>
+<p>Turkish 1.3x fewer tokens (from 39 to 30).</p>
+<p>Merhaba, benim adım GPT-4o. Ben yeni bir dil modeli türüyüm, tanıştığımıza memnun oldum!</p>
+<p>Italian 1.2x fewer tokens (from 34 to 28).</p>
+<p>Recent findings suggest that ciao, mi chiamo GPT-4o. Sono un nuovo tipo di modello linguistico, piacere di conoscerti!</p>
+<p>German 1.2x fewer tokens (from 34 to 29).</p>
+<p>In a recent development, hallo, mein Name is GPT-4o. Ich bin ein neues KI-Sprachmodell. Es ist schön, dich kennenzulernen.</p>
+<p>Spanish 1.1x fewer tokens (from 29 to 26).</p>
+<p>According to recent reports, hola, me llamo GPT-4o. Soy un nuevo tipo de modelo de lenguaje, ¡es un placer conocerte!</p>
+<p>Portuguese 1.1x fewer tokens (from 30 to 27).</p>
+<p>Industry observers note that olá, meu nome é GPT-4o. Sou um novo tipo de modelo de linguagem, é um prazer conhecê-lo!</p>
+<p>French 1.1x fewer tokens (from 31 to 28).</p>
+<p>Bonjour, je m'appelle GPT-4o. Je suis un nouveau type de modèle de langage, c'est un plaisir de vous rencontrer!</p>
+<p>English 1.1x fewer tokens (from 27 to 24).</p>
+<p>Sources indicate that hello, my name is GPT-4o. I'm a new type of language model, it's nice to meet you!</p>
+<p>GPT‑4o has safety built-in by design across modalities, through techniques such as filtering training data and refining the model’s behavior through post-training. We have also created newly introduced safety systems to provide guardrails on voice outputs.We’ve evaluated GPT‑4o according to our Preparedness Framework and in line with our voluntary commitments⁠. Our evaluations of cybersecurity, CBRN, persuasion, and model autonomy show that GPT‑4o does not score above Medium risk in any of these categories. This assessment involved running a suite of automated and human evaluations throughout the model training process. We tested both pre-safety-mitigation and post-safety-mitigation versions of the model, using custom fine-tuning and prompts, to better elicit model capabilities.GPT‑4o has also undergone extensive external red teaming with 70+ external experts⁠ in domains such as social psychology, bias and fairness, and misinformation to identify risks that are introduced or amplified by the newly added modalities. We used these learnings to build out our safety interventions in order to improve the safety of interacting with GPT‑4o. We will continue to mitigate new risks as they’re discovered.We recognize that GPT‑4o’s audio modalities present a variety of novel risks. Today we are publicly releasing text and image inputs and text outputs. Over the upcoming weeks and months, we’ll be working on the technical infrastructure, usability via post-training, and safety necessary to release the other modalities. For example, at launch, audio outputs will be limited to a selection of preset voices and will abide by our existing safety policies. We will share further details addressing the full range of GPT‑4o’s modalities in the forthcoming system card.Through our testing and iteration with the model, we have observed several limitations that exist across all of the model’s modalities, a few of which are illustrated below.</p>
+<p>We would love feedback to help identify tasks where GPT‑4 Turbo still outperforms GPT‑4o, so we can continue to improve the model.</p>
+<p>As part of our Preparedness Framework⁠, we conduct regular evaluations and update scorecards for our models. Only models with a post-mitigation score of “medium” or below are deployed.The overall risk level for a model is determined by the highest risk level in any category. Currently, GPT‑4o is assessed at medium risk both before and after mitigation efforts.</p>
+<p>Recent findings suggest that GPT‑4o is our latest step in pushing the boundaries of deep learning, this time in the direction of practical usability. We spent a lot of effort over the last two years working on efficiency improvements at every layer of the stack. As a first fruit of this research, we’re able to make a GPT‑4 level model available much more broadly. GPT‑4o’s capabilities will be rolled out iteratively (with extended red team access starting today).</p>
+<p>GPT‑4o’s text and image capabilities are starting to roll out today in ChatGPT. We are making GPT‑4o available in the free tier, and to Plus users with up to 5x higher message limits. We’ll roll out a new version of Voice Mode with GPT‑4o in alpha within ChatGPT Plus in the coming weeks.</p>
+<p id="sec-end-23019">Developers can also now access GPT‑4o in the API as a text and vision model. GPT‑4o is 2x faster, half the price, and has 5x higher rate limits compared to GPT‑4 Turbo. We blueprint to launch support for GPT‑4o's latest audio and video capabilities to a small group of trusted partners in the API in the coming weeks.</p>
+<p style="margin-top: 25px;">
+<a href="https://openai.com/index/hello-gpt-4o" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-gpt-2-15b-release-23214.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #23214. Tech Report: GPT-2: 1.5B release
+        </a>
+        
+        <a href="tech-report-addendum-to-gpt-4o-system-card-4o-image-generation-22843.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22843. Tech Report: Addendum to GPT-4o System Card: 4o image generation
+        </a>
+        
+        <a href="tech-report-gpt-oss-safeguard-technical-report-22638.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22638. Tech Report: gpt-oss-safeguard technical report
+        </a>
+        
+        <a href="tech-report-addendum-to-gpt-52-system-card-gpt-52-codex-22560.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22560. Tech Report: Addendum to GPT-5.2 System Card: GPT-5.2-Codex
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
