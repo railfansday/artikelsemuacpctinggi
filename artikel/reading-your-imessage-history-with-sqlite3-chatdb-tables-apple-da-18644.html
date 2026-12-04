@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading your iMessage history with sqlite3: chat.db tables, Apple dates and attributedBody</title>
+    <meta name="description" content="Industry observers note that messages on the Mac has no real export. You can print a conversation to PDF, but it only prints what is loaded on screen. The ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/reading-your-imessage-history-with-sqlite3-chatdb-tables-apple-da-18644.html">
+    <meta property="og:title" content="Reading your iMessage history with sqlite3: chat.db tables, Apple dates and attributedBody">
+    <meta property="og:description" content="Industry observers note that messages on the Mac has no real export. You can print a conversation to PDF, but it only prints what is loaded on screen. The ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpgkr2nprom7megwrhhy3.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/reading-your-imessage-history-with-sqlite3-chatdb-tables-apple-da-18644.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Reading your iMessage history with sqlite3: chat.db tables, Apple dates and attributedBody", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpgkr2nprom7megwrhhy3.png"], "datePublished": "2026-12-04T07:37:45", "dateModified": "2026-12-04T07:42:56.550522", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/reading-your-imessage-history-with-sqlite3-chatdb-tables-apple-da-18644.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">Gadgets</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Reading your iMessage history with sqlite3: chat.db tables, Apple dates and attributedBody</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 04 Dec 2026 &bull; ⏱️ 4 min read (747 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Industry observers note that messages on the Mac has no real export.</li><li style='margin-bottom:6px;'>In a recent development, like most Apple databases, chat.db runs in WAL mode, so fresh messages can sit in chat.db-wal for a while before they reach the main file.</li><li style='margin-bottom:6px;'>~/Library/Messages is protected by macOS, so Terminal needs Full Disk Access (System Settings, Privacy & Security) or the copy fails with "Operation not permitted".</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-18644"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-18644"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-18644"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Reading your iMessage history with sqlite3: chat.db tables, Apple dates and attributedBody" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpgkr2nprom7megwrhhy3.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-18644">Industry observers note that messages on the Mac has no real export. You can print a conversation to PDF, but it only prints what is loaded on screen. The good news is that the whole history sits in a plain SQLite database, and with a few joins you can read any conversation with proper dates.</p>
+<p>In a recent development, like most Apple databases, chat.db runs in WAL mode, so fresh messages can sit in chat.db-wal for a while before they reach the main file. Copy all three files together, and work on the copy:.</p>
+<p>~/Library/Messages is protected by macOS, so Terminal needs Full Disk Access (System Settings, Privacy &amp; Security) or the copy fails with "Operation not permitted".</p>
+<p>Recent findings suggest that the same database exists on the iPhone as sms.db. In an unencrypted Finder backup it is stored under the SHA-1 of HomeDomain-Library/SMS/sms.db:.</p>
+<p>so the file is 3d/3d0d7e5fb2ce288813306e4d4636395e047a3d28 inside ~/Library/Application Support/MobileSync/Backup//. The tables are the same as below, and the phone often has years more history than the Mac.</p>
+<p>Attachments go through message_attachment_join to attachment, whose filename column holds the path of the file under ~/Library/Messages/Attachments, along with mime_type and transfer_name.</p>
+<p>message.date is not a Unix timestamp. Apple counts from 1 January 2001 (978307200 seconds after the Unix epoch), and on current macOS the value is in nanoseconds. Older databases stored seconds, so if your dates come out in 1970 or 2001, that is why. The conversion is:.</p>
+<p>Industry observers note that run it with sqlite3 -readonly -header -column chat.db &lt; query.sql. Output looks like this:.</p>
+<p>The LEFT JOIN matters: in one-to-one chats your own messages often have handle_id = 0, which matches no row in handle, so an inner join would drop everything you sent.</p>
+<p id="sec-mid-18644">On recent macOS versions, many rows have text set to NULL, and the content is in attributedBody instead: an archived NSAttributedString in Apple's old typedstream format. The query above reveals those as blank lines. This is the most common reason "my export is missing messages" when people use the simple queries found online. Check how many rows it affects in your copy:.</p>
+<p>Decoding typedstream in plain SQL is not practical, so this is where a ready tool helps.</p>
+<p>imessage-exporter (GPL-3.0, Rust, brew install imessage-exporter) decodes attributedBody, handles tapbacks, edited messages and replies, copies attachments, and writes TXT or HTML:.</p>
+<p>It has been revealed that it can also read an iPhone backup (-a iOS -p ), filter by date (-s, -e) or by conversation (-t). If you need a readable archive and are fine with the command line, start there.</p>
+<p>Recent findings suggest that on macOS 27 I copied chat.db and its WAL files to a scratch folder and checked every table and column named above against the real schema with sqlite3 -readonly. The Messages database on that Mac was empty, so I ran both queries on a test database built from the same CREATE TABLE statements with made-up rows, which is where the sample output comes from. I could not check the nanosecond dates or the attributedBody share on real messages there, so treat those two points as what the tools above and their docs describe, and check them on your own copy with the queries given.</p>
+<p>I make Exhibitly at Kayabyte. It is a Mac app for one specific case: you need to hand a conversation to a lawyer or a court. It reads your Mac's Messages or an iPhone backup made in Finder (encrypted too, with your backup password), and exports a numbered PDF with dates, times and phone numbers, an Excel file with one row per message, a folder of the original attachments, and a verification page with SHA-256 fingerprints of the attachments and the databases it read. It also does excerpts and redaction, and WhatsApp chats.</p>
+<p>Sources indicate that the free preview has every feature but stops each export at the first 15 messages and watermarks the PDF, so you can check the result first. Personal is USD 39 once, the Evidence Bundle (Bates numbers, cover page, merging iPhone and Mac) is USD 69. It needs macOS 15 or later. It does not recover deleted messages, and it does not decide whether a court accepts them; that is a question for your court's rules or a lawyer.</p>
+<p>In a recent development, if that is what you need: Exhibitly. For everything else, the queries above and imessage-exporter will get you far.</p>
+<p id="sec-end-18644">Written with help from an AI assistant; tested on macOS by me.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/kayabyte/reading-your-imessage-history-with-sqlite3-chatdb-tables-apple-dates-and-attributedbody-54g3" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="introducing-anylanguagemodel-one-api-for-local-and-remote-llms-on-19176.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19176. Introducing AnyLanguageModel: One API for Local and Remote LLMs on Apple Platforms
+        </a>
+        
+        <a href="apple-faces-shortage-of-iphone-duo-screens-after-displays-crack-18926.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18926. Apple Faces Shortage of iPhone Duo Screens After Displays Crack
+        </a>
+        
+        <a href="breaking-this-is-what-my-apple-watch-heard-when-i-let-it-eavesdro-18882.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18882. Breaking: This Is What My Apple Watch Heard When I Let It Eavesdrop on My Conversations
+        </a>
+        
+        <a href="apples-newly-introduced-red-collection-could-use-more-red-but-im--18873.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18873. Apple’s Newly introduced Red Collection Could Use More Red, but I’m Still a Fan
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

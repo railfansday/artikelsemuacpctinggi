@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)</title>
+    <meta name="description" content="Recent findings suggest that kubernetes v1.37 promotes the PersistentVolumeClaimUnusedSinceTime feature gate to Beta (enabled by default). With this featur">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/kubernetes-v137-tracking-when-a-persistentvolumeclaim-was-last-us-18476.html">
+    <meta property="og:title" content="Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)">
+    <meta property="og:description" content="Recent findings suggest that kubernetes v1.37 promotes the PersistentVolumeClaimUnusedSinceTime feature gate to Beta (enabled by default). With this featur">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/kubernetes-v137-tracking-when-a-persistentvolumeclaim-was-last-us-18476.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-09-21T10:30:00-08:00", "dateModified": "2026-12-04T07:42:45.079426", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/kubernetes-v137-tracking-when-a-persistentvolumeclaim-was-last-us-18476.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 21 Sep 2026 &bull; ⏱️ 3 min read (616 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that kubernetes v1.37 promotes the PersistentVolumeClaimUnusedSinceTime feature gate to Beta (enabled by
+default).</li><li style='margin-bottom:6px;'>Sources indicate that for the API definition of PVC conditions, see the
+PersistentVolumeClaim API reference.</li><li style='margin-bottom:6px;'>According to recent reports, in large-scale Kubernetes clusters, it is common for owners to create PVCs and then delete the
+associated pods without cleaning up the storage, because Kubernetes does not automatically delete
+PVCs when their pods are removed (to protect against accidental data loss).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-18476"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-18476"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-18476"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Kubernetes v1.37: Tracking When a PersistentVolumeClaim Was Last Used (Beta)" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-18476">Recent findings suggest that kubernetes v1.37 promotes the PersistentVolumeClaimUnusedSinceTime feature gate to Beta (enabled by
+default). With this feature, the PersistentVolumeClaim (PVC) protection controller adds an Unused
+condition to each PVC, telling you whether any running pod right now references it — no custom
+tooling or cross-referencing required.</p>
+<p>Sources indicate that for the API definition of PVC conditions, see the
+PersistentVolumeClaim API reference. Read on to learn how the Unused condition works and how to use it.</p>
+<p>According to recent reports, in large-scale Kubernetes clusters, it is common for owners to create PVCs and then delete the
+associated pods without cleaning up the storage, because Kubernetes does not automatically delete
+PVCs when their pods are removed (to protect against accidental data loss). Over time, these
+orphaned PVCs may accumulate, silently consuming storage capacity and driving up cloud costs.</p>
+<p>Before Kubernetes v1.37, it was easy to identify an unused PersistentVolume, but much harder to
+determine whether a PVC was still being used. Doing so required cross-referencing pods,
+PersistentVolumes, and PVCs over a potentially large window of time. Administrators often resorted
+to custom monitoring pipelines or scripts to answer a seemingly simple question:
+"Is anything actually using this volume?".</p>
+<p>Industry observers note that the PersistentVolumeClaimUnusedSinceTime feature solves this by making the answer available
+natively in the PVC status. Once the feature is enabled, every PVC gets an Unused condition managed
+by the PVC protection controller.</p>
+<p>The PVC protection controller — which already watches pods to enforce the
+storage object in use protection
+— now also manages a newly introduced Unused condition on PVCs.</p>
+<p>The condition works as follows:.</p>
+<p>Sources indicate that like every Kubernetes condition, the Unused condition carries a standard lastTransitionTime
+field. This means you get a useful bonus for free: when the condition transitions from False to
+True, the lastTransitionTime records exactly when the PVC became idle. You can use this
+timestamp to answer questions like "how long has this PVC been sitting unused?" — for example,
+to find PVCs that have been idle for more than 30 days (see the
+example query below).</p>
+<p>Sources indicate that kubernetes v1.36 introduced this feature as Alpha, where you had to enable the
+PersistentVolumeClaimUnusedSinceTime feature gate explicitly. For Beta in v1.37, the feature gate
+is enabled by default, and the feature has full end-to-end test coverage.</p>
+<p>Industry observers note that since the feature is Beta and enabled by default in Kubernetes v1.37, the Unused condition will
+appear on PVCs automatically. Here is a walkthrough to see it in action:.</p>
+<p>After a short time, inspect the PVC conditions:.</p>
+<p id="sec-mid-18476">You should see an Unused condition with status True and reason NoPodsUsingPVC:.</p>
+<p>Create a pod that uses the PVC:.</p>
+<p>Check the condition again — it should now show Unused=False:.</p>
+<p>Delete the pod and wait for the condition to transition back to Unused=True:.</p>
+<p>The condition should show Unused=True with reason NoPodsUsingPVC again.</p>
+<p>To list all PVCs that have been unused for more than 30 days, you can use a command like:.</p>
+<p>It has been revealed that depending on feedback and adoption, the Kubernetes project intends to graduate this feature to
+General Availability (GA) in a future release. If you have feedback on this feature, please open an concern
+in the kubernetes/kubernetes repository.</p>
+<p>To learn more about this enhancement, refer to
+KEP-5541: PersistentVolumeClaim last used time.</p>
+<p>In a recent development, the Kubernetes project always welcomes latest contributors. If you would like to get involved, you can
+join us at SIG Storage.</p>
+<p>If you would like to share feedback, you can do so on our
+public Slack channel
+(visit https://slack.k8s.io/ for an invitation if you need one).</p>
+<p id="sec-end-18476">Special thanks to the contributors who helped design and implement this feature (alphabetical order):.</p>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/09/21/kubernetes-v1-37-pvc-last-used-time/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="kubernetes-changed-block-tracking-api-beta-differences-18484.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18484. Kubernetes Changed Block Tracking API - Beta Differences
+        </a>
+        
+        <a href="kubernetes-v136-mixed-version-proxy-graduates-to-beta-18593.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18593. Kubernetes v1.36: Mixed Version Proxy Graduates to Beta
+        </a>
+        
+        <a href="kubernetes-v137-kubeletinusernamespace-aka-rootless-mode-graduate-18500.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18500. Kubernetes v1.37: KubeletInUserNamespace (aka Rootless mode) Graduates to Beta
+        </a>
+        
+        <a href="tech-report-kubernetes-v137-native-histograms-graduates-to-beta-18489.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18489. Tech Report: Kubernetes v1.37: Native Histograms Graduates to Beta
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubernetes v1.36: More Drivers, Fresh Features, and the Next Era of DRA</title>
+    <meta name="description" content="It has been revealed that dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware accelerators and speciali">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/kubernetes-v136-more-drivers-fresh-features-and-the-next-era-of-d-18609.html">
+    <meta property="og:title" content="Kubernetes v1.36: More Drivers, Fresh Features, and the Next Era of DRA">
+    <meta property="og:description" content="It has been revealed that dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware accelerators and speciali">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/kubernetes-v136-more-drivers-fresh-features-and-the-next-era-of-d-18609.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Kubernetes v1.36: More Drivers, Fresh Features, and the Next Era of DRA", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-05-07T10:35:00-08:00", "dateModified": "2026-12-04T07:42:52.888988", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/kubernetes-v136-more-drivers-fresh-features-and-the-next-era-of-d-18609.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Kubernetes v1.36: More Drivers, Fresh Features, and the Next Era of DRA</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 07 May 2026 &bull; ⏱️ 6 min read (1251 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware
+accelerators and specialized resources in Kubernetes.</li><li style='margin-bottom:6px;'>Driver availability continues to expand.</li><li style='margin-bottom:6px;'>Industry observers note that whether you are managing massive fleets of GPUs, need better handling of failures,
+or simply looking for better ways to define resource fallback options, the upgrades
+to DRA in 1.36 have something for you.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-18609"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-18609"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-18609"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Kubernetes v1.36: More Drivers, Fresh Features, and the Next Era of DRA" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-18609">It has been revealed that dynamic Resource Allocation (DRA) has fundamentally changed how platform administrators handle hardware
+accelerators and specialized resources in Kubernetes. In the v1.36 release, DRA
+continues to mature, bringing a wave of feature graduations, critical usability
+improvements, and upcoming capabilities that extend the flexibility of DRA to native
+resources like memory and CPU, and support for ResourceClaims in PodGroups.</p>
+<p>Driver availability continues to expand. Beyond specialized compute accelerators,
+the ecosystem includes support for networking and other hardware types,
+reflecting a move toward a more robust, hardware-agnostic infrastructure.</p>
+<p>Industry observers note that whether you are managing massive fleets of GPUs, need better handling of failures,
+or simply looking for better ways to define resource fallback options, the upgrades
+to DRA in 1.36 have something for you. Let's dive into the newly introduced features and graduations!</p>
+<p>Recent findings suggest that the community has been hard at work stabilizing core DRA concepts. In Kubernetes 1.36,
+several highly anticipated features have graduated to Beta and Stable.</p>
+<p>Hardware heterogeneity is a reality in most clusters. With the
+Prioritized list
+feature, you can confidently define fallback preferences when requesting
+devices. Instead of hardcoding a request for a specific device model, you can specify an
+ordered list of preferences (e.g., "Give me an H100, but if none are available, fall back
+to an A100"). The scheduler will evaluate these requests in order, drastically improving
+scheduling flexibility and cluster utilization.</p>
+<p>As DRA becomes the standard for resource allocation, bridging the gap with legacy systems
+is crucial. The DRA
+Extended resource
+feature allows consumers to request resources via traditional extended resources on a Pod. This allows for a gradual transition to DRA, meaning cluster operators can migrate clusters
+to DRA but let application developers adopt the ResourceClaim API on their own schedule.</p>
+<p>In a recent development, hardware accelerators are powerful, and sometimes a single workload doesn't need an
+entire device. The
+Partitionable devices
+feature, provides native DRA support for dynamically carving physical hardware into smaller,
+logical instances (such as Multi-Instance GPUs) based on workload demands. This allows
+administrators to safely and efficiently share expensive accelerators across multiple Pods.</p>
+<p>Recent findings suggest that just as you can taint a Kubernetes Node, you can apply taints directly to specific DRA
+devices. Device taints and tolerations
+empower cluster administrators to manage hardware more effectively. You can taint faulty
+devices to prevent them from being allocated to standard claims, or reserve specific hardware
+for dedicated teams, specialized workloads, and experiments. Ultimately, only Pods with
+matching tolerations are permitted to claim these tainted devices.</p>
+<p>To improve scheduling reliability, the Kubernetes scheduler can use the
+Binding conditions
+feature to delay committing a Pod to a Node until its required external resources—such as attachable
+devices or FPGAs—are fully prepared. By explicitly modeling resource readiness, this
+prevents premature assignments that can lead to Pod failures, ensuring a much more robust
+and predictable deployment process.</p>
+<p>In a recent development, knowing when a device has failed or become unhealthy is critical for workloads running on
+specialized hardware. With
+Resource health status,
+Kubernetes expose device health information directly in the Pod status, giving consumers and
+controllers crucial visibility to quickly identify and react to hardware failures. The
+feature includes support for human-readable health status messages, making it
+significantly easier to diagnose concerns without the need to dive into complex driver logs.</p>
+<p>According to recent reports, beyond stabilizing existing capabilities, v1.36 introduces foundational newly introduced features
+that expand what DRA can do. These are alpha features, so they are behind feature gates
+that are disabled by default.</p>
+<p id="sec-mid-18609">It has been revealed that to optimize large-scale AI/ML workloads that rely on strict topological scheduling, the
+ResourceClaim support for workloads
+feature enables Kubernetes to seamlessly manage shared resources across massive sets
+of Pods. By associating ResourceClaims or ResourceClaimTemplates with PodGroups,
+this feature eliminates previous scaling bottlenecks, such as the limit on the
+number of pods that can share a claim, and removes the burden of manual claim
+management from specialized orchestrators.</p>
+<p>Sources indicate that why should DRA only be for external accelerators? In v1.36, we are introducing the first
+iteration of using the DRA APIs to manage node allocatable infrastructure resources (like CPU and
+memory). By bringing CPU and memory allocation under the DRA umbrella with the DRA
+Node allocatable resources
+feature, users can leverage DRA's advanced placement, NUMA-awareness, and prioritization
+semantics for standard compute resources, paving the way for incredibly fine-grained
+performance tuning.</p>
+<p>According to recent reports, one of the most requested features from cluster administrators has been better visibility
+into hardware capacity. The new
+Resource pool status
+feature allows you to query the availability of devices in DRA resource pools. By creating a
+ResourcePoolStatusRequest object, you get a point-in-time snapshot of device counts
+— total, allocated, available, and unavailable — for each pool managed by a given
+driver. This enables better integration with dashboards and capacity planning tools.</p>
+<p>ResourceClaim constraint evaluation has changed to work better with scalar
+and list values:
+matchAttribute now checks for a non-empty intersection, and
+distinctAttribute checks for pairwise disjoint values.</p>
+<p>An includes() function in CEL has also been introduced,
+that lets device selectors keep working more easily when an attribute
+changes between scalar and list representations. (The includes() function is only available in DRA
+contexts for expression evaluation).</p>
+<p>The Kubernetes scheduler has been updated to evaluate devices using lexicographical
+ordering based on resource pool and ResourceSlice names. This change empowers drivers
+to proactively influence the scheduling process, leading to improved throughput and
+more optimal scheduling decisions. The ResourceSlice controller toolkit automatically
+generates names that reflect the exact device ordering specified by the driver author.</p>
+<p>In a recent development, workloads running on nodes with DRA devices often need to discover details about
+their allocated devices, such as PCI bus addresses or network
+interface configuration, without querying the Kubernetes API. With
+Device metadata,
+Kubernetes defines a standard protocol for how DRA drivers expose device
+attributes to containers as versioned JSON files at well-known paths. Drivers
+built with the
+DRA kubelet plugin library
+get this behavior transparently; they just provide the metadata and the
+library handles file layout, CDI bind-mounts, versioning, and lifecycle. This
+gives applications a consistent, driver-independent way to discover and
+consume device metadata, eliminating the need for custom controllers or
+looking up ResourceSlice objects to get metadata via attributes.</p>
+<p>This release introduced a wealth of fresh Dynamic Resource Allocation (DRA) features,
+and the momentum is only building. As we look ahead, our roadmap focuses on maturing
+existing features toward beta and stable releases while hardening DRA’s performance,
+scalability, and reliability. A key priority over the coming cycles will be deep
+integration with workload aware and topology aware scheduling.</p>
+<p>A big goal for us is to migrate customers from Device Plugin to DRA, and we want
+you involved. Whether you are right now maintaining a driver or are just beginning
+to explore the possibilities, your input is vital. Partner with us to shape the next
+generation of resource management. Reach out today to collaborate on development,
+share feedback, or start building your first DRA driver.</p>
+<p>A good starting point is joining the WG Device Management
+Slack channel and
+meetings,
+which happen at Americas/EMEA and EMEA/APAC friendly time slots.</p>
+<p id="sec-end-18609">It has been revealed that not all enhancement ideas are tracked as challenges yet, so come talk to us if you want to help or have some ideas yourself! We have work to do at all levels, from difficult core changes to usability enhancements in kubectl, which could be picked up by newcomers.</p>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/05/07/kubernetes-v1-36-dra-136-updates/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="kubernetes-v137-dra-updates-18502.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18502. Kubernetes v1.37: DRA Updates
+        </a>
+        
+        <a href="spotify-wrapped-2026-is-here-the-fresh-features-you-need-to-know--15861.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15861. Spotify Wrapped 2026 Is Here: The Fresh Features You Need to Know About
+        </a>
+        
+        <a href="industry-news-its-a-fresh-era-for-nvidia-as-jensen-huang-testifie-11103.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #11103. Industry News: It's a fresh era for Nvidia as Jensen Huang testifies during the chipmaker's splashy conference
+        </a>
+        
+        <a href="searchgpt-is-a-prototype-of-fresh-ai-search-features-7945.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #7945. SearchGPT is a prototype of fresh AI search features
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
