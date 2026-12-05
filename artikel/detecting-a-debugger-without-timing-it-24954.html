@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detecting a debugger without timing it</title>
+    <meta name="description" content="There is a slower, surer way to catch a debugger than timing how long your code takes to run: just ask. Windows and the .NET runtime both keep a flag that ">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/detecting-a-debugger-without-timing-it-24954.html">
+    <meta property="og:title" content="Detecting a debugger without timing it">
+    <meta property="og:description" content="There is a slower, surer way to catch a debugger than timing how long your code takes to run: just ask. Windows and the .NET runtime both keep a flag that ">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbqnaps0of6onvxji10re.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/detecting-a-debugger-without-timing-it-24954.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Detecting a debugger without timing it", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbqnaps0of6onvxji10re.png"], "datePublished": "2026-12-05T20:08:28", "dateModified": "2026-12-05T20:13:40.355685", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/detecting-a-debugger-without-timing-it-24954.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Detecting a debugger without timing it</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 7 min read (1313 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>There is a slower, surer way to catch a debugger than timing how long your code takes to run: just ask.</li><li style='margin-bottom:6px;'>The obvious check is the one every .NET developer already knows:.</li><li style='margin-bottom:6px;'>Recent findings suggest that debugger.IsAttached is a property backed by the CLR's own debugger-interface state.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24954"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24954"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24954"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Detecting a debugger without timing it" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fbqnaps0of6onvxji10re.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24954">There is a slower, surer way to catch a debugger than timing how long your code takes to run: just ask. Windows and the .NET runtime both keep a flag that claims a debugger is attached to this process, and reading it costs a function call, not a calibration run. The catch is that there is no single flag. There is a managed one the CLR owns, a famous Win32 one, a byte in a kernel structure mapped into your own address space, and a family of kernel queries — and each sees a different slice of reality, each is spoofable at a different cost, and each is a one-line pattern an attacker will look for. This post is about what those signals actually are, the real P/Invoke to read them, and how Nebula.NET weaves them in so they are not all sitting in one findable method.</p>
+<p>The obvious check is the one every .NET developer already knows:.</p>
+<p>Recent findings suggest that debugger.IsAttached is a property backed by the CLR's own debugger-interface state. There is a companion, Debugger.IsLogging(), which returns true when a debugger is listening for Debugger.Log output. Both are free, both are honest — and both only know about a managed debugger, one that attached through the CLR's debugging services (ICorDebug). That is the whole problem. An attacker reverse-engineering a .NET assembly rarely attaches Visual Studio. They attach a native debugger — x64dbg, WinDbg, an unmanaged attach in a disassembler — which sits underneath the runtime and talks to the process through the OS, not through ICorDebug. The CLR never learns about it, and Debugger.IsAttached stays stubbornly false while someone single-steps your JITed code in a disassembler window.</p>
+<p>In a recent development, so the managed flag is necessary but nowhere near sufficient. To see the debugger the CLR cannot, you have to drop to the OS.</p>
+<p>According to recent reports, windows records debugger state in the Process Environment Block (PEB), a per-process structure the loader maps into your own address space. The byte at a fixed offset, BeingDebugged, is set when a debugger is present. You rarely read it by hand, because the Win32 API wraps it:.</p>
+<p>According to recent reports, isDebuggerPresent() is a one-instruction read of that PEB byte. CheckRemoteDebuggerPresent is the more interesting of the two: it goes through the kernel and works on any process handle, so passing your own GetCurrentProcess() handle catches a debugger that cleared the user-mode PEB byte but is still attached at the kernel level.</p>
+<p>The deepest commonly used probe is NtQueryInformationProcess in ntdll. It is undocumented-ish, but stable, and it exposes the kernel's own view of your debug state through several information classes:.</p>
+<p>Reading ProcessDebugPort (0x7) gives a non-zero pointer when a debug port is bound to the process. ProcessDebugObjectHandle (0x1E) returns a non-null handle to the kernel's debug object — present only while a debugger is attached. ProcessDebugFlags (0x1F) is the inverted NoDebugInherit bit, so a returned value of 0 means the process is being debugged. These live in the kernel, so clearing the user-mode PEB byte — a popular first move — does not touch them. A probe reads like this:.</p>
+<p>In a recent development, the managed flag, the user-mode PEB byte, and the kernel queries each see a different slice of the truth. A native debugger is invisible to the top layer and only reliably caught at the bottom.</p>
+<p>The temptation — and the mistake — is to write one static bool IsDebuggerAttached() that ANDs all of these together and call it at the top of your license check. That gives an attacker a single, named, high-value method: find it once, make it return false, and every caller is defeated at a stroke. The whole point of an obfuscator's injection pass is to avoid that choke-point.</p>
+<p id="sec-mid-24954">Sources indicate that nebula applies these checks as a post-build IL pass, so your source never carries the P/Invoke at all. You mark the methods worth defending, and the pass scatters different probes across many sites — a managed-flag read inside one method, a PEB check folded into a second unrelated method, a kernel query buried in a third. No two sites look identical, and none of them is named AntiDebug. Reduced to source, one woven site reads like this — note there is no throw, no "debugger detected" string, and the probe is spliced into a method that does real work:.</p>
+<p>At the IL level the guard is a handful of instructions in front of the real body. The load-bearing piece is the branch — and critically, Nebula does not emit it as a clean brtrue … throw. It folds the boolean into shared tamper state so the reaction is decoupled from the detection:.</p>
+<p>Sources indicate that using or rather than a short-circuiting || is a small deliberate touch: both probes always execute, so an attacker watching call traces cannot infer which signal fired by seeing one call skipped. And because the reaction is TamperState.Poison() — the same decoupled, delayed state-poisoning used by Nebula's self-integrity check — the program does not fail here. It fails later, somewhere unrelated, with no stack trace pointing back at the probe. An attacker who NOPs this one site has removed one of many, and still has a misbehaving program with no breadcrumb.</p>
+<p>It has been revealed that A flag check answers a yes/no question, and every yes/no question has a patch that forces the answer. This is not absolute protection and nobody should sell it as such.</p>
+<p>In a recent development, the managed flag is trivially defeated. Debugger.IsAttached is a single property; patching its call site to load false is a minute's work, and it only ever saw managed debuggers anyway.</p>
+<p>The PEB byte is one byte. Clearing BeingDebugged in the PEB is the first thing every anti-anti-debug tool does, which is exactly why IsDebuggerPresent() alone is weak — and why the kernel queries matter, because they survive it.</p>
+<p>The kernel queries can be hooked. A determined attacker hooks NtQueryInformationProcess to lie, or runs under a debugger that hides from these classes entirely. Nothing read from user mode is unspoofable.</p>
+<p>According to recent reports, the P/Invoke is a pattern. A DllImport("ntdll.dll") of NtQueryInformationProcess with class 0x1E is itself a signature an attacker greps for. That is why the probes must be obfuscated — the imports hidden, the constants encrypted, the call sites buried in control-flow flattening — so finding one does not reveal the shape of the rest.</p>
+<p>In a recent development, the honest framing is the same as for timing: each signal raises the cost, none of them ends the argument. The value is in the layering. The managed flag is free and catches the lazy case. The PEB byte catches a little more. The kernel queries catch the native debugger the first two miss and survive the easy spoof. Scatter them across many sites, hide them behind obfuscation, and tie them into a tamper response that fails quietly and late, and an attacker has to find and neutralise all of them, not one — under time pressure, with no error message to guide the search.</p>
+<p id="sec-end-24954">It has been revealed that API-based anti-debug injection is a Nebula Pro capability, applied as a post-build IL pass so your source never carries the P/Invoke. You pick which methods get probed — the license check, the key derivation, the handful of regions where watching the process run is the attack — rather than paying the call everywhere. Pair it with controlFlow and encryptStrings so the imports and constants are not sitting in the open, pair it with the timing checks that catch a stepping debugger even when the flags are clean, and let the decoupled tamper response keep the reaction far from the detection. One signal is a speed bump. Four signals, scattered and obfuscated and wired to a delayed reaction, are a layered defence.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/zero_heartbeat_06a3625d7a/detecting-a-debugger-without-timing-it-3aj5" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="7-tcpip-networking-problems-and-how-to-diagnose-them-without-gues-25048.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25048. 7 TCP/IP Networking Problems and How to Diagnose Them Without Guessing
+        </a>
+        
+        <a href="trusting-ai-written-code-without-reading-every-line-25022.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25022. Trusting AI-written code without reading every line
+        </a>
+        
+        <a href="industry-news-google-to-let-owners-stop-ai-training-on-their-data-24895.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24895. Industry News: Google to Let Owners Stop AI Training on Their Data Without Losing Search History
+        </a>
+        
+        <a href="usb2shell-linux-kernel-flaw-lets-malicious-usb-devices-gain-root--24876.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24876. USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

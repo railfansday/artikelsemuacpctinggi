@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8, 32 or 64 GiB? We let an AI agent find out what significant sandboxes are really for</title>
+    <meta name="description" content="In my last post I revealed how we got a 64 GiB Firecracker sandbox to resume in under a second. The obvious question in the comments and in my own head was">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/8-32-or-64-gib-we-let-an-ai-agent-find-out-what-significant-sandb-24940.html">
+    <meta property="og:title" content="8, 32 or 64 GiB? We let an AI agent find out what significant sandboxes are really for">
+    <meta property="og:description" content="In my last post I revealed how we got a 64 GiB Firecracker sandbox to resume in under a second. The obvious question in the comments and in my own head was">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8m06b8uycnt130r39c1u.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/8-32-or-64-gib-we-let-an-ai-agent-find-out-what-significant-sandb-24940.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "8, 32 or 64 GiB? We let an AI agent find out what significant sandboxes are really for", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8m06b8uycnt130r39c1u.png"], "datePublished": "2026-12-05T20:09:23", "dateModified": "2026-12-05T20:13:39.334132", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/8-32-or-64-gib-we-let-an-ai-agent-find-out-what-significant-sandb-24940.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">AI & Tech</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>8, 32 or 64 GiB? We let an AI agent find out what significant sandboxes are really for</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 6 min read (1108 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In my last post I revealed how we got a 64 GiB Firecracker sandbox to resume in under a second.</li><li style='margin-bottom:6px;'>So I ran three workloads and let an AI agent do the work, the way our people do.</li><li style='margin-bottom:6px;'>In a recent development, the agent is Claude (Sonnet 5.5) through the API with two tools: run_python runs code in a persistent Jupyter kernel inside the sandbox, run_shell runs a shell command.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24940"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24940"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24940"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="8, 32 or 64 GiB? We let an AI agent find out what significant sandboxes are really for" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8m06b8uycnt130r39c1u.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24940">In my last post I revealed how we got a 64 GiB Firecracker sandbox to resume in under a second. The obvious question in the comments and in my own head was: who actually needs that much memory, and what does it cost per task?</p>
+<p>So I ran three workloads and let an AI agent do the work, the way our people do. Same task, different sandbox sizes, everything measured. Including the runs where a small sandbox would have been enough, and the ones where the agent wasted money.</p>
+<p>In a recent development, the agent is Claude (Sonnet 5.5) through the API with two tools: run_python runs code in a persistent Jupyter kernel inside the sandbox, run_shell runs a shell command. The agent gets a task, decides what to run, reads the output and keeps going until it writes a final report. A small harness around it measures wall time, tokens, peak memory in the sandbox and the billed sandbox time.</p>
+<p>The sandboxes are the ready-made templates on getrollouts.dev, billed per second: $0.040 per vCPU-hour plus $0.013 per GiB-hour.</p>
+<p>The public NYC taxi trip records for 2019, 2023 and 2024: 36 Parquet files, 2.57 GB on disk, 164,078,390 rows. The task: load everything into one pandas DataFrame, answer three questions (trips per year, average tip by hour, top 10 pickup zones by fare), then answer the same with DuckDB directly on the files.</p>
+<p>According to recent reports, on 64 GiB the full DataFrame took 30.7 GiB, and loading peaked at 49 GiB because the per-file frames and the combined copy exist at the same time. DuckDB never used more than 4.1 GiB on any size, under 1 GiB on the larger ones. Both approaches returned identical answers.</p>
+<p>Memory is a cliff, not a slope. pandas did not get slower on the smaller machines, it simply failed. On 32 GiB it got through reading all files and died at pd.concat, where it needs the parts and the result at once.</p>
+<p>It has been revealed that the 32 GiB run cost five times as much as the 64 GiB run. The agent did exactly what you would want from a diligent engineer: it watched memory per file, wrote a watchdog, retried, and finally fell back to loading only five columns. That took 40 minutes. On 64 GiB the same task was done in 5. A too-small sandbox is not cheaper if the agent spends its time fighting it.</p>
+<p>The honest conclusion: if your agent can express the work in SQL, the smallest sandbox is enough and faster. If it has to keep everything in pandas, give it 64 GiB right away.</p>
+<p>The second workload is a big C++ build: DuckDB v2.0.1, release build with Ninja and 8 parallel jobs, then the aggregate test suite (238 test cases).</p>
+<p>The single biggest compiler process needed 2.4 GiB. With 8 of them on 2 vCPU and 8 GiB the sandbox ran out of breath and stopped responding before the build finished. From 16 GiB on, memory was no longer the limit: the tests peaked at about 10 GB, the build at less. What made the difference above that was the number of cores. Doubling from 4 to 8 vCPU almost halved the build time and cost 5 cents more.</p>
+<p id="sec-mid-24940">So for builds, the question is not "how much RAM" but "enough RAM for the parallel jobs, then as many cores as you can use".</p>
+<p>According to recent reports, real agent sessions are not one long run. They wait for a human, a review, a webhook. The third test loaded 80 million rows (2023 and 2024, a 14.2 GiB DataFrame) into the kernel of a 32 GiB sandbox, then worked through four more analysis steps. Before each step the sandbox was paused, the first time for 5 seconds, then three times for 3 minutes.</p>
+<p>The DataFrame survived all four pauses: 79,479,946 rows at the start and at the end, never reloaded. The whole session took 12.6 minutes, but only 3.5 minutes were billed, because a paused sandbox costs nothing. Sandbox cost: 4 cents.</p>
+<p>Industry observers note that the agent also noticed on its own that the machine was almost full (29.8 of 32 GB in use) and warned that a full copy of the DataFrame would not fit. That kind of judgement up front is what would have saved 35 minutes in test 1.</p>
+<p>Less than $2.50 for a day of experiments with machines up to 64 GiB.</p>
+<p>Industry observers note that every agent had to install something before it could start: pyarrow for Parquet (and the newest version did not work with the installed pandas), /usr/bin/time, cmake and ninja. In the 8 GiB build that alone cost 25 minutes. All code interpreter templates now come with DuckDB (Python and the duckdb CLI), a matching pyarrow, cmake, ninja and ccache. There is a short DuckDB guide with the numbers from test 1 and a ready example.</p>
+<p>If you want to try it: getrollouts.dev works with the official E2B SDKs, set E2B_DOMAIN=getrollouts.dev. The free trial covers the small sizes, the 32 and 64 GiB templates are on every paid account, see large-memory sandboxes.</p>
+<p>In a recent development, what workload would you want to see in a test like this? Tell me in the comments.</p>
+<p>Thomas, the number that reframes this for me is the 32 GiB one: $0.49 and 40 minutes against $0.10 and 5 minutes on 64 GiB. The smaller machine was not cheaper — it cost five times as much, because the agent spent its time writing a watchdog, retrying, and falling back to five columns instead of doing the work. With an agent in the loop, the retry loop is the real cost, not the $0.74 vs $1.15 hourly rate.</p>
+<p>Recent findings suggest that one thing the tables do not show is the order the agent tried things on 32 GiB: did it reach for DuckDB first and still spend 40 minutes, or did it burn that time on pandas and only fall back to DuckDB after the concat failed? That order is the whole lesson — if it tried pandas first, the fix is not a bigger sandbox, it is a rule that claims answer from DuckDB before loading anything into memory.</p>
+<p id="sec-end-24940">Industry observers note that for the next run, the workload I would pick is the one where DuckDB also has to work for it: the same 164 million rows, but a join across two of the yearly files instead of three questions on one table. Would that still be seconds on 8 GiB, or does the join finally make the small sandbox the expensive one?</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/thomasmetz/8-32-or-64-gib-we-let-an-ai-agent-find-out-what-big-sandboxes-are-really-for-3c6f" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="docker-sandboxes-flaw-lets-malicious-ai-agent-kit-updates-steal-d-24858.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24858. Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers' API Keys
+        </a>
+        
+        <a href="seon-updates-fraud-checks-to-let-low-risk-ai-agent-requests-throu-15187.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #15187. SEON Updates Fraud Checks to Let Low-Risk AI Agent Requests Through
+        </a>
+        
+        <a href="latest-update-building-the-agent-host-protocol-for-sessions-that--25075.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25075. Latest Update: Building the Agent Host Protocol for sessions that continue across devices
+        </a>
+        
+        <a href="breaking-california-to-chatbot-weary-customers-starting-in-2027-y-25055.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25055. Breaking: California To Chatbot-Weary Customers: Starting In 2027, You Can Demand a Human Agent
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: How Banlin records on Apple Watch and transcribes offline on iPhone</title>
+    <meta name="description" content="In one of Banlin’s regression tests, 62 seconds have passed on the watch, but the right place to start playback is second 60 of the audio file. Pass 62 str">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-banlin-records-on-apple-watch-and-transcribes-off-24942.html">
+    <meta property="og:title" content="Tech Report: How Banlin records on Apple Watch and transcribes offline on iPhone">
+    <meta property="og:description" content="In one of Banlin’s regression tests, 62 seconds have passed on the watch, but the right place to start playback is second 60 of the audio file. Pass 62 str">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5rhfmtzq694gtgit3a95.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-banlin-records-on-apple-watch-and-transcribes-off-24942.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: How Banlin records on Apple Watch and transcribes offline on iPhone", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5rhfmtzq694gtgit3a95.png"], "datePublished": "2026-12-05T20:09:14", "dateModified": "2026-12-05T20:13:39.735557", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-banlin-records-on-apple-watch-and-transcribes-off-24942.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">Gadgets</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: How Banlin records on Apple Watch and transcribes offline on iPhone</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 3 min read (527 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>In one of Banlin’s regression tests, 62 seconds have passed on the watch, but the right place to start playback is second 60 of the audio file.</li><li style='margin-bottom:6px;'>You record on Apple Watch, and the paired iPhone transcribes the recording offline once it has the speech model for your language.</li><li style='margin-bottom:6px;'>Recent findings suggest that the watch writes 16 kHz mono AAC audio in segments.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24942"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24942"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24942"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: How Banlin records on Apple Watch and transcribes offline on iPhone" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5rhfmtzq694gtgit3a95.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24942">In one of Banlin’s regression tests, 62 seconds have passed on the watch, but the right place to start playback is second 60 of the audio file. Pass 62 straight to the player and someone tapping a transcript starts listening two seconds late.</p>
+<p>Banlin is a voice diary. You record on Apple Watch, and the paired iPhone transcribes the recording offline once it has the speech model for your language. Two details make tap-to-replay work across those devices. The phone has to know it has the whole recording, and it has to know where the microphone missed time.</p>
+<p>Recent findings suggest that the watch writes 16 kHz mono AAC audio in segments. Each AAC packet has its own ADTS header. Our recovery test cuts a segment in the middle of a packet, trims the incomplete tail, and opens the remaining audio. That gives us a way to recover the complete packets already written if recording stops unexpectedly.</p>
+<p>Recent findings suggest that when you finish recording, the watch queues the files through Watch Connectivity. It also sends a manifest listing the recording ID, filenames and expected byte counts. A successful file transfer tells us about one file. It takes a receipt from the iPhone to release the watch’s copy of the recording. Apple’s Watch Connectivity transfer guide.</p>
+<p>One test gives the phone a file with the right name and the wrong size. The phone withholds the receipt. When a transfer is incomplete, it can tell the watch which files it already has so the watch can retry the rest.</p>
+<p id="sec-mid-24942">Industry observers note that on iPhone, Banlin uses Apple’s SpeechAnalyzer with SpeechTranscriber or DictationTranscriber, depending on the language the device supports. If the speech assets are missing, the phone needs internet access to download them. Once installed, the default engine can turn the watch recording into text without an internet connection or a Banlin account. Sending audio to an online transcription provider is a separate option with its own permission. Apple’s SpeechAnalyzer documentation.</p>
+<p>Recent findings suggest that our test models 100 seconds of saved audio and a two-second microphone dropout starting at second 50. The watch clock advances during that gap. The audio file has no samples for it.</p>
+<p>Banlin records the gap’s position and duration. When you tap a transcript passage, the player uses those values to translate its timestamp back into playable audio. The middle row is worth keeping in a test suite of your own. It forces you to decide what a player should do when somebody taps a moment the microphone never captured.</p>
+<p>Industry observers note that to try the round trip, use an iPhone running iOS 27 or later and a paired Apple Watch running watchOS 27 or later. Transcribe a short note while online first so the language assets are ready. Then disconnect from the internet while keeping the devices paired and able to communicate. Record two distinct sentences on the watch with a pause between them. Press and hold to finish, open Recall → Transcripts on the iPhone, and tap the second passage to hear where playback starts.</p>
+<p id="sec-end-24942">AI drafted this article from Banlin’s implementation and regression tests.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/banlin/how-banlin-records-on-apple-watch-and-transcribes-offline-on-iphone-37bl" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="breaking-t-mobile-is-giving-away-the-apple-iphone-duo-for-free-ho-25012.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25012. Breaking: T-Mobile is giving away the Apple iPhone Duo for free — how to claim
+        </a>
+        
+        <a href="commercial-iphone-spyware-ultramob-went-undetected-on-apples-app--24844.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24844. Commercial iPhone Spyware UltraMob Went Undetected on Apple's App Store for Six Months
+        </a>
+        
+        <a href="apple-fresh-red-lineup-includes-airpods-homepod-and-airtag-but-th-24811.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24811. Apple fresh (RED) lineup includes AirPods, HomePod and AirTag – but the iPhone misses out
+        </a>
+        
+        <a href="tech-report-ripples-rlusd-records-massive-100-million-token-burn-24556.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24556. Tech Report: Ripple's RLUSD Records Massive 100 Million Token Burn
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

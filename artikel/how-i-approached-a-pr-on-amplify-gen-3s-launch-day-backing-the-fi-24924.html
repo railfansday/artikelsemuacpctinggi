@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How I approached a PR on Amplify Gen 3's launch day: backing the fix and checking for regressions with a real app and AWS</title>
+    <meta name="description" content="Timed with AWS re:Invent 2026, the new AWS Amplify (Amplify Gen 3) was introduced on About Amazon, Amazon's official news site, on November 30, 2026 (US ti">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-i-approached-a-pr-on-amplify-gen-3s-launch-day-backing-the-fi-24924.html">
+    <meta property="og:title" content="How I approached a PR on Amplify Gen 3's launch day: backing the fix and checking for regressions with a real app and AWS">
+    <meta property="og:description" content="Timed with AWS re:Invent 2026, the new AWS Amplify (Amplify Gen 3) was introduced on About Amazon, Amazon's official news site, on November 30, 2026 (US ti">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Farz4dk6ir9i70fz1ggzz.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-i-approached-a-pr-on-amplify-gen-3s-launch-day-backing-the-fi-24924.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "How I approached a PR on Amplify Gen 3's launch day: backing the fix and checking for regressions with a real ", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Farz4dk6ir9i70fz1ggzz.png"], "datePublished": "2026-12-05T20:11:14", "dateModified": "2026-12-05T20:13:38.681263", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/how-i-approached-a-pr-on-amplify-gen-3s-launch-day-backing-the-fi-24924.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>How I approached a PR on Amplify Gen 3's launch day: backing the fix and checking for regressions with a real app and AWS</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 05 Dec 2026 &bull; ⏱️ 30 min read (6060 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Timed with AWS re:Invent 2026, the new AWS Amplify (Amplify Gen 3) was introduced on About Amazon, Amazon's official news site, on November 30, 2026 (US time).</li><li style='margin-bottom:6px;'>https://www.aboutamazon.com/news/aws/what-is-aws-amplify.</li><li style='margin-bottom:6px;'>It has been revealed that partly because I help run the Amplify Japan User Group, I started reading the adapter source code in this freshly published repository on the afternoon of December 1 (Japan time).</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-24924"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-24924"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-24924"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="How I approached a PR on Amplify Gen 3's launch day: backing the fix and checking for regressions with a real app and AWS" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Farz4dk6ir9i70fz1ggzz.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-24924">Timed with AWS re:Invent 2026, the new AWS Amplify (Amplify Gen 3) was introduced on About Amazon, Amazon's official news site, on November 30, 2026 (US time). The source code for the per-framework adapters, the client SDK, and more is public in a GitHub repository.</p>
+<p>https://www.aboutamazon.com/news/aws/what-is-aws-amplify.</p>
+<p>https://github.com/aws-amplifygen3/amplifygen3.</p>
+<p>It has been revealed that partly because I help run the Amplify Japan User Group, I started reading the adapter source code in this freshly published repository on the afternoon of December 1 (Japan time). That is where I found a bug in the SvelteKit adapter. The adapter was converting the URLs of pages that SvelteKit generated at build time as if they were "dynamic route definitions." As a result, when a URL contains parentheses, asterisks, or square brackets, a different page comes back with HTTP 200, or a page matches a URL that does not exist.</p>
+<p>Recent findings suggest that I reproduced the bug with a minimal SvelteKit app built for verification, then built the same app with the adapter before and after the fix. I compared the outputs both on the local emulator and on AWS before opening the PR. The PR was merged on December 5 after review.</p>
+<p>https://github.com/aws-amplifygen3/amplifygen3/pull/118.</p>
+<p>The first half of this article covers, in order, the cause of the bug and reproduction steps you can try yourself, a gap in my first fix that unit tests did not catch, a before-and-after comparison on AWS, and the checks I ran before opening the PR.</p>
+<p>The second half covers two examples of applying the same approach to fixes in other adapters and the SDK. One is how I checked, in a fix to the Nuxt adapter, that my change did not break cases that used to work correctly (that it did not regress). The other is a decision to fold a related fix into an existing PR and to hold off on opening new PRs for a while.</p>
+<p>Industry observers note that I did the work with a coding agent and kept the main commands and their output in logs, including the ones that failed. The numbers and responses below are based on those logs and the HTTP responses I saved.</p>
+<p>In Gen 3, a per-framework adapter converts the build output into a .amplify/ folder. The routes are listed in deployment-manifest.json inside it. A route pairs a regular expression that matches the request path (source) with how to respond when it matches. Ways to respond include returning pre-generated HTML and passing the request to compute, the server-side processing.</p>
+<p>It has been revealed that unconditional static, rewrite, and compute delivery routes are evaluated from top to bottom, and the first matching route decides how to respond. You can confirm this evaluation order in the emulator's implementation, and it is consistent with the results on AWS shown later. So if the routes an adapter generates are wrong, owners can see a different page from the URL they opened even when the app's code is correct.</p>
+<p>I explained how to read routes and how to check the output with the local emulator in detail in this article:.</p>
+<p>https://dev.to/aws-builders/how-amplify-gen-3-hosting-works-and-how-to-verify-it-adapters-route-evaluation-order-and-the-4g1o.</p>
+<p>In SvelteKit, pages with dynamic parameters such as [slug] can also be generated at build time (prerendered). You set prerender = true and return the parameters you want to generate from an entries function.</p>
+<p>https://github.com/sveltejs/kit/blob/@sveltejs/kit@3.1.1/documentation/docs/20-core-concepts/40-page-options.md.</p>
+<p>In the verification app, I specified four parameters for the /cases/[slug] page, mostly values that contain symbols.</p>
+<p>The last one, '[slug]', uses a string containing square brackets as the parameter value as is. When you build, four pages are generated as HTML files: /cases/normal, /cases/release(1), /cases/file*, and /cases/[slug]. Pages for values not listed in entries (for example /cases/unrelated) are not generated.</p>
+<p>Sources indicate that for each URL of a generated page that it receives from SvelteKit (builder.prerendered.paths), the SvelteKit adapter writes a route into deployment-manifest.json that returns the pre-generated HTML for requests to that URL (rewrite). Requests that match none of these routes are passed to the SvelteKit server (compute) by the last route, ^/.*$.</p>
+<p>Sources indicate that when I built the verification app with the adapter on main at the time (the "before" adapter from here on), requests to /cases/release(1) did not return the release(1) page but the square-bracket page (/cases/[slug]). Conversely, opening /cases/release1, which should not exist, showed the release(1) page. Both return status 200, so you would not notice by looking at status codes alone.</p>
+<p>The cause was in the adapter's manifest_generator.ts. At the main commit I used for verification (7afe79175d63747b428b16403656bc7367fab4e7), the URLs of generated pages were converted into regular expressions by a function called convertRoutePattern.</p>
+<p>convertRoutePattern is a function for turning dynamic route definitions like /cases/[slug] into regular expressions. But builder.prerendered.paths contains concrete, already generated URLs such as /cases/release(1). Because concrete URLs were treated as dynamic route definitions, square brackets were interpreted as parameters, and parentheses and asterisks as regular expression symbols.</p>
+<p>Here are the page routes extracted from the deployment-manifest.json produced by the before adapter:.</p>
+<p>Recent findings suggest that so requests to /cases/release(1) did not match the route created for the release(1) page, and were picked up by the route for the [slug] page, which broadly matches anything directly under /cases/. Meanwhile, the nonexistent /cases/release1 matched the route for the release(1) page.</p>
+<p>The fix was to also use exactPathPattern for generated pages. This function already existed in the adapter and escapes every symbol in a path to match it exactly. The PR swaps this one call. In the end I also changed exactPathPattern itself, and I explain why in a later section.</p>
+<p>To show the effect of the fix, everything except the adapter has to be the same before and after. So I used the same verification app and the same lockfile, and built it twice, switching only the adapter. Here is the environment I used:.</p>
+<p>The before and after adapters both have package version 1.0.0, so you cannot tell them apart by version. I recorded SHA-256 hashes of the packages I built (tgz) and of manifest_generator.ts, so I could confirm later which one was used.</p>
+<p>First, clone the Gen 3 repository and check out the commit used for verification. Then install dependencies and build in the packages/adapters/js folder, which holds the adapters.</p>
+<p>The final npm run build builds all the adapters together. Building the SvelteKit adapter needs the build output of packages in the same repository, such as bundle-tools, so installing dependencies alone is not enough. From the second time on, you can rebuild just the SvelteKit adapter.</p>
+<p>Next, build the before adapter and package it with npm pack. The commands are:.</p>
+<p>--cache is an option to use an npm cache dedicated to this verification. When I first ran it without --cache, writing to my usual npm cache failed with a permission error (EPERM). npm showed its message for the case where the cache contains files created with root privileges, but I did not look into the actual cause. Instead of touching the permissions of my usual cache, I specified a dedicated cache and ran it again.</p>
+<p>Then replace manifest_generator.ts with the PR's version and build the after package with the same two commands, saving it to a separate folder such as vendor/after. This time I replaced the file's contents with a script, but if you try it yourself, running git apply with the PR's diff at the top of the repository is probably the easiest way.</p>
+<p>In the verification app's package.json, install the before and after packages under different names, amplify-adapter-before and amplify-adapter-after. With both installed at once, you don't need to reinstall dependencies every time you switch adapters, and the versions of the other dependencies stay pinned by the lockfile.</p>
+<p>Industry observers note that in SvelteKit 3, you pass the adapter to sveltekit() in vite.config.js. With the following settings, the before adapter is used when the environment variable ADAPTER_VARIANT is before, and the after adapter when it is after or unset.</p>
+<p>Besides the /cases/[slug] page above, I prepared two more pages: a prerendered top page (/) and an SSR page (/live) to confirm that requests reach compute. So that the response body tells you which page it is, each page embeds an identifier in a data-marker attribute.</p>
+<p>The top page embeds the identifier home and /live embeds dynamic:live, in the same data-marker attribute.</p>
+<p>In a recent development, install dependencies in the verification app's folder and build twice, changing the environment variable ADAPTER_VARIANT. Each build overwrites the .amplify/ folder, so copy it to a separate folder after each build.</p>
+<p>Comparing the two saved deployment-manifest.json files, the only difference was the routes' source. After the fix, / is escaped too, so the notation also changes for routes of pages without symbols such as /cases/normal, but the URLs they match stay the same. The URLs matched changed only for routes of pages with symbols. The main ones are:.</p>
+<p>Since these are JSON strings, \\ stands for a single \. Before the fix, (1) and * remain as regular expression symbols, and [slug] turns into the parameter ([^/]+). After the fix, symbols are escaped as in \( and \*, and match as literal URL characters. The %5Bslug%5D after the | on the last line is the URL-encoded form of the square brackets. I explain why this form became necessary in a later section.</p>
+<p>According to recent reports, the Gen 3 repository includes an emulator that reads a .amplify/ folder and reproduces Amplify hosting behavior locally. The emulator was built along with the adapters in step 1. Start it once for before and once for after, pointing --output-dir to the saved output folder.</p>
+<p>After it starts, wait until /live responds before sending requests. I explain why in the next section. I checked these 10 paths:.</p>
+<p>Sources indicate that this time I saved the status, headers, body, and data-marker with a Python script, but you can also check with curl if you are trying it by hand. curl tries to expand square brackets in URLs as ranges such as [1-3], similar to a regular expression character class, so /cases/[slug] fails as is. With --globoff, square brackets are sent as literal characters.</p>
+<p>Check the data-marker in the body as well as the status code. As shown later, all five failures before the fix came back as HTTP 200, so the status alone cannot tell you what went wrong.</p>
+<p>The emulator comparison did not work on the first try.</p>
+<p>The first time, the verification script hit PermissionError: [Errno 1] Operation not permitted when it tried to reserve a local port. This came from a restriction of the coding agent's working environment, so I allowed port use and ran it again.</p>
+<p>The second time, /live returned 502 both before and after the fix, and after the fix every path that should go to compute returned 502 as well.</p>
+<p>At that point, the script considered the emulator ready as soon as the static top page responded. But the emulator starts accepting requests before compute is ready. Sending requests before compute finished starting is the likely cause of the 502s. How the emulator starts up is outside the scope of this fix, so rather than pinning down the cause, I dealt with it by changing how the script waits. Once I changed the script to wait until /live, which runs on compute, returned something other than a server error (5xx) such as 502, the 502s stopped.</p>
+<p>In a recent development, at the same time, I revisited which paths to check. The /cases/[slug] page can be reached by two spellings: /cases/[slug] with the square brackets written as is, and the URL-encoded /cases/%5Bslug%5D. I had been treating these as one case; I started checking them separately, which brought the number of paths to 10.</p>
+<p>In the third comparison, after making the script wait for compute to start, I found that the fix at that point (the "first fix" from here on) was also incomplete. With the first fix's adapter, only /cases/%5Bslug%5D returned 404.</p>
+<p>According to recent reports, the first fix only swapped the function that builds routes for generated pages from convertRoutePattern to exactPathPattern. The generated regular expression was ^\/cases\/\[slug\]$, which only matches the path with the square brackets written as is. The URL-encoded path matched no route, went to compute, and the SvelteKit server returned 404. The response carried the x-sveltekit-page: true header, which indicates it came from the SvelteKit server.</p>
+<p>In a recent development, with the before adapter, this path returned the correct page with 200. But that was only because [slug] was converted into ([^/]+) and matched any path directly under /cases/. The first fix had broken a case that used to pass by accident, thanks to the wrong conversion. In the verification app too, the link from the top page to the square-bracket page is written as /cases/%5Bslug%5D. When a user clicks that link, the request uses the URL-encoded spelling, and the first fix would return 404.</p>
+<p>According to recent reports, the reason unit tests did not catch this lies in how the test was written. The first fix's test passed /[slug] as the URL of a generated page and checked that the same string /[slug] matched the route.</p>
+<p>In other words, the test did not cover enough. In real HTTP requests, the spelling of a request to the same page changes depending on whether it is encoded. Yet I had built both the test input and the expected result only from the spelling I had in mind, with the square brackets written as is. By building a real app and sending real HTTP requests, I noticed a spelling the test had not anticipated.</p>
+<p>In the additional fix, exactPathPattern matches two spellings: the path as written, and the path with each segment encoded by encodeURIComponent. Regular expression symbols are escaped in both.</p>
+<p>During review, the regular expression escaping (escapeRegex) was moved into a separate file, escape_regex.ts. Its logic did not change.</p>
+<p>Recent findings suggest that paths whose spelling does not change when encoded (such as /cases/normal) still match a single spelling as before. Because the two spellings are wrapped as a whole in ^(?:…)$, a match on only part of the path cannot happen either.</p>
+<p>I added test cases checking that paths containing square brackets, spaces, Japanese, ?, and # match both spellings, and that unrelated paths, or paths with something appended after them, do not match.</p>
+<p>Sources indicate that after confirming that the 22 tests in manifest_generator.test.ts passed, I rebuilt the adapter with the additional fix, rebuilt the app, and checked the 10 paths on the emulator. Every response was as expected. I also kept the first fix's package and its hashes separately, so I can trace later which version of the fix produced which result.</p>
+<p>Recent findings suggest that the emulator reproduces hosting behavior locally, so it does not necessarily behave exactly like the real Amplify Gen 3. So I also deployed the same outputs I ran on the emulator to AWS, and compared before and after with the same 10 paths.</p>
+<p>Sources indicate that my local AWS CLI was 2.40.4, and it did not recognize aws amplifygen3 as a command. According to the AWS CLI changelog, aws amplifygen3 was added in 2.43.0. So I downloaded the macOS installer (pkg) from the official URL, but checking its signature with pkgutil --check-signature revealed invalid signature, so I decided not to run that installer.</p>
+<p>It has been revealed that instead, I fetched the AWS CLI source published on GitHub (2.43.0 on the v2 branch) into a temporary folder and ran it with the Python environment of my local AWS CLI. I left my local AWS CLI as it was, without overwriting it.</p>
+<p>With this approach, I confirmed that aws amplifygen3 could show its help and list apps. I used a dedicated AWS account for verification, and after signing in with SSO, I confirmed with aws sts get-caller-identity that I was in that account.</p>
+<p>First, I confirmed there were no apps at all in the Tokyo Region (ap-northeast-1). This was so that during cleanup I would not mix up what I created for verification with other apps or resources. Then I created a temporary app on AWS for verification. It does not use a database or user authentication, so no backend is configured. I created the app from a folder containing the following configuration file, amplify.jsonc.</p>
+<p id="sec-mid-24924">With --prebuilt, no build runs in the cloud, so the install and build values here are not an example of a normal app's build settings. For , specify a named AWS CLI profile that points to the verification account.</p>
+<p>Running create created two environments, preview and production, and an IAM role for the app.</p>
+<p>For deployment I used --prebuilt. According to the AWS CLI help, --prebuilt deploys output you built locally as is, instead of uploading the source and building it in Amplify. Dependencies are not reinstalled either. So the same outputs I ran on the emulator can be compared as is on AWS. If you don't specify an environment, deploy deploys to the preview environment.</p>
+<p>At first I added --watch, intending to wait for completion, but it failed with Unknown options: --watch. It stopped at argument validation, so nothing was uploaded or deployed. Reading the argument definitions in the AWS CLI source, I found that deploy waits until completion without any option, and that you use --logs to show the deployment logs. --watch is an option of aws amplifygen3 deployment get.</p>
+<p>After deploying the before outputs to the preview environment and checking the 10 paths, I deployed the after outputs to the same preview environment and checked the same 10 paths at the same URL. According to the AWS CLI logs, each deployment finished in a little over ten seconds.</p>
+<p>Here are the results I checked in the Tokyo Region on December 1, 2026. Values in the table such as home, normal, and [slug] are the data-marker values embedded in the body of the returned page, and show which page was displayed. The prerendered: prefix on generated pages' values is omitted.</p>
+<p>It has been revealed that before the fix, 5 of the 10 paths gave results different from what was expected; after the fix, all of them were as expected. The final results on the emulator were the same as this table.</p>
+<p>In a recent development, before the fix, /cases/release(1) and /cases/file* also had Prerendered: [slug] as their HTML . Even when the status looks like a success, the body reveals it is a different page. /cases/[slug] and /cases/%5Bslug%5D were as expected even before the fix, but as mentioned earlier, they matched by accident because of the wrong conversion. The after adapter generates the intended exact-match routes.</p>
+<p>The headers differed too. After the fix, the 404 responses had x-sveltekit-page: true. This is consistent with them matching no generated page route, being passed to compute by the last route, and being returned by the SvelteKit server. Responses such as /cases/release1 that returned 200 before the fix did not have this header.</p>
+<p>For each request, I saved the status, headers, body, and a hash of the body. The body hash differed between before and after for every path, which also shows that the after check was looking at responses from the newly deployed outputs.</p>
+<p>However, for the URL-encoded /cases/%5Bslug%5D, the table alone does not tell you whether the fix had an effect. Both before and after, this response carried X-Amplify-Cache: Hit, and its body hash was the same as the /cases/[slug] request made just before. Amplify's cache may have treated the two spellings as the same and served the response from the cache. So these records cannot tell whether the URL-encoded spelling matched the adapter's regular expression on AWS. That the first fix misses the URL-encoded spelling is a result I confirmed on the emulator.</p>
+<h3 style="margin-top:16px; margin-bottom:8px;">Deleting the app on AWS and checking for leftover resources</h3>
+<p>After verification, I deleted the app I had created on AWS and confirmed that no related resources remained.</p>
+<p>When you run app delete, it tells you that CloudWatch Logs log groups under /aws/amplifygen3/<app-name>/ are not deleted and remain, and that you should delete them if you don't need them. I deleted the two log groups created during verification with aws logs delete-log-group, then listed again with the same prefix and confirmed it was empty.</app-name></p>
+<p>I confirmed that the IAM role was gone by searching for it by name. Note that the names of roles the CLI creates use the first 18 characters of the app name.</p>
+<p>In the end, the app list showed "No apps found in this account and region.", and the searches for log groups and IAM roles came back empty as well. I covered points to watch out for when deleting an app that uses a backend in the article on how hosting works.</p>
+<p>https://dev.to/aws-builders/how-amplify-gen-3-hosting-works-and-how-to-verify-it-adapters-route-evaluation-order-and-the-4g1o</p>
+<h2 style="margin-top:16px; margin-bottom:8px;">Tests before opening the PR, and checks after</h2>
+<p>With the fixed SvelteKit adapter, all tests (8 files, 63 tests) passed. The type check (tsc --noEmit) and the Prettier formatting check on the changed files also passed.</p>
+<p>Before opening the PR, I also ran the tests for all adapters. Running npm test in packages/adapters/js runs the full build, each package's tests, and npm run check (lint, formatting, type checks, and repository checks) in order.</p>
+<p>On the first run, the 63 SvelteKit tests passed, but 15 tests in the Next.js adapter and 1 in the Node.js adapter, neither of which I had changed, failed. The errors showed the same temporary folder in two spellings, /var/folders/... and /private/var/folders/.... On macOS, /var is a symbolic link to /private/var, so the comparison likely disagreed depending on whether a path was resolved to its real location.</p>
+<p>When I ran it again with the temporary folder specified by its real path, everything passed.</p>
+<p>Across all packages there were 8,066 tests, and all of them passed except the skipped ones. Building and scanning the release packages (tgz) was skipped with a message saying it was not a CI environment. I also wrote about the failure on macOS and the TMPDIR setting in the PR description.</p>
+<p>Before posting, I reread the repository's CONTRIBUTING.md and the PR template. I also confirmed that the latest commit on main was the same one I used for verification, and that no PR with the same fix had been opened. CONTRIBUTING.md asks contributors to discuss in an Issue before large feature additions, but since this was a small bug fix, I opened the PR without discussing it first.</p>
+<p>The PR I first posted contained these three files:</p>
+<li>The fix to manifest_generator.ts</li>
+<li>A regression test in manifest_generator.test.ts</li>
+<li>A patch Changeset for @aws-amplifygen3/adapter-sveltekit</li>
+<p>I kept the PR to only what this fix needed. I changed only the SvelteKit adapter and did not touch the implementations of other adapters such as Next.js and Node.js. I did not include the verification logs or the verification app either. A bug in the SDK that I had found in the same investigation (handling of the Retry-After header) involves a different package and a different cause, so I left it out of this PR and opened it as a separate PR (#119).</p>
+<p>In the PR description, I used the template's Issue field, description of changes, Testing field, and license wording as they were, and added the reproduction steps and the comparison table from AWS.</p>
+<p>Because it was a PR from outside, three GitHub Actions workflows, gitleaks, sveltekit-integration, and ci, were stopped waiting for a maintainer to approve running them (action_required). I treated the 8,066 passing tests on my machine and passing CI as separate things.</p>
+<p>As of December 3, 2026 (Japan time), when I wrote this article, there had been no review or merge from maintainers yet. A bot from Amazon Inspector had commented that it found no security or code quality challenges. Review then started on December 4, and #118 and #130 were merged on December 5. During review, I added integration tests that run in CI to both PRs. For the latest status of the other PRs, please check each PR's page.</p>
+<h2 style="margin-top:16px; margin-bottom:8px;">What each stage of verification covers</h2>
+<p>This verification went through four stages: unit tests, building a real app, the emulator, and deploying to AWS. Each stage tells you different things, and the gap in the first fix was found at the third stage, the emulator.</p>
+<p>Unit tests run quickly and keep the intent of a fix as a regression test. But they can only confirm the range of inputs and results the person writing the tests had in mind. The missed URL-encoded spelling was exactly outside that range. By building a real app to see the values SvelteKit actually passes and the routes that come out, and by sending real HTTP requests on the emulator, I noticed a spelling the tests had not anticipated.</p>
+<p>Verification on AWS is the stage that confirms whether the emulator's results hold on real hosting. Because I deployed my local outputs as is with --prebuilt, the only difference between before and after was the adapter. The results matched the emulator, and no new gaps were found. However, for the URL-encoded spelling, the route taken on AWS cannot be determined because of the cache, so it has to be read together with the emulator's results.</p>
+<p>Also, at the emulator and AWS stages, where I checked HTTP responses, I avoided judging by status code alone. All five failures before the fix were HTTP 200: some showed a different page, and some showed a page for a URL that does not exist. I caught these errors because, in addition to the status, I checked whether the identifier embedded in the body belonged to the expected page.</p>
+<h2 style="margin-top:16px; margin-bottom:8px;">How I checked for regressions in a Nuxt adapter fix</h2>
+<p>After #118, I looked into other adapters and the SDK with the same approach. Here is an example from a fix to the Nuxt adapter, where I checked that my change did not break cases that used to work correctly (that it did not regress).</p>
+<p>https://github.com/aws-amplifygen3/amplifygen3/pull/130</p>
+<p>In Nuxt, headers in routeRules lets you specify headers to add to responses per path. Nuxt's server engine (Nitro) merges all the rules that match a request to decide the headers. The before adapter, on the other hand, output Nuxt's headers as a headers attribute on a delivery route with target.kind: "static". This route also has a fallback that passes the request to compute when no static file exists. This is a different shape from the kind: "headers" route mentioned in the hosting article (a route that adds headers and continues evaluating the routes listed after it).</p>
+<p>When this delivery route returns a static file, processing ends there, and headers from routes listed after it in the manifest are not merged. So when you specify headers on both /catalog/** and /catalog/special, the child's headers were missing from the response if the parent rule came first, and the parent's headers if the child came first.</p>
+<p>For example, say you set the header X-A on the parent /catalog/** and X-B on the child /catalog/special. Running on Nitro, the response to /catalog/special gets both X-A and X-B. But with the before adapter, it got only one of them.</p>
+<p>So the fix copies the parent's X-A into the child route in advance and places the child route before the parent. Now a request to /catalog/special gets both X-A and X-B from the child route alone. This fix targets rules that set only headers.</p>
+<p>For verification, I made production builds of real Nuxt 3.21.11 and 4.7.1 apps and used the responses of the server running on Nitro alone (native from here on) as the correct answer. Then I ran the before and after adapters' outputs on the emulator and compared how many items matched native in two configurations: with the base URL at the root (/) and with it under /app/.</p>
+<p>Before the fix, only 10 to 14 items matched native in every configuration; after the fix, all 25 items matched in every configuration. The problem of missing headers between parent and child rules was resolved by this fix.</p>
+<p>However, what a table comparison tells you is that the cases targeted by the fix were fixed. It does not tell you that nothing was broken by the fix. So I reread the code I had changed and checked which rules the changed logic affects. I found a regression in standalone rules without a parent that end with a slash, such as /standalone/. My first fix normalized rule paths by removing the trailing slash, turning them into /standalone. Rules with a parent match both with and without the slash through separate logic, but that logic did not apply to standalone rules, so the original URL with the slash no longer got its headers.</p>
+<p>Because I had saved the first after package, I could build a real app with it and reproduce the regression. This time I increased the number of items checked to 32. At the root, 31 of 32 items matched native, and only /standalone/ with the slash was missing its header. Under /app/, on the other hand, all 32 items matched, and the regression did not show up. In this configuration, requests went to compute, and Nitro filled in the headers. If I had checked only one configuration, I might have missed it.</p>
+<p>The verification script for reproducing the regression was originally written expecting failures both at the root and under /app/, so it stopped when /app/ matched. Rather than treating my expectation as the correct answer, I changed it to a check that confirms the regression appears only at the root, matching the actual results, and then checked every item again.</p>
+<p>In the additional fix, normalized header routes match both with and without the slash regardless of whether they have a parent. I added two regression tests and pushed them to the same PR. In the end, all 32 items matched native at the root and under /app/ for both Nuxt 3 and 4. However, this verification compared native Nitro with the emulator; I did not deploy to AWS or test in a browser. The AWS results of #118 cannot be applied to this PR either.</p>
+<p>In #118 I noticed the gap in my fix by comparing HTTP requests to a real app, and in #130 by rereading the changed code and comparing two configurations. Both are examples where inputs my own tests had not anticipated only became visible when I ran things in a real setup.</p>
+<h2 style="margin-top:16px; margin-bottom:8px;">Deciding to combine instead of adding more PRs</h2>
+<p>In a fix to the client SDK, I did not open a separate PR for a newly found problem and combined it into an existing PR instead.</p>
+<p>https://github.com/aws-amplifygen3/amplifygen3/pull/131</p>
+<p>I first opened #131 as a fix for handling HTTP 304 responses. A 304 (Not Modified) is a response in which the server claims the client can keep using its cached copy, and it has no body.</p>
+<p>The SDK has logic that rebuilds non-success responses into errors with a readable description (withReadableErrors). This logic also targeted 304 and tried to attach a descriptive body. Trying to attach a body to a 304, which cannot have one, caused a TypeError, and the SDK returned the 304 as status: 0, which represents a network failure.</p>
+<p>The fix leaves 304 responses alone and returns them as received from the server. Now 304 is treated as 304 in the SDK's result, not as status: 0. Note that this fix does not change 304 into 200 or return cached data in its place.</p>
+<p>Later, I found another problem in the same logic. When the body of an HTTP 500 response was JSON null, the SDK's public API returned success: true, error: null, and status: 500. Even with throwOnError(), it finished normally without throwing. If the user's code branches on success or error, it would treat a server failure as a success.</p>
+<p>I also looked at cases where the error body is JSON false, 0, or an empty string. At first I expected them to give success: true like null, but they actually gave success: false. They showed a different symptom, though: the error value came back as a plain value such as false, and throwOnError() did not work. So I changed the checks too, based on the actual results rather than my expectation, to say that only null is wrongly treated as success.</p>
+<p>The fix adds a condition so that when a non-success HTTP response has a body of JSON null or a scalar (a string, number, or boolean), it is formatted into an error with a description, just like when the body is not JSON.</p>
+<p>The HTTP status and request ID are kept as they are, and the original JSON string is kept in details. Meanwhile, the handling of JSON scalars in successful HTTP responses, of correctly shaped error objects, and of arrays, as well as the 304 fix added earlier, are unchanged.</p>
+<p>For verification, I packaged the SDK, installed it in a standalone app, and sent requests to a local HTTP server through the public API (createClient(...).from(...).select('*')). I compared before and after in five combinations of Node.js 22 and 24, ESM and CommonJS, and UMD, and also reran the 304 check on the combined code.</p>
+<p>The scope of this verification has limits, however. UMD ran in a Node.js VM given only browser-like global variables, not in a real browser. The HTTP server intentionally returned malformed errors, and I did not confirm whether a real Amplify backend returns responses like these. I did not deploy to AWS either.</p>
+<p>This fix addresses a problem where customers' code can no longer judge failures correctly. On the other hand, I don't know how often a real backend returns a null error. It also has the character of a defensive measure against unexpected responses. So it cannot be remarked to have the same priority as an adapter bug that shows users a different page.</p>
+<p>So I did not open a new PR for handling null and false, and combined it into #131. It was a PR fixing the same logic, and its review had not started yet. I also changed the PR title to "fix(sdk): preserve HTTP response semantics in error normalization" and rewrote the description to cover both 304 and JSON scalars. After combining them, I reviewed the code again and confirmed there was nothing else to fix.</p>
+<p>Starting with #118, I had 10 PRs as of December 3, 2026 (Japan time). At that point, none of them had been merged yet. Only a few days had passed since Gen 3 was revealed, and AWS re:Invent 2026 (November 30 to December 4, US time) was still underway.</p>
+<p>At this point I paused opening new PRs and decided to prioritize responding to reviews on the existing PRs and reproducing problems I actually ran into while using Gen 3. Maintainers have limited time for reviews. Rather than adding a PR every time I found a reproducible bug, I thought it better to choose what to send based on how much it affects real use and how well the fix holds together. A candidate I looked into after that (missing explicit timeouts in db-js) is noted in the code as a known TODO and is better suited to a design discussion, so I did not turn it into a PR either.</p>
+<h2 style="margin-top:16px; margin-bottom:8px;">Opening PRs backed by records of reproduction and comparison</h2>
+<p>The fix in #118 itself is a small change: swapping one function call and fixing a few lines of exactPathPattern. Even so, my first fix passed the unit tests while missing the URL-encoded spelling. Building a real app and comparing the same outputs on both the emulator and AWS is how I noticed that gap. I can now also show the error before the fix and the result after it in both the status and the body. In #130 too, I noticed a regression because I did not stop at the table comparison and reread the code.</p>
+<p>For maintainers receiving a PR, what matters for their decision is not only the intent of the fix but also what impact it has and what was checked under which conditions. Rather than turning every bug you find into a PR, it is key to state the impact of each one honestly and attach a record comparing before and after in both the status and the body. Sending related fixes together lets you hand reviewers what they need to decide while keeping their load down.</p>
+<p id="sec-end-24924">The original Japanese version of this article is on Zenn.</p>.
+<p style="margin-top: 25px;">
+<a href="https://dev.to/aws-builders/how-i-approached-a-pr-on-amplify-gen-3s-launch-day-backing-the-fix-and-checking-for-regressions-4cf7" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="aws-builds-new-paths-from-idea-to-app-for-developers-24850.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #24850. AWS builds new paths from idea to app for developers
+        </a>
+        
+        <a href="carrier-logistics-launch-is-a-case-study-for-next-gen-b2b-payment-22033.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #22033. Carrier Logistics Launch Is a Case Study for Next-Gen B2B Payments
+        </a>
+        
+        <a href="buffini-and-inside-real-estate-launch-ai-coach-19542.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19542. Buffini and Inside Real Estate Launch AI Coach
+        </a>
+        
+        <a href="all-the-numbers-amazon-prime-day-2026-powered-by-aws-18478.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #18478. All the numbers: Amazon Prime Day 2026 powered by AWS
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
