@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Deleted That File? How to Track File Deletions on Windows Server (Event IDs 4663/4660 and USN Journal)</title>
+    <meta name="description" content="&quot;A whole folder just vanished from the shared drive. Can you find out who deleted it?&quot;. Recent findings suggest that if you look after a Windows file serve">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/who-deleted-that-file-how-to-track-file-deletions-on-windows-serv-26247.html">
+    <meta property="og:title" content="Who Deleted That File? How to Track File Deletions on Windows Server (Event IDs 4663/4660 and USN Journal)">
+    <meta property="og:description" content="&quot;A whole folder just vanished from the shared drive. Can you find out who deleted it?&quot;. Recent findings suggest that if you look after a Windows file serve">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fapb3168x9n03oc1169un.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/who-deleted-that-file-how-to-track-file-deletions-on-windows-serv-26247.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Who Deleted That File? How to Track File Deletions on Windows Server (Event IDs 4663/4660 and USN Journal)", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fapb3168x9n03oc1169un.png"], "datePublished": "2026-12-06T06:50:45", "dateModified": "2026-12-06T06:54:48.445827", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/who-deleted-that-file-how-to-track-file-deletions-on-windows-serv-26247.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">📈 Bullish</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Who Deleted That File? How to Track File Deletions on Windows Server (Event IDs 4663/4660 and USN Journal)</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 06 Dec 2026 &bull; ⏱️ 6 min read (1108 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>"A whole folder just vanished from the shared drive.</li><li style='margin-bottom:6px;'>Recent findings suggest that if you look after a Windows file server, you will get this request sooner or later.</li><li style='margin-bottom:6px;'>This post walks through how to answer "who deleted what, and when" using only what ships with Windows, from setup to reading the logs:.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-26247"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-26247"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-26247"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Who Deleted That File? How to Track File Deletions on Windows Server (Event IDs 4663/4660 and USN Journal)" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fapb3168x9n03oc1169un.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-26247">"A whole folder just vanished from the shared drive. Can you find out who deleted it?".</p>
+<p>Recent findings suggest that if you look after a Windows file server, you will get this request sooner or later. The bad news: unless file system auditing was set up beforehand, the Security log will not tell you who deleted the file. Auditing only records from the moment you turn it on; it cannot go back in time. And files deleted over an SMB share usually don't go to anyone's Recycle Bin either.</p>
+<p>This post walks through how to answer "who deleted what, and when" using only what ships with Windows, from setup to reading the logs:.</p>
+<p>It applies to Windows Server 2016 and later (Windows 10/11 work the same way), with shares on NTFS or ReFS.</p>
+<p>Before you start
+Recording file access means recording what people do. If you do this in an organization, follow your policies and let the people being monitored know in advance. These steps also change audit settings, so try them in a test environment first, and save your current audit policy with auditpol /backup /file:.</p>
+<p>To get file operations into the Security log you need both an audit policy and a SACL (audit entries) on the folder. Either one alone records nothing.</p>
+<p>In an elevated PowerShell, enable these Object Access subcategories. Subcategory names are localized, so using the GUIDs works on any display language.</p>
+<p>Check the result with auditpol /get /category:*. In a domain where a GPO uses Advanced Audit Policy Configuration, set it in the GPO instead, or it will be overwritten.</p>
+<p>It has been revealed that next, put a SACL on the folder you want to watch. You can do this in Explorer (Properties → Security → Advanced → Auditing), but here is the PowerShell version. As with the audit policy, Everyone is given by its SID (S-1-1-0) so it works on any language.</p>
+<p>Industry observers note that with inheritance on, files below the folder are covered too. Subfolders that have inheritance disabled need their own entry.</p>
+<p>If all you care about is deletes, set $rights to just 'Delete'; that cuts log volume a lot. Auditing reads makes the event count grow by orders of magnitude.</p>
+<p>Industry observers note that once file auditing is on, the Security log fills up fast. Check the current maximum size and raise it if needed.</p>
+<p>Recent findings suggest that 1 GB is only a starting point. On a busy server even that can roll over within a few days, so check how far back your log actually reaches.</p>
+<p>This is where most people get stuck. These are the main events involved in file operations:.</p>
+<p>When a file is deleted, you get a 4663 and a 4660:.</p>
+<p>The 4660 does not say which file was deleted. To find out, you have to match it to the preceding 4663 by handle ID (plus process ID and logon ID).</p>
+<p>Recent findings suggest that also, a 4663 whose AccessMask includes 0x10000 (DELETE) is not necessarily a delete. Windows opens a file with DELETE access for renames and moves, too.</p>
+<p>The "no 4660" case is only possibly a rename or move, because the 4660 may have been overwritten in the log, or fallen just outside the time range you searched. Note also that AccessMask is a combination of bits, and on folders the same bits mean different things (0x1 is "list directory", for example).</p>
+<p id="sec-mid-26247">Here is the pairing logic in PowerShell. Run it elevated.</p>
+<p>The output looks like this (sample values):.</p>
+<p>Entries left in $pending at the end are DELETE accesses with no matching 4660. They may be renames or moves, but missing events or incomplete matching can produce the same result.</p>
+<p>In a recent development, note
+This is a minimal script to show the idea. Handle IDs get reused, so it matches on logon ID as well and applies a time limit (5 seconds here, as a guess). It will still miss handles that stay open for a long time, and anything where the log has gaps. Watching for the handle close (4658) makes it more accurate, but 4658 requires success auditing for Handle Manipulation, which adds even more volume.</p>
+<p>For renames and moves, the 4663 with DELETE tells you something happened, but the Security log does not record the latest name or destination. And quite often a "deleted" file was really just dragged into the wrong folder by accident.</p>
+<p>It has been revealed that that is where the USN journal (change journal) on NTFS and ReFS comes in. It records changes on the volume such as create, rename and delete, and each record contains:.</p>
+<p>Industry observers note that A rename leaves two records with the same file ID: the old name (RENAME_OLD_NAME) and the new name (RENAME_NEW_NAME). Resolve the parent file ID of the new-name record to a path, and you have the destination folder.</p>
+<p>The USN journal, however, does not record who made the change.</p>
+<p>Only by matching the two on time and original path can you say "CORP\y.ito moved Budget_2027_final.xlsx into the Approved folder at 4:31 PM." There is no shared unique ID between them, so this match is an inference from time and path.</p>
+<p>Recent findings suggest that with the steps above, built-in tools are enough to find out who deleted a file. Running it day to day, though, is a lot of work:.</p>
+<p>I implemented the approach above in FileAccessMonitor, a free, open-source (MIT) project I maintain. It reads the Security log continuously, pairs 4663/4660/4659 to classify deletes vs. renames/moves, and fills in destinations from the USN journal, so a file's history can be followed across renames and moves.</p>
+<p>Industry observers note that there is an online demo with made-up data, if you want to see what the correlated records look like. The examples at the top of the demo page cover the cases in this post:.</p>
+<p>(The demo starts in Japanese; click EN in the top-right corner to switch to English.).</p>
+<p>https://nuts-i77.github.io/FileAccessMonitor/demo/.</p>
+<p>Recent findings suggest that this is a search for "Archive2023". Deleting the whole folder shows up as a list of deletes, each with user, time and client (all data is fictitious).</p>
+<p>This is the history of Budget_2027_final.xlsx: created, renamed (Budget_2027.xlsx → Budget_2027_final.xlsx), moved to another folder (Approved), and read afterwards, all in one timeline.</p>
+<p>If you have dealt with this problem differently, I'd like to hear about it in the comments.</p>
+<p>Originally written in Japanese: Read the Japanese version on Qiita.</p>
+<p id="sec-end-26247">This article was written with the help of AI (drafting and English translation). The technical content comes from my own work building FileAccessMonitor, and I reviewed it before publishing.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nutsi77/who-deleted-that-file-how-to-track-file-deletions-on-windows-server-event-ids-46634660-and-usn-1b07" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="cve-2026-137197-cve-2026-137197-command-injection-on-windows-in-n-20665.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #20665. CVE-2026-137197: CVE-2026-137197: Command Injection on Windows in Node.js cross-spawn via Batch File Resolution Divergence
+        </a>
+        
+        <a href="how-to-file-for-bankruptcy-chapter-7-and-13-26008.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26008. How to File for Bankruptcy: Chapter 7 and 13
+        </a>
+        
+        <a href="how-to-track-your-monthly-expenses-25963.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25963. How to Track Your Monthly Expenses
+        </a>
+        
+        <a href="tech-report-grinch-rally-crypto-indices-track-lower-through-the-w-25955.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #25955. Tech Report: Grinch rally: Crypto indices track lower through the week
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
