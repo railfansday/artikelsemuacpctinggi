@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: How to Scrape Avito Products with Python</title>
+    <meta name="description" content="It has been revealed that how much cheaper is a used iPhone Pro on Avito than a new one, model by model? Avito, the Russian classifieds site, has search re">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-to-scrape-avito-products-with-python-28380.html">
+    <meta property="og:title" content="Tech Report: How to Scrape Avito Products with Python">
+    <meta property="og:description" content="It has been revealed that how much cheaper is a used iPhone Pro on Avito than a new one, model by model? Avito, the Russian classifieds site, has search re">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk8i76uydx5ya3s610udc.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-to-scrape-avito-products-with-python-28380.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: How to Scrape Avito Products with Python", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk8i76uydx5ya3s610udc.png"], "datePublished": "2026-12-07T07:23:10", "dateModified": "2026-12-07T07:27:25.038051", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-how-to-scrape-avito-products-with-python-28380.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: How to Scrape Avito Products with Python</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 07 Dec 2026 &bull; ⏱️ 8 min read (1587 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>It has been revealed that how much cheaper is a used iPhone Pro on Avito than a new one, model by model?</li><li style='margin-bottom:6px;'>It has been revealed that this article was written with the help of an AI writing tool and checked against the scraper's README.</li><li style='margin-bottom:6px;'>According to recent reports, to scrape Avito products, run a real Chromium browser through a Russian residential proxy, open an avito.ru search or category URL, and let the scraper read each result card into one JSON or CSV row: displayed price, condition, location, seller and badges.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-28380"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-28380"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-28380"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: How to Scrape Avito Products with Python" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk8i76uydx5ya3s610udc.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-28380">It has been revealed that how much cheaper is a used iPhone Pro on Avito than a new one, model by model? Avito, the Russian classifieds site, has search results that carry exactly the fields you need to answer that: price, condition, seller and location. This tutorial shows how to scrape Avito products with Python using the open-source 2scraper/avito-scraper project, then turn one search into a new-versus-used price table.</p>
+<p>It has been revealed that this article was written with the help of an AI writing tool and checked against the scraper's README. I work with the 2Captcha team; the scraper uses 2Captcha services, which are named below where the README requires them.</p>
+<p>According to recent reports, to scrape Avito products, run a real Chromium browser through a Russian residential proxy, open an avito.ru search or category URL, and let the scraper read each result card into one JSON or CSV row: displayed price, condition, location, seller and badges. Avito highlights a GeeTest captcha to most new visitors, so a solver key is part of the setup.</p>
+<p>Sources indicate that prices are in RUB, and the location comes from the URL path (moskva) plus the metro or district Avito prints on the card. One caution on seller mode: it loads a profile's full feed from a path that Avito's robots.txt disallows, which the README calls a deliberate choice. This tutorial sticks to listing mode.</p>
+<p>Sources indicate that price deserves a closer look. On a discounted item, the bare price in Avito's data is the old price: the README's example has the data saying 69,989 while the page shows 62,990. The scraper always writes the displayed price to price and puts Avito's old figure in original_price. The README reports that all three sources it reads (the page's JSON state, the DOM microdata and the item page) agreed on the displayed price on 50 of 50 cards.</p>
+<p>summary_params holds the short condition text from the card, such as «Новый» (upcoming) or «Б/у» (used), and that's the field this tutorial is built on.</p>
+<p>It has been revealed that avito's firewall answers suspicious traffic with «Доступ ограничен: проблема с IP», and the README treats it as a rate decision tied to the IP. It shows up in three forms:.</p>
+<p>The numbers in the README are hard to argue with. curl with browser headers got HTTP 429 on 6 of 6 tries from fresh exits. Local Chromium met the GeeTest wall on 5 of 5 fresh exits. And the 2026-11-18 check of a plain local run, with no proxy and no key from a datacentre address, ended in the captcha wall, exit 3, with no rows written. The README sums it up in its FAQ: "there is no path without paid products on this site.".</p>
+<p>Python 3.9 or newer works, and CI runs the offline tests on 3.9 and 3.12. These are the README's quick start commands:.</p>
+<p>Sources indicate that install one engine per virtual environment: Playwright and pyppeteer have pins that can't both be satisfied. Selenium is the third engine, but it can't use the remote browser described below.</p>
+<p>.env holds exactly four values:.</p>
+<p>The README recommends running through 2Captcha's Scraping Browser API, built on the same proxy so the browser and the solver share one IP. Don't assemble the endpoint by hand; the repository ships a helper:.</p>
+<p>In a recent development, the first command lists your accounts. Use the value from its account id column; the changelog notes that passing a profile id instead fails with ERROR_ACCOUNT_NOT_FOUND. The second mints a fresh proxy session, has the API build the endpoint on it, and writes both into .env. A session lasts 120 minutes by default, and an endpoint built on an expired one answers 500 proxy_error, so just run the command again.</p>
+<p>Before going online, python3 smoke_test.py runs the offline tests.</p>
+<p>According to recent reports, --out is a prefix and creates the directory. A run with rows writes live/iphone_pro.json, live/iphone_pro.csv, live/iphone_pro.meta.json, and live/iphone_pro.latest_attempt.meta.json, which is written on every ending, including failures. The scraper waits 2 seconds between pages by default (--delay), and --concurrency above 1 is refused.</p>
+<p>It has been revealed that search URLs with ?q= and ?p= are fine. URLs with ?s=, ?f=, ?radius= or ?view= are disallowed by Avito's robots.txt, and the scraper refuses them with exit 2 before fetching anything.</p>
+<p>A run that finds nothing writes nothing, so a file from an earlier run can survive a failed one. The sidecar's status, stop_reason, products and solver_cost tell you what happened, and transport_facts records each wall met and each solve bought.</p>
+<p id="sec-mid-28380">It has been revealed that watch for one trap with searches. A query with no matches doesn't return an empty page: Avito shows about 50 cards under «Похожие объявления рядом и в других городах», which are substitutes rather than results. The scraper reports that page as empty and exits 4, which is the right answer, but it means an exit 4 on a search isn't always a broken run.</p>
+<p>When a page comes back as the captcha wall, the scraper sends the GeeTest v4 task to 2Captcha as a GeeTestTask, passing the browser's own proxy with it, and submits the answer through the page's own form. It refuses to buy a solve without a proxy, buys at most one solve per page per run, and waits up to 240 seconds for an answer. The README measured the cost at $0.00299 per solve on 2026-10-06.</p>
+<p>The README's results are mixed, and worth reading before you rely on solving:.</p>
+<p>My reading of that: the remote browser on a Russian residential exit is what makes Avito work, and the solver is a fallback for when the wall still appears. That matches the README, which calls the Scraping Browser API "the transport this site actually needs".</p>
+<p>Recent findings suggest that the repository's sample_output.json holds ten cards from Moscow, collected on 2026-10-06. Seller names in it are placeholders. Here's a used iPhone 13 Pro, with scraped_at, url and image_url left out:.</p>
+<p>price_source is dom because this card was read from the page markup. original_price, discount_pct and delivery are only filled when the card comes from Avito's JSON state, so expect them to be null on dom rows.</p>
+<p>It has been revealed that this script pulls the model and storage out of each title, splits the cards by condition, and compares median prices. It also counts distinct sellers, because one dealer with many listings can drag a median around. Install pandas first; it isn't one of the scraper's requirements:.</p>
+<p>Run it with python3 new_vs_used.py live/iphone_pro.json. The utf-8-sig encoding keeps the Cyrillic readable when the CSV is opened in Excel. Cards without a condition in summary_params, or with a title the pattern doesn't match, are dropped rather than guessed.</p>
+<p>On the repository sample, the table fills in but used_saving_pct stays empty: the upcoming cards are all iPhone 17 models and the used ones are the 13, 14 and 15 Pro, so no model and storage pair appears in both conditions. Six of the ten sample cards also come from a single seller, which is exactly why the seller counts are there. A live search over a couple of pages gives the overlap the comparison needs.</p>
+<p>It has been revealed that collect public listing data only, follow Avito's terms and robots.txt (the scraper already refuses disallowed URLs), and keep the default delay. The output contains sellers' names: companies and shops are named, while private sellers are shown by Avito as «Пользователь» and come through with an empty seller_name. If you store or process seller data, the law where you operate applies, including Russia's Federal Law 152-FZ and, in the EU, the GDPR. The price comparison above doesn't need seller names at all, so leave them out of anything you keep.</p>
+<p>According to recent reports, not one this scraper uses. It reads the same search and item pages a visitor sees, from the page's embedded state or its markup.</p>
+<p>Recent findings suggest that not reliably. In the README's tests, curl was refused every time and a local browser met the GeeTest wall on every fresh exit; a run with no proxy and no key ended blocked with exit 3.</p>
+<p>Use a Russian residential proxy with a real browser, ideally through the Scraping Browser API built on that proxy, and keep the default 2-second delay with one page at a time. A «подождите немного» page means you need a different exit, not another solve.</p>
+<p>Sources indicate that the scraper is free and MIT-licensed. The paid parts are the residential proxy, the Scraping Browser API and GeeTest solves, which the README measured at $0.00299 each on 2026-10-06. Check current prices before a large run.</p>
+<p>Yes. Compare two complete runs of the same search with python3 diff_runs.py --old A.json --fresh B.json. It matches cards by sku, and the README is clear that "removed" means "not in these pages any more", not delisted: on 2026-10-19, 47 of 145 cards had moved in and 42 out.</p>
+<p>Industry observers note that yes, with --mode item, which adds description, params, images, address, lat, lng, views_total and views_today. Feed it a listing run with --from to open the cards you already collected.</p>
+<p id="sec-end-28380">Recent findings suggest that change the query to any product with a clear new-versus-used split and the same script works. The code, the measurements quoted here and the troubleshooting notes are in the avito-scraper repository on GitHub. 2Captcha's guide How to scrape Avito is the full reference of all options, and the project's page on 2scraper.com lists its other scrapers.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/john_philip_4c8bf2948a8a4/how-to-scrape-avito-products-with-python-5ake" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-tiny-agents-in-python-a-mcp-powered-agent-in-70-lines-19319.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #19319. Tech Report: Tiny Agents in Python: a MCP-powered agent in ~70 lines of code
+        </a>
+        
+        <a href="tech-report-digital-finance-products-used-to-abuse-almost-20-of-y-17775.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #17775. Tech Report: Digital finance products used to abuse almost 20% of young women and girls, UK report finds
+        </a>
+        
+        <a href="tech-report-broadband-speeds-in-2001-vs-2026-how-much-faster-are--28434.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28434. Tech Report: Broadband speeds in 2001 vs 2026: How much faster are they 25 years later?
+        </a>
+        
+        <a href="tech-report-this-pixel-camera-feature-will-make-sure-you-look-you-28426.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #28426. Tech Report: This Pixel Camera feature will make sure you look your best in every photo
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
