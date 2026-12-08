@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-07T07:52:45.012303",
-  "total_articles": 11079,
+  "generated_at": "2026-12-08T02:19:46.102264",
+  "total_articles": 12315,
   "by_category": {
-    "General": 7725,
-    "AI & Tech": 2108,
-    "Gadgets": 144,
-    "Hardware & Chips": 212,
-    "EV & Auto": 94,
-    "Business & Policy": 796
+    "Gadgets": 166,
+    "General": 8559,
+    "AI & Tech": 2246,
+    "Business & Policy": 961,
+    "Hardware & Chips": 247,
+    "EV & Auto": 136
   },
   "top_sources": {
     "Openai": 1445,
-    "Paymentsjournal": 1000,
-    "Hugging Face": 928,
-    "Com": 402,
-    "Insurancebusinessmag": 394,
+    "Paymentsjournal": 1003,
+    "Hugging Face": 929,
+    "Com": 499,
+    "Insurancebusinessmag": 456,
     "Ramseysolutions": 357,
-    "Co": 274,
-    "Biggerpockets": 253,
-    "Fool": 238,
+    "Co": 294,
+    "Fool": 288,
+    "Biggerpockets": 258,
+    "Seekingalpha": 210,
+    "Mashable": 202,
+    "Bloomberg": 186,
     "Tradingview": 180,
-    "Seekingalpha": 173,
-    "Prnewswire": 161,
-    "Mashable": 153,
-    "CNBC": 149,
-    "Bloomberg": 147
+    "CNBC": 175,
+    "Mpamag": 169
   }
 }

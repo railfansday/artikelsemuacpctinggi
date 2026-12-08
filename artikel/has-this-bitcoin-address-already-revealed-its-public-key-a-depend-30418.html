@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Has this Bitcoin address already revealed its public key? A dependency-free Node.js check</title>
+    <meta name="description" content="Recent findings suggest that on December 3, nine Bitcoin developers posted a joint statement on Delving Bitcoin making post-quantum signatures their top pr">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/has-this-bitcoin-address-already-revealed-its-public-key-a-depend-30418.html">
+    <meta property="og:title" content="Has this Bitcoin address already revealed its public key? A dependency-free Node.js check">
+    <meta property="og:description" content="Recent findings suggest that on December 3, nine Bitcoin developers posted a joint statement on Delving Bitcoin making post-quantum signatures their top pr">
+    <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl6jgf4xvd3m8poz7oe35.png">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/has-this-bitcoin-address-already-revealed-its-public-key-a-depend-30418.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Has this Bitcoin address already revealed its public key? A dependency-free Node.js check", "image": ["https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl6jgf4xvd3m8poz7oe35.png"], "datePublished": "2026-12-08T01:32:17", "dateModified": "2026-12-08T01:44:30.708528", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/has-this-bitcoin-address-already-revealed-its-public-key-a-depend-30418.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Has this Bitcoin address already revealed its public key? A dependency-free Node.js check</h1>
+        <div class="meta-line">🌐 Source: <strong>Dev</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 6 min read (1111 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Recent findings suggest that on December 3, nine Bitcoin developers posted a joint statement on Delving Bitcoin making post-quantum signatures their top priority, with draft proposals due by the end of January 2027.</li><li style='margin-bottom:6px;'>It has been revealed that counts like Galaxy's rest on a question you can ask of any single address: is its public key on the chain yet?</li><li style='margin-bottom:6px;'>Sources indicate that one more type has no address at all.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-30418"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-30418"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-30418"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Has this Bitcoin address already revealed its public key? A dependency-free Node.js check" loading="lazy" src="https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl6jgf4xvd3m8poz7oe35.png" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-30418">Recent findings suggest that on December 3, nine Bitcoin developers posted a joint statement on Delving Bitcoin making post-quantum signatures their top priority, with draft proposals due by the end of January 2027. On December 7 Antoine Poinsot posted the group's design: a latest output type that commits to a Merkle tree of scripts, signed with SHRINCS (hash-based) or P-521, and no secp256k1. The same day Cointelegraph reported Galaxy Research's count of bitcoin held at addresses with publicly visible keys, down 3.7% in a week to below 7 million BTC.</p>
+<p>It has been revealed that counts like Galaxy's rest on a question you can ask of any single address: is its public key on the chain yet? This post answers it from public data with a Node script that has no dependencies, then lists what the script can't see.</p>
+<p>Sources indicate that one more type has no address at all. The earliest block rewards paid to a raw public key (P2PK), so the key sits in the output. Bitcoin Magazine, citing mempool's UTXO set research, counts 45,257 P2PK outputs still holding 1,720,270 BTC.</p>
+<p>HASH160 is RIPEMD-160 of SHA-256. Node's crypto module has both, so every check below runs on the standard library.</p>
+<p>Recent findings suggest that the prefix is only a hint, so the script decodes the address to get the type. Segwit addresses use bech32 (BIP-173) for witness version 0 and bech32m (BIP-350) for version 1 and up. The two encodings share everything except the constant the checksum polymod must equal: 1 for bech32, 0x2bc830a3 for bech32m. A decoder has to check that the constant matches the version, or a v1 address carrying a bech32 checksum would pass. After that, version 0 with a 20-byte program is P2WPKH, version 0 with 32 bytes is P2WSH, and version 1 with 32 bytes is P2TR.</p>
+<p>Legacy addresses are base58check: a version byte, a 20-byte hash, and the first four bytes of a double SHA-256 as the checksum. Version 0x00 gives a 1… address (P2PKH) and 0x05 gives a 3… address (P2SH).</p>
+<p>For a hashed type, the question becomes whether anything has ever been spent from the address. The Esplora API at blockstream.info answers the first part in one call. GET /address/:address returns chain_stats and mempool_stats, and if spent_txo_count is zero in both, no input has spent from the address and the chain holds only the hash.</p>
+<p>It has been revealed that if the count is above zero, the script walks the address history. GET /address/:address/txs returns up to 50 mempool transactions plus the first 25 confirmed ones, newest first, and /address/:address/txs/chain/:last_seen_txid returns the next 25. In each transaction the script looks for an input whose prevout.scriptpubkey_address is the address, then checks what that input reveals against the address itself:.</p>
+<p>Every key is checked against the hash in the address, so the script reports a key only when it hashes to the address being checked.</p>
+<p id="sec-mid-30418">Ethereum needs none of this. An address is the last 20 bytes of the Keccak-256 hash of the public key, and as the ethereum.org accounts page puts it, "Others can then take the signature to derive your public key." Every transaction is signed, so an externally owned account with a nonce above zero has a public key anyone can recover. The script asks for eth_getTransactionCount and eth_getCode. Code that starts with 0xef0100 is an EIP-7702 delegation indicator, which means the account is still controlled by its key. Any other code means a contract with no private key of its own.</p>
+<p>One file, no packages. It needs Node 18 or later for the global fetch, and I ran it on Node 24. Save it as key-exposure.mjs.</p>
+<p>The self-test runs offline against the BIP test vectors and a few well-known keys:.</p>
+<p>Then six addresses whose keys are public knowledge or come from test vectors, so nothing below points at anyone's savings:.</p>
+<p>For the first two addresses the key comes back out of the spending input and matches the test vectors byte for byte. Their private keys are public, and both balances are zero: 101 outputs received and 101 spent on the first, 91 and 91 on the second. The Taproot address has never received a satoshi, and the script prints its key anyway, because the key is the address.</p>
+<p>According to recent reports, for the genesis address the script reports no spend, and that's correct: nothing has ever been spent from 1A1zP1eP…, and its 57.76 BTC arrived in 83,732 outputs that people have sent there over the years. But the address is the HASH160 of the public key in the genesis block's coinbase, and that coinbase paid its 50 BTC straight to the raw key in a P2PK output on January 3, 2009. Esplora highlights that output as p2pk with no address, so a lookup by address never sees it. The key has been public since the first block, and everything sent to the address sits behind it, which is the case the caveat line exists for.</p>
+<p>Recent findings suggest that on Ethereum, the key-1 account has a nonce of 5,789 and carries an EIP-7702 delegation, about what you'd expect from a private key everyone knows. WETH is a contract, with a nonce of 1 and no key of its own.</p>
+<p>It has been revealed that the December 7 design commits to the root of a Merkle tree of scripts, like BIP-360's P2MR, with two leaf versions. One signs with SHRINCS or a SHRINCS+P-521 hybrid. The other signs with P-521 alone and can be disabled by a later soft fork, so wallets must always provide a SHRINCS spending path. A SHRINCS signature is up to 5,777 bytes, or as small as 548 bytes for signers that can reliably manage state, against 64 bytes for a Schnorr signature today. The Defiant, covering a related proposal from Pieter Wuille, noted that wallets would need to support the format and holders would have to move existing coins.</p>
+<p>BIP-360 puts P2MR at segwit version 2, with mainnet addresses starting bc1z. The decoder above already parses those, since bech32m covers every version from 1 up: BIP-360's own example address, bc1zzmv50jjgxxhww6ve4g5zpewrkjqhr06fyujpm20tuezdlxmfphcqfc80ve, comes back as witness v2 with a 32-byte program, a type the script doesn't classify yet. Sending works the same way. BIP-350 says all higher segwit versions "should be recognized as valid recipients", after experiments found that many wallets and services couldn't send to them. A withdrawal form that follows that advice will accept a newly introduced segwit version without a code change.</p>
+<p id="sec-end-30418">Until something activates, the practical rule for hashed address types stays as it is: spend from an address once, and send change and upcoming deposits to fresh addresses.</p>
+<p style="margin-top: 25px;">
+<a href="https://dev.to/nefiswap/has-this-bitcoin-address-already-revealed-its-public-key-a-dependency-free-nodejs-check-39be" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="exposed-bitcoin-btc-wallets-revealed-here-is-how-to-check-if-your-26880.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #26880. Exposed Bitcoin (BTC) Wallets Revealed: Here Is How to Check if Yours Is at Risk
+        </a>
+        
+        <a href="elon-musk-indicates-bitcoin-has-plenty-of-time-to-address-cryptog-29277.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29277. Elon Musk indicates Bitcoin has ‘plenty of time’ to address cryptographic threats as Tesla-SpaceX merger talks end
+        </a>
+        
+        <a href="strive-scoops-up-another-758-btc-for-35-million-becomes-largest-p-29271.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29271. Strive scoops up another 758 BTC for $35 million, becomes largest public company bitcoin holder after Strategy
+        </a>
+        
+        <a href="bitcoins-price-crash-may-be-nearing-bottom-as-it-drops-through-ke-29214.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29214. Bitcoin’s price crash may be nearing bottom as it drops through key Fibonacci level
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
