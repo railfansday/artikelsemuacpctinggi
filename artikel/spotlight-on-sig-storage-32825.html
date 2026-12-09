@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotlight on SIG Storage</title>
+    <meta name="description" content="Sources indicate that in our ongoing SIG Spotlight series, we shine a light on the groups that keep the Kubernetes project moving forward. This time, we ca">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/spotlight-on-sig-storage-32825.html">
+    <meta property="og:title" content="Spotlight on SIG Storage">
+    <meta property="og:description" content="Sources indicate that in our ongoing SIG Spotlight series, we shine a light on the groups that keep the Kubernetes project moving forward. This time, we ca">
+    <meta property="og:image" content="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/spotlight-on-sig-storage-32825.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Spotlight on SIG Storage", "image": ["https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk"], "datePublished": "2026-06-15T00:00:00+00:00", "dateModified": "2026-12-09T03:41:05.012811", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/spotlight-on-sig-storage-32825.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚖️ Neutral</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Spotlight on SIG Storage</h1>
+        <div class="meta-line">🌐 Source: <strong>Kubernetes</strong> &bull; 📅 15 Jun 2026 &bull; ⏱️ 8 min read (1638 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>Sources indicate that in our ongoing SIG Spotlight series, we shine a light on the groups that keep the Kubernetes project
+moving forward.</li><li style='margin-bottom:6px;'>We spoke with Xing Yang, Co-Chair of SIG Storage and Software
+Engineer at VMware by Broadcom, about the SIG's history, the features shipping in recent Kubernetes
+releases, and where storage in Kubernetes is headed as AI workloads become the norm.</li><li style='margin-bottom:6px;'>Could you introduce yourself and share your role(s) within SIG Storage?</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-32825"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-32825"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-32825"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Spotlight on SIG Storage" loading="lazy" src="https://via.placeholder.com/350x180/2563eb/ffffff?text=Global+News+Desk" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-32825">Sources indicate that in our ongoing SIG Spotlight series, we shine a light on the groups that keep the Kubernetes project
+moving forward. This time, we catch up with SIG
+Storage, the group responsible
+for persistent data, volume management, and the interfaces that connect Kubernetes workloads to the
+storage systems beneath them.</p>
+<p>We spoke with Xing Yang, Co-Chair of SIG Storage and Software
+Engineer at VMware by Broadcom, about the SIG's history, the features shipping in recent Kubernetes
+releases, and where storage in Kubernetes is headed as AI workloads become the norm.</p>
+<p>Could you introduce yourself and share your role(s) within SIG Storage?</p>
+<p>My name is Xing Yang, a software engineer at VMware by Broadcom. I'm a co-chair in SIG Storage,
+alongside another co-chair Saad Ali from Google. There are also two Tech Leads in SIG Storage:
+Michelle Au from Google and Jan Šafránek from Red Hat.</p>
+<p>What first drew you to storage in Kubernetes, and how did you start contributing?</p>
+<p>I have always been working in the storage domain, so SIG Storage was a natural place for me to get
+started when I began to learn Kubernetes. I started attending SIG Storage meetings, trying to figure
+out what I could do to help. This was before the first Container Storage Interface (CSI) release —
+lots of things were still evolving. It was a very exciting time.</p>
+<p>What subprojects or areas do you actively maintain or review today?</p>
+<p>I'm a maintainer in Kubernetes CSI. There are multiple CSI sidecars — such as csi-provisioner,
+csi-attacher, csi-resizer, and csi-snapshotter — that we need to release following every
+Kubernetes release. I'm also a co-chair for a Data Protection Working Group co-sponsored by SIG
+Storage and SIG Apps. Several features have come out of that WG aimed at filling gaps in data
+protection support within Kubernetes. One is Volume Group
+Snapshot, which provides
+crash-consistent group snapshots for multiple volumes used by an application. Changed Block
+Tracking (CBT) is another critical feature
+from the DP WG designed to support efficient backups.</p>
+<p>In a recent development, for folks who are new: what is SIG Storage, in your own words? What problems in Kubernetes are
+you trying to solve?</p>
+<p>SIG Storage is a Special Interest Group focused on how to provide storage to containers running in
+your Kubernetes cluster. We define standard interfaces so that a storage vendor can write a driver
+and have its underlying storage system consumed by containers in Kubernetes.</p>
+<p>Recent findings suggest that why does Kubernetes need a dedicated storage SIG? What makes storage hard in a distributed
+system?</p>
+<p>Sources indicate that when Kubernetes was first introduced, it was meant for stateless workloads only. Container
+applications were regarded as ephemeral and therefore did not need to persist data. However, that
+changed drastically. Stateful workloads started running in Kubernetes, and we needed a dedicated
+SIG to tackle the associated storage challenges. PersistentVolumeClaims, PersistentVolumes, and
+StorageClasses were all introduced to provision data volumes for applications running in Kubernetes.</p>
+<p>How did SIG Storage originally form, and how has its mission changed over time?</p>
+<p>SIG Storage was formed to address the challenges of handling persistent data within Kubernetes. Initially, PersistentVolumes were implemented as in-tree plugins, and the SIG managed those plugins
+while developing core storage primitives like PersistentVolumes and PersistentVolumeClaims.</p>
+<p>Container Storage Interface (CSI) was introduced later and played a crucial role in simplifying
+storage integration, enabling third-party storage providers to develop and maintain their own
+out-of-tree plugins without modifying Kubernetes core code.</p>
+<p>With basic integration addressed by CSI, the SIG's mission expanded to include advanced storage
+features that leverage the fresh interface. The SIG has also expanded its scope to support object
+storage through the Container Object Storage Interface (COSI).</p>
+<p>What are the top features SIG Storage is actively working on right now?</p>
+<p>The Data Protection WG has been working on a couple of exciting features:.</p>
+<p>VolumeGroupSnapshot is a Kubernetes feature enabling a crash-consistent, point-in-time
+snapshot of multiple PersistentVolumes simultaneously. This ensures data integrity for
+applications — like databases — that rely on multiple volumes by capturing all volumes in the
+group atomically, at the exact same point in time. It just moved to GA in Kubernetes v1.36.</p>
+<p>It has been revealed that CSI Changed Block Tracking (CBT) enables efficient, incremental backups. By allowing storage
+systems to report only the blocks that have changed since the last snapshot, it significantly
+reduces the amount of data that needs to be transferred. It just moved to Beta in Kubernetes v1.36.</p>
+<p>Another feature worth highlighting is Container Object Storage Interface (COSI). COSI provides
+a standard interface for provisioning and consuming object storage buckets in Kubernetes —
+standardizing object storage for containerized applications much like CSI did for block and file
+storage. COSI is now transitioning to v1alpha2, with prepares for promotion to Beta in a future
+release.</p>
+<p>What recent work from SIG Storage do you consider a "win" for users?</p>
+<p id="sec-mid-32825">It has been revealed that the graduation of VolumeAttributesClass
+to GA in Kubernetes v1.34 is a major win for users managing stateful workloads. Previously,
+changing volume attributes like IOPS or throughput required out-of-band actions or disruptive
+operations. Now, users can dynamically tune storage properties such as IOPS or throughput directly
+through the Kubernetes API — scaling up for peak loads or down to optimize costs — without external
+processes or downtime.</p>
+<p>According to recent reports, volumeAttributesClass enables dynamic modification of storage characteristics without recreating
+the volume. This completes the picture by allowing customers to tune both capacity and other storage
+properties dynamically, just as they can now tune both CPU and memory for compute.</p>
+<p>Looking ahead one or two releases, what's on the roadmap that people should watch for?</p>
+<p>I'd like to draw attention to the Volume Health feature. This feature is designed to offer
+critical visibility into the operational status and integrity of persistent volumes. By enabling
+storage drivers and the Kubernetes control plane to report problems, it allows for proactive
+monitoring and identification of volume-related problems.</p>
+<p>According to recent reports, currently, volume health information is reported via non-persistent events. We are actively
+investigating enhancements to this feature with the goal of supporting automated remediation
+capabilities in the future.</p>
+<p>Are there areas where you'd really like more discussion or help from the community?</p>
+<p>We always need help from the community to fix bugs, add tests, and help with reviews.</p>
+<p>We'd also like to get feedback on the Alpha feature Mutable PV
+Affinity, which was introduced in
+Kubernetes v1.35. Use cases include migrating volumes from zonal to regional storage or migrating
+from one disk type to another.</p>
+<p>In a recent development, another topic is volume replication. It was raised at KubeCon Atlanta and has been discussed
+in the Data Protection WG. Community members interested in this topic are encouraged to join the DP
+WG meetings.</p>
+<p>What are the biggest challenges people face today when running stateful workloads on Kubernetes?</p>
+<p>While Kubernetes has moved stateful workloads — like databases and AI pipelines — into the
+mainstream, managing "state" in a system designed for ephemerality remains difficult:.</p>
+<p>Data Gravity and Storage Locality: Pods move in seconds, but data has gravity. If a node
+fails, a pod using local storage is stuck. Operators must decide whether the failure is transient
+or permanent — a high-stakes call. This is why we are enhancing the Volume Health feature to
+provide the visibility needed to automate recovery choices.</p>
+<p>In a recent development, day 2 Complexity: Setting up a database is easy; maintaining its health over time is the real
+challenge. Standard Kubernetes objects like StatefulSets offer a baseline, but they lack the
+operational logic needed for tasks such as schema upgrades, engine patching, or cluster-wide
+Kubernetes upgrades.</p>
+<p>Recent findings suggest that data Mobility: Moving persistent data remains a significant hurdle — whether migrating between
+storage tiers, shifting workloads across availability zones, or moving to a different cluster. This challenge includes ongoing synchronization and replication for high availability and disaster
+recovery across a distributed system.</p>
+<p>How do you see storage evolving in Kubernetes over the next few years, especially as AI/ML
+workloads grow?</p>
+<p>I see several trends shaping storage in Kubernetes as it evolves from a container orchestrator into
+the "Operating System" for AI:.</p>
+<p>More Intelligent Data Management: We'll see a shift toward smarter CSI drivers and data
+management tools offering advanced features like automatic tiering, snapshots, migration, and
+replication — optimized specifically for high-performance AI/ML workflows and large data
+platforms.</p>
+<p>According to recent reports, object Storage as a First-Class Citizen: AI datasets now frequently reach exabyte scale,
+making object storage the preferred choice for AI workloads. COSI is standardizing bucket
+management just as CSI did for disks, allowing data scientists to use a BucketClaim to
+provision S3-compatible storage natively and unifying object, file, and block storage into a
+single workflow.</p>
+<p>Performance and Low Latency: For AI/ML, storage needs to keep up with GPU processing speeds. This will accelerate adoption of high-performance parallel file systems and NVMe-over-Fabrics
+(NVMe-oF) technologies managed natively via Kubernetes. The line between traditional block/file
+and memory-speed storage will continue to blur.</p>
+<p>Data-Aware Scheduling: Instead of just considering CPU and RAM, the Kubernetes scheduler will
+increasingly prioritize placing Pods based on data locality — calculating the cost of moving data
+versus moving compute to keep massive data platforms performant.</p>
+<p>SIG Storage continues to tackle some of the hardest problems in Kubernetes: keeping stateful
+applications running reliably, making storage operations transparent and composable, and now
+scaling up to meet the demands of AI-era workloads. Whether you're a user managing databases in
+production or a developer curious about storage internals, there's a place for you in SIG Storage.</p>
+<p>It has been revealed that if you'd like to get involved, check out the SIG Storage community
+page and join the bi-weekly
+meetings. You can also
+find the SIG on Slack at
+#sig-storage.</p>
+<p id="sec-end-32825">This is a mirror of the original article.</p>
+<p style="margin-top: 25px;">
+<a href="https://kubernetes.io/blog/2026/06/15/sig-storage-spotlight-2026/" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="spotlight-on-sig-apps-32635.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32635. Spotlight on SIG Apps
+        </a>
+        
+        <a href="from-working-group-to-sig-architecture-spotlight-on-ai-conformanc-32616.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #32616. From Working Group to SIG Architecture: spotlight on AI Conformance
+        </a>
+        
+        <a href="tech-report-introducing-storage-buckets-on-the-hugging-face-hub-33377.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33377. Tech Report: Introducing Storage Buckets on the Hugging Face Hub
+        </a>
+        
+        <a href="experimenting-with-the-proposed-cross-origin-storage-api-in-trans-33289.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #33289. Experimenting with the proposed Cross-Origin Storage API in Transformers.js
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Report: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack</title>
+    <meta name="description" content="HashiCorp has restricted new software releases and advised users to temporarily avoid automated upgrades of Terraform, Vault, and its other products. The m">
+    <link rel="canonical" href="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-hashicorp-urges-users-to-pause-automated-terraform-an-32555.html">
+    <meta property="og:title" content="Tech Report: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack">
+    <meta property="og:description" content="HashiCorp has restricted new software releases and advised users to temporarily avoid automated upgrades of Terraform, Vault, and its other products. The m">
+    <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimfTLr9hV2X7YqF1gNxzfb63YO0bKa8rn60R2Yzn_tzYAaxfMMu82-DHHi_qOKrzwfsodvGePX2kmDp7h_bZUkayYWSkulZStqwUc_tDnKbJ-SN_1nB8snsv7tpcvwuZEZA_V1hyUxURqfKwDQ0qAcWo2S92JyYweoRm-9X4EsFxgAxGLA02eelYsRT-w/s1600/hashicorp.jpg">
+    <meta property="og:url" content="https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-hashicorp-urges-users-to-pause-automated-terraform-an-32555.html">
+    <meta property="og:type" content="article">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Tech Report: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack", "image": ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimfTLr9hV2X7YqF1gNxzfb63YO0bKa8rn60R2Yzn_tzYAaxfMMu82-DHHi_qOKrzwfsodvGePX2kmDp7h_bZUkayYWSkulZStqwUc_tDnKbJ-SN_1nB8snsv7tpcvwuZEZA_V1hyUxURqfKwDQ0qAcWo2S92JyYweoRm-9X4EsFxgAxGLA02eelYsRT-w/s1600/hashicorp.jpg"], "datePublished": "2026-12-08T08:48:17", "dateModified": "2026-12-09T03:40:47.016852", "author": {"@type": "Person", "name": "Global News Desk Editor"}, "publisher": {"@type": "NewsMediaOrganization", "name": "Global News Desk", "logo": {"@type": "ImageObject", "url": "https://railfansday.github.io/artikelsemuacpctinggi/favicon.ico"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://railfansday.github.io/artikelsemuacpctinggi/artikel/tech-report-hashicorp-urges-users-to-pause-automated-terraform-an-32555.html"}}</script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --badge-bg: #eff6ff;
+            --badge-text: #1d4ed8;
+        }
+        body.dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --badge-bg: #1e3a8a;
+            --badge-text: #93c5fd;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .article-wrapper {
+            max-width: 840px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .back-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .cat-badge {
+            background: var(--badge-bg);
+            color: var(--badge-text);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        h1 {
+            font-size: 28px;
+            line-height: 1.35;
+            margin: 10px 0 14px 0;
+        }
+        .meta-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .ctrl-btn {
+            background: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        @media (max-width: 600px) {
+            body { padding: 0; }
+            .article-wrapper { border-radius: 0; padding: 20px; }
+            h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="article-wrapper">
+        <div class="top-nav">
+            <a href="../index.html" class="back-link">&larr; Back to Portal Home</a>
+            <div style="display:flex; gap:8px; align-items:center;">
+                <span class="cat-badge">General</span>
+                <span class="cat-badge" style="background:#fef3c7; color:#d97706;">⚠️ Warning</span>
+                <button class="ctrl-btn" onclick="document.body.classList.toggle('dark-mode')">🌙 Dark Mode</button>
+            </div>
+        </div>
+        <h1>Tech Report: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack</h1>
+        <div class="meta-line">🌐 Source: <strong>Thehackernews</strong> &bull; 📅 08 Dec 2026 &bull; ⏱️ 4 min read (871 words, 📚 Deep Dive)</div>
+        
+        <div class="tldr-box" style="background: rgba(37, 99, 235, 0.08); border-left: 4px solid #2563eb; padding: 14px 18px; border-radius: 8px; margin: 18px 0;">
+            <div style="font-weight: 700; margin-bottom: 8px; color: #2563eb; font-size: 14px;">💡 Key Takeaways</div>
+            <ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6;"><li style='margin-bottom:6px;'>HashiCorp has restricted new software releases and advised users to temporarily avoid automated upgrades of Terraform, Vault, and its other products.</li><li style='margin-bottom:6px;'>The move follows an attack late last week in which the infrastructure software maker's own automation accounts were used to run credential-stealing code in its repositories, researchers found.</li><li style='margin-bottom:6px;'>So far, "we have not identified evidence that published community or enterprise releases of HashiCorp products have been compromised," the company stated.</li></ul>
+        </div>
+        
+        
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 18px 0; padding:10px 14px; border:1px solid var(--border, #e2e8f0); border-radius:8px; font-size:13px;">
+            <strong style="color:var(--text-muted, #64748b);">📑 Quick Jump:</strong>
+            <a href="#sec-start-32555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">1. Overview</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-mid-32555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">2. Key Details</a>
+            <span style="color:var(--text-muted, #64748b);">•</span>
+            <a href="#sec-end-32555"  style="color:var(--primary, #2563eb); text-decoration:none; font-weight:600;">3. Closing Notes</a>
+        </div>
+        
+<div style="text-align:center; margin-bottom:20px;"><img alt="Tech Report: HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack" loading="lazy" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimfTLr9hV2X7YqF1gNxzfb63YO0bKa8rn60R2Yzn_tzYAaxfMMu82-DHHi_qOKrzwfsodvGePX2kmDp7h_bZUkayYWSkulZStqwUc_tDnKbJ-SN_1nB8snsv7tpcvwuZEZA_V1hyUxURqfKwDQ0qAcWo2S92JyYweoRm-9X4EsFxgAxGLA02eelYsRT-w/s1600/hashicorp.jpg" style="max-width:100%; height:auto; border-radius:8px;"/></div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+<div class="article-body" style="line-height: 1.8;">
+<p id="sec-start-32555">HashiCorp has restricted new software releases and advised users to temporarily avoid automated upgrades of Terraform, Vault, and its other products.</p>
+<p>The move follows an attack late last week in which the infrastructure software maker's own automation accounts were used to run credential-stealing code in its repositories, researchers found.</p>
+<p>So far, "we have not identified evidence that published community or enterprise releases of HashiCorp products have been compromised," the company stated.</p>
+<p>In a recent development, in its security bulletin yesterday, the organization remarked it identified potentially malicious activity in its continuous integration (CI) systems late last week. It is investigating potential unauthorized access to credentials used to build, sign, and distribute its software, and will update its assessment as that work continues.</p>
+<p>The attack ran for about six hours on Saturday, according to application security firm Aikido Security, which first reported it. Two automation accounts, hc-github-team-secure-vault-core and hashibot-web, pushed branches to 12 of the organization's GitHub repositories, including those for Vault, Packer, and the Terraform providers for AWS, Google Cloud, and Azure.</p>
+<p>The branches carried workflow and test code built to read repository secrets and send them to outside servers, or to write them into workflow artifacts and job logs. Nothing was merged.</p>
+<p>Sources indicate that "Two legitimate bots did the pushing," remarked supply chain security firm SafeDep, whose follow-up analysis tied each finding to a public commit or workflow run. The bots deleted the branches within minutes, and three pull requests were closed unmerged.</p>
+<p>Its review of GitHub's run logs indicates secrets reaching attacker-controlled servers from four repositories: vault, terraform-provider-azurerm, go-discover, and enos.</p>
+<p>In a recent development, some defenses pushed back: GitHub held several runs and flagged the most obvious secret-stealing pattern. The attacker adapted within about two minutes, changing technique six times in roughly 80 minutes, CI security manufacturer StepSecurity found.</p>
+<p>Its timeline reconstruction, built only from public GitHub records, recovered 25 attacker files across 29 commits and tied them to more than 80 workflow runs.</p>
+<p>A malicious job in the Google Cloud provider's repository wrote release and signing credentials into downloadable workflow artifacts, SafeDep found, including client credentials for the Signore signing service, production and staging release keys, and a token used to sync providers to the Terraform Registry. Those credentials are close to the way the company signs and publishes its releases, it stated.</p>
+<p>According to recent reports, aikido's technical analysis counts at least six repositories where credentials appear to have left CI, with the company's HCP provider very likely a seventh. Its wider list of likely exposed material includes Artifactory and GitHub tokens and Azure and AWS credentials.</p>
+<p>Every credential in those lists belongs to the company's own CI environment. Nothing in the public findings involves the secrets organizations keep in their own Vault servers.</p>
+<p id="sec-mid-32555">Whether anyone collected what was exposed is the open question. The artifacts have since expired and GitHub does not show who downloaded them, so misuse cannot be ruled out.</p>
+<p>No stolen token had been seen used to publish anything as of the researchers' reviews yesterday. Whether anyone has used the credentials at all is a question SafeDep says only the manufacturer's internal logs can answer.</p>
+<p>One attack wave referenced a branch in the firm's private vault-enterprise repository, and the run failed instantly, StepSecurity found. "The attacker either created that branch in the private Vault Enterprise repository or expected to be able to," it mentioned. Public records cannot show which, or whether anything was pushed to a private repository.</p>
+<p>Its check of 30 of the company's GitHub Actions repositories found no tag pushes, tag moves, or new releases, and no affected project had published a release since the attack, as of its review yesterday.</p>
+<p>The company's security bulletin asks consumers to temporarily avoid automated upgrades of Terraform, providers, and its other software until the investigation is complete and potentially affected signing credentials have been rotated.</p>
+<p>It also tells them to pin provider versions with dependency lock files, obtain software only through official channels such as the Terraform Registry, and review activity logs for suspicious activity.</p>
+<p>According to recent reports, A lock file protects what a team already trusts. Terraform records checksums for each selected provider and refuses to install a package that matches none of them, its lock file documentation explains. Recording fresh checksums for a latest provider or version does not by itself establish that it is trustworthy.</p>
+<p>The bulletin also lists five indicators to check logs for:.</p>
+<p>How the attacker took control of the two accounts is not known, and the researchers' public-record reviews could not answer it.</p>
+<p>The tech giant has been here before. In 2021, the compromise of the Codecov tool, an earlier CI incident, exposed the GPG key that signed the checksum files used to verify its downloads. The key was rotated, and the company's investigation at the time found no evidence of misuse.</p>
+<p>Learn how to detect attackers abusing trusted IT tools, distinguish malicious behavior from legitimate activity, and prioritize alerts that signal real threats.</p>
+<p>Learn how to identify AI agent security risks, assess permissions, and secure agent skills and MCP connections with a practical checklist.</p>
+<p id="sec-end-32555">Get the latest news, expert insights, exclusive resources, and strategies from industry leaders, all for free.</p>
+<p style="margin-top: 25px;">
+<a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" rel="nofollow noopener" style="color: #0d6efd; text-decoration: none; font-weight: bold;" target="_blank">
+                        → Read original article
+                    </a>
+</p>
+</div>
+<div style="text-align:center; margin:20px 0;">
+<script type="text/javascript">
+        atOptions = {
+            'key' : 'f9e40eb3b3cd05f1038aac7b36b33ad2',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+        };
+    </script>
+<script src="https://upholdbrilliancerecast.com/f9e40eb3b3cd05f1038aac7b36b33ad2/invoke.js" type="text/javascript"></script>
+</div>
+
+        
+    <div style="margin-top: 28px; padding-top: 18px; border-top: 1px dashed var(--border, #e2e8f0);">
+        <h3 style="font-size: 16px; margin: 0 0 12px 0; color: var(--text-main, #1e293b);">🔗 Related Articles</h3>
+        
+        <a href="tech-report-hashicorp-github-breach-exposes-keys-used-to-publish--30223.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30223. Tech Report: HashiCorp GitHub breach exposes keys used to publish software
+        </a>
+        
+        <a href="django-urges-immediate-upgrades-after-discovery-of-high-severity--30126.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #30126. Django urges immediate upgrades after discovery of high-severity RCE flaw
+        </a>
+        
+        <a href="industry-news-tech-giants-google-openai-and-anthropic-pause-crypt-29584.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #29584. Industry News: Tech Giants Google, OpenAI, and Anthropic Pause Cryptographic Research (Report)
+        </a>
+        
+        <a href="bitcoin-plunges-double-digits-as-significant-tech-urges-switch-to-27956.html" style="display:block; width:100%; box-sizing:border-box; text-align:left; text-decoration:none; background:transparent; border:1px solid var(--border, #e2e8f0); padding:10px 14px; border-radius:8px; margin-bottom:8px; color:var(--text-main, #1e293b); font-size:14px; font-weight:600; transition:0.2s;">
+            📰 #27956. Bitcoin Plunges Double Digits as Significant Tech Urges Switch to Post-Quantum Cryptography
+        </a>
+        
+    </div>
+    
+    </div>
+</body>
+</html>
